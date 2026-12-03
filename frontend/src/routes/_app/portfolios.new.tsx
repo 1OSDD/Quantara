@@ -1,377 +1,444 @@
+import * as Dialog from '@radix-ui/react-dialog'
 import { useQuery } from '@tanstack/react-query'
 import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
-import { ArrowLeft, Plus, Scale, Search, Trash2 } from 'lucide-react'
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { Metric } from '@/components/data/metric'
-import { AllocationDonut } from '@/components/investor/allocation'
-import { DataNotice } from '@/components/data/data-status'
-import { AllocationBar } from '@/components/investor/allocation'
-import { RiskInsights, dataIssues } from '@/components/investor/risk-insights'
-import { AssetLogo } from '@/components/market/market-bits'
-import { EmptyState, ErrorState, PageHeader } from '@/components/states/states'
+import { ArrowLeft, ArrowRight, Plus, Scale, Undo2, Wand2 } from 'lucide-react'
+import { useCallback, useEffect, useMemo, useState, type DragEvent } from 'react'
+import { AllocationRing, DraftCheck, HoldingRow } from '@/components/studio/composition'
+import { DRAG_TYPE, Library, toItem, type StudioItem } from '@/components/studio/library'
+import { ErrorState } from '@/components/states/states'
 import { Button } from '@/components/ui/button'
-import { Panel, PanelHeader, Skeleton } from '@/components/ui/primitives'
-import { cn } from '@/lib/cn'
+import { Skeleton } from '@/components/ui/primitives'
 import {
-  GOALS,
-  instrumentsQuery,
-  portfolioQuery,
-  useCreatePortfolio,
-  useProposeChange,
-  useRiskPreview,
-  type HoldingIn,
-} from '@/lib/domain'
-import { formatPercent } from '@/lib/format'
-import { evenPercents, parsePercent } from '@/lib/weights'
+  addShare,
+  allocationStatus,
+  isComplete,
+  remainingPct,
+  removeShare,
+  scaleTo100,
+  setShare,
+  splitEvenly,
+  type Share,
+} from '@/lib/allocation'
+import { cn } from '@/lib/cn'
+import { GOALS, instrumentsQuery, portfolioQuery, useCreatePortfolio, useProposeChange, type HoldingIn } from '@/lib/domain'
 
 export const Route = createFileRoute('/_app/portfolios/new')({
-  validateSearch: (s: Record<string, unknown>): { edit?: string; starter?: number } => {
+  validateSearch: (s: Record<string, unknown>): { edit?: string; starter?: number; add?: string } => {
     const n = Number(s.starter)
     return {
       edit: typeof s.edit === 'string' && s.edit ? s.edit : undefined,
+      add: typeof s.add === 'string' && /^[A-Za-z0-9./-]{1,20}$/.test(s.add) ? s.add : undefined,
       starter: Number.isInteger(n) && n >= 0 && n < STARTERS.length ? n : undefined,
     }
   },
-  component: BuilderPage,
+  component: StudioPage,
 })
-
-interface Row {
-  symbol: string
-  name: string
-  pct: string
-  type?: string
-  asset_class?: string
-  sector?: string | null
-}
-
-const toNumber = parsePercent
 
 /** Example starting points for beginners. Not recommendations: Quantara checks any mix against
  * the investor's profile before it is saved. Weights are percentages chosen by hand. */
 const STARTERS: Array<{ title: string; text: string; mix: Array<[string, number]> }> = [
   { title: 'Simple three-fund mix', text: 'US stocks, international stocks and bonds.', mix: [['VTI', 60], ['VEA', 20], ['AGG', 20]] },
-  { title: 'Steadier mix', text: 'Mostly bonds and cash, some stocks.', mix: [['AGG', 45], ['SHY', 20], ['VTI', 25], ['CASH', 10]] },
+  { title: 'Steadier mix', text: 'Mostly bonds, some stocks.', mix: [['AGG', 45], ['SHY', 30], ['VTI', 25]] },
   { title: 'Growth mix', text: 'Mostly stocks, a little gold and bonds.', mix: [['VTI', 55], ['VEA', 15], ['QQQ', 15], ['AGG', 10], ['GLD', 5]] },
 ]
 
-function Step({ n, title, children }: { n: string; title: string; children?: ReactNode }) {
-  return (
-    <div className="mb-3 flex items-baseline gap-3 border-b border-line pb-2">
-      <span className="figure text-caption text-accent">{n}</span>
-      <h2 className="section-title">{title}</h2>
-      {children ? <div className="ml-auto">{children}</div> : null}
-    </div>
-  )
-}
+const fmt = (pct: number) => (Number.isInteger(pct) ? String(pct) : pct.toFixed(2).replace(/0$/, ''))
 
-function spreadEvenly(rows: Row[]): Row[] {
-  const pcts = evenPercents(rows.length)
-  return rows.map((r, i) => ({ ...r, pct: String(pcts[i]) }))
-}
-
-function AddInvestment({ onAdd, exclude }: { onAdd: (r: Row) => void; exclude: Set<string> }) {
-  const [text, setText] = useState('')
-  const [debounced, setDebounced] = useState('')
-  useEffect(() => {
-    const t = setTimeout(() => setDebounced(text), 200)
-    return () => clearTimeout(t)
-  }, [text])
-  const q = useQuery({ ...instrumentsQuery({ q: debounced }), enabled: debounced.length > 0 })
-  const results = (q.data ?? []).filter((i) => !exclude.has(i.symbol)).slice(0, 8)
-  return (
-    <div className="relative">
-      <label className="relative block">
-        <span className="sr-only">Add an investment</span>
-        <Search aria-hidden className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-fg-subtle" />
-        <input
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder="Add an investment: search by name or symbol, or type cash"
-          className="h-10 w-full rounded-[var(--radius-control)] border border-line bg-surface pr-3 pl-9 text-body-sm text-fg placeholder:text-fg-subtle"
-        />
-      </label>
-      {debounced && results.length > 0 ? (
-        <ul className="mt-1 divide-y divide-line rounded-[var(--radius-control)] border border-line bg-surface" aria-label="Search results">
-          {results.map((i) => (
-            <li key={i.symbol}>
-              <button
-                type="button"
-                className="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-surface-2"
-                onClick={() => {
-                  onAdd({ symbol: i.symbol, name: i.name, pct: '', type: i.type, asset_class: i.asset_class, sector: i.sector })
-                  setText('')
-                }}
-              >
-                <AssetLogo item={i} size="sm" />
-                <span className="figure text-dense font-semibold text-fg">{i.symbol}</span>
-                <span className="min-w-0 flex-1 truncate text-dense text-fg-muted">{i.name}</span>
-                {!i.has_data ? <span className="text-caption text-fg-subtle">no prices yet</span> : null}
-                <Plus aria-hidden className="size-4 shrink-0 text-accent" />
-              </button>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-    </div>
-  )
-}
-
-function BuilderPage() {
-  const { edit, starter } = Route.useSearch()
+function StudioPage() {
+  const { edit, starter, add } = Route.useSearch()
   const existing = useQuery({ ...portfolioQuery(edit ?? ''), enabled: !!edit })
+  const catalogue = useQuery(instrumentsQuery({}))
   if (edit && existing.isError) return <ErrorState error={existing.error} title="Couldn't load this portfolio" />
-  if (edit && !existing.data) return <Skeleton className="h-96 w-full" />
-  const initial: Row[] = existing.data
-    ? existing.data.holdings.map((h) => ({ symbol: h.symbol, name: h.name, pct: String(Math.round(h.weight * 10000) / 100) }))
-    : []
+  if ((edit && !existing.data) || !catalogue.data) return <Skeleton className="h-[32rem] w-full" />
+  const meta = new Map<string, StudioItem>(catalogue.data.map((i) => [i.symbol, toItem(i)]))
   const example = !edit && starter !== undefined ? STARTERS[starter] : undefined
-  const rows0 = example ? example.mix.map(([sym, w]) => ({ symbol: sym, name: sym, pct: String(w) })) : initial
-  return <Builder key={edit ?? `new-${starter ?? ''}`} edit={edit} initialRows={rows0} example={example?.title} />
+  const rows: Share[] = existing.data
+    ? existing.data.holdings.map((h) => ({ symbol: h.symbol, pct: Math.round(h.weight * 10000) / 100 }))
+    : example
+      ? example.mix.map(([symbol, pct]) => ({ symbol, pct }))
+      : add && meta.has(add)
+        ? addShare([], add)
+        : []
+  return (
+    <Studio
+      key={edit ?? `new-${starter ?? ''}-${add ?? ''}`}
+      edit={edit}
+      editName={existing.data?.name}
+      initialRows={rows}
+      initialMeta={meta}
+      initialExample={example?.title}
+    />
+  )
 }
 
-function Builder({ edit, initialRows, example }: { edit?: string; initialRows: Row[]; example?: string }) {
+function Studio({
+  edit,
+  editName,
+  initialRows,
+  initialMeta,
+  initialExample,
+}: {
+  edit?: string
+  editName?: string
+  initialRows: Share[]
+  initialMeta: Map<string, StudioItem>
+  initialExample?: string
+}) {
   const navigate = useNavigate()
   const [name, setName] = useState('My portfolio')
   const [goal, setGoal] = useState('grow')
   const [amount, setAmount] = useState('')
-  const [rows, setRows] = useState<Row[]>(initialRows)
-  const catalogue = useQuery(instrumentsQuery({}))
-  const nameOf = (sym: string) => catalogue.data?.find((i) => i.symbol === sym)?.name ?? sym
-  const preview = useRiskPreview()
+  const [rows, setRows] = useState<Share[]>(initialRows)
+  const [meta, setMeta] = useState(initialMeta)
+  const [example, setExample] = useState(initialExample)
+  const [history, setHistory] = useState<Share[][]>([])
+  const [fresh, setFresh] = useState<string | null>(null)
+  const [removed, setRemoved] = useState<{ name: string; rows: Share[] } | null>(null)
+  const [dropping, setDropping] = useState(false)
+  const [sheet, setSheet] = useState(false)
   const create = useCreatePortfolio()
   const propose = useProposeChange(edit ?? '')
 
-  const total = useMemo(() => rows.reduce((s, r) => s + (toNumber(r.pct) || 0), 0), [rows])
-  const invalid = rows.some((r) => !(toNumber(r.pct) > 0 && toNumber(r.pct) <= 100))
-  const balanced = Math.abs(total - 100) < 0.005
-  const ready = rows.length > 0 && !invalid && balanced
-  const holdings: HoldingIn[] = rows.map((r) => ({ symbol: r.symbol, weight: toNumber(r.pct) / 100 }))
+  const held = useMemo(() => new Set(rows.map((r) => r.symbol)), [rows])
+  const status = allocationStatus(rows)
+  const complete = isComplete(rows)
+  const left = remainingPct(rows)
+
+  /* History: every action that changes the mix records the state before it. */
+  const snapshot = useCallback(() => setHistory((h) => (h[h.length - 1] === rows ? h : [...h.slice(-49), rows])), [rows])
+  const apply = (next: Share[]) => {
+    snapshot()
+    setRows(next)
+  }
+  const undo = useCallback(() => {
+    setHistory((h) => {
+      const prev = h[h.length - 1]
+      if (prev) setRows(prev)
+      return h.slice(0, -1)
+    })
+    setRemoved(null)
+  }, [])
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const typing = e.target instanceof HTMLElement && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && (e.target as HTMLInputElement).type !== 'range'
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !e.shiftKey && !typing) {
+        e.preventDefault()
+        undo()
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [undo])
+  useEffect(() => {
+    if (!fresh) return
+    const t = setTimeout(() => setFresh(null), 1400)
+    return () => clearTimeout(t)
+  }, [fresh])
+  useEffect(() => {
+    if (!removed) return
+    const t = setTimeout(() => setRemoved(null), 6000)
+    return () => clearTimeout(t)
+  }, [removed])
+
+  const add = (item: StudioItem) => {
+    if (held.has(item.symbol)) return
+    setMeta((m) => new Map(m).set(item.symbol, item))
+    apply(addShare(rows, item.symbol))
+    setFresh(item.symbol)
+  }
+  const remove = (symbol: string) => {
+    setRemoved({ name: meta.get(symbol)?.name ?? symbol, rows })
+    apply(removeShare(rows, symbol))
+  }
+  const useExample = (i: number) => {
+    const s = STARTERS[i]!
+    apply(s.mix.map(([symbol, pct]) => ({ symbol, pct })))
+    setExample(s.title)
+  }
+
+  const onDragOver = (e: DragEvent) => {
+    if (!e.dataTransfer.types.includes(DRAG_TYPE)) return
+    e.preventDefault()
+    e.dataTransfer.dropEffect = 'copy'
+    setDropping(true)
+  }
+  const onDrop = (e: DragEvent) => {
+    setDropping(false)
+    const raw = e.dataTransfer.getData(DRAG_TYPE)
+    if (!raw) return
+    e.preventDefault()
+    try {
+      add(JSON.parse(raw) as StudioItem)
+    } catch {
+      /* not a Quantara item */
+    }
+  }
+
+  const holdings: HoldingIn[] = rows.map((r) => ({ symbol: r.symbol, weight: r.pct / 100 }))
   const submitting = create.isPending || propose.isPending
   const submitError = create.error ?? propose.error
-
   const submit = () => {
+    if (!complete) return
     if (edit) {
-      propose.mutate(
-        { holdings },
-        { onSuccess: () => void navigate({ to: '/portfolios/$portfolioId', params: { portfolioId: edit } }) },
-      )
+      propose.mutate({ holdings }, { onSuccess: () => void navigate({ to: '/portfolios/$portfolioId', params: { portfolioId: edit } }) })
     } else {
+      const n = Number(amount.replace(/[, ]/g, ''))
       create.mutate(
-        { name: name.trim() || 'My portfolio', goal, notional_usd: amount ? toNumber(amount) : null, holdings },
-        {
-          onSuccess: (pr) => void navigate({ to: '/portfolios/$portfolioId', params: { portfolioId: pr.portfolio_id } }),
-        },
+        { name: name.trim() || 'My portfolio', goal, notional_usd: amount && Number.isFinite(n) && n > 0 ? n : null, holdings },
+        { onSuccess: (pr) => void navigate({ to: '/portfolios/$portfolioId', params: { portfolioId: pr.portfolio_id } }) },
       )
     }
   }
 
+  const fitLabel = status === 'over' ? 'Scale down to 100%' : `Fill the remaining ${fmt(left)}% in proportion`
+
   return (
-    <>
-      <PageHeader
-        eyebrow={
-          <Link
-            to={edit ? '/portfolios/$portfolioId' : '/portfolios'}
-            params={edit ? { portfolioId: edit } : undefined}
-            className="inline-flex items-center gap-1 text-dense text-fg-muted hover:text-fg"
-          >
-            <ArrowLeft aria-hidden className="size-3.5" /> {edit ? 'Back to portfolio' : 'Portfolios'}
-          </Link>
-        }
-        title={edit ? 'Change holdings' : 'New portfolio'}
-        description="Choose investments and how much of the portfolio each should be. You'll review the plan before anything is saved as your portfolio."
-      />
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div className="min-w-0 space-y-4">
-          {!edit ? (
-            <section className="min-w-0">
-            <Step n="01" title="Name your portfolio" />
-            <Panel>
-              <div className="grid gap-4 p-5 sm:grid-cols-2">
-                <label className="block sm:col-span-2">
-                  <span className="text-dense text-fg-muted">Name</span>
-                  <input
-                    value={name}
-                    maxLength={80}
-                    onChange={(e) => setName(e.target.value)}
-                    className="mt-1 h-10 w-full rounded-[var(--radius-control)] border border-line bg-surface px-3 text-body-sm text-fg"
-                  />
-                </label>
-                <label className="block">
-                  <span className="text-dense text-fg-muted">Main goal</span>
-                  <select
-                    value={goal}
-                    onChange={(e) => setGoal(e.target.value)}
-                    className="mt-1 h-10 w-full rounded-[var(--radius-control)] border border-line bg-surface px-3 text-body-sm text-fg"
-                  >
-                    {GOALS.map((g) => (
-                      <option key={g.value} value={g.value}>
-                        {g.label}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="block">
-                  <span className="text-dense text-fg-muted">Amount in USD (optional)</span>
+    <div className="pb-24 lg:pb-0">
+      {/* ── Header: the portfolio's name is the title ── */}
+      <header className="mb-8">
+        <Link
+          to={edit ? '/portfolios/$portfolioId' : '/portfolios'}
+          params={edit ? { portfolioId: edit } : undefined}
+          className="inline-flex items-center gap-1 text-dense text-fg-muted hover:text-fg"
+        >
+          <ArrowLeft aria-hidden className="size-3.5" /> {edit ? 'Back to portfolio' : 'Portfolios'}
+        </Link>
+        <p className="mt-4 text-dense font-medium text-accent">Portfolio Studio</p>
+        {edit ? (
+          <h1 className="mt-1 font-display text-[2.5rem] leading-none sm:text-[3.25rem]">Change {editName}</h1>
+        ) : (
+          <>
+            <h1 className="sr-only">New portfolio</h1>
+            <label className="mt-1 block">
+              <span className="sr-only">Portfolio name</span>
+              <input
+                value={name}
+                maxLength={80}
+                onChange={(e) => setName(e.target.value)}
+                className="w-full max-w-2xl border-b border-transparent bg-transparent font-display text-[2.5rem] leading-tight text-fg hover:border-line focus:border-accent focus:outline-none sm:text-[3.25rem]"
+              />
+            </label>
+            <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3 text-dense">
+              <label className="flex items-center gap-2 text-fg-muted">
+                Goal
+                <select
+                  value={goal}
+                  onChange={(e) => setGoal(e.target.value)}
+                  className="h-9 rounded-[8px] border border-line bg-surface px-2 text-body-sm text-fg"
+                >
+                  {GOALS.map((g) => (
+                    <option key={g.value} value={g.value}>
+                      {g.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="flex items-center gap-2 text-fg-muted">
+                Amount you plan (optional)
+                <span className="flex h-9 items-center rounded-[8px] border border-line bg-surface pl-2 text-body-sm text-fg">
+                  $
                   <input
                     inputMode="decimal"
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
-                    placeholder="e.g. 10000"
-                    className="mt-1 h-10 w-full rounded-[var(--radius-control)] border border-line bg-surface px-3 text-body-sm text-fg"
+                    placeholder="10,000"
+                    className="figure h-full w-24 bg-transparent px-1 focus:outline-none"
                   />
-                </label>
-              </div>
-            </Panel>
-            </section>
+                </span>
+              </label>
+            </div>
+          </>
+        )}
+      </header>
+
+      <div className="grid gap-8 lg:grid-cols-[19rem_minmax(0,1fr)] xl:grid-cols-[21rem_minmax(0,1fr)] xl:gap-10">
+        {/* ── Library (desktop) ── */}
+        <aside
+          aria-label="Investment library"
+          className="hidden lg:sticky lg:top-0 lg:flex lg:h-[calc(100dvh-60px-4rem)] lg:flex-col"
+        >
+          <h2 className="mb-3 font-display text-[1.5rem] leading-none">Investments</h2>
+          <p className="mb-4 text-dense text-fg-muted">Drag into your portfolio, or use +.</p>
+          <Library held={held} onAdd={add} className="flex-1" />
+        </aside>
+
+        {/* ── Workspace ── */}
+        <div
+          onDragOver={onDragOver}
+          onDragLeave={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setDropping(false)
+          }}
+          onDrop={onDrop}
+          className={cn(
+            'relative min-w-0 rounded-[var(--radius-sheet)] border-2 border-dashed p-4 transition-colors sm:p-6',
+            dropping ? 'border-accent bg-accent-weak/40' : 'border-transparent bg-surface',
+          )}
+        >
+          <section aria-label="Your portfolio">
+          {dropping ? (
+            <p className="pointer-events-none absolute inset-x-0 top-3 z-10 text-center text-dense font-semibold text-accent">
+              Drop to add to your portfolio
+            </p>
           ) : null}
 
-          <section className="min-w-0">
-          <Step n={edit ? '01' : '02'} title="Choose investments">
-            {rows.length > 1 ? (
-              <Button size="sm" variant="ghost" onClick={() => setRows(spreadEvenly(rows))}>
-                <Scale aria-hidden /> Split evenly
-              </Button>
-            ) : null}
-          </Step>
-          <Panel>
-            <div className="space-y-3 p-5">
-              {example && rows.length > 0 ? (
-                <p className="rounded-[var(--radius-control)] border border-line bg-surface-2/60 px-3 py-2 text-dense text-fg">
-                  <span className="font-semibold">Example starting point: {example}.</span>{' '}
-                  <span className="text-fg-muted">Hand-picked to show a typical mix, not a recommendation. Change anything; Quantara checks the result against your profile.</span>
-                </p>
-              ) : null}
-              <p className="text-dense text-fg-muted">Shares are percentages of the whole portfolio and must add up to 100%.</p>
-              <AddInvestment
-                exclude={new Set(rows.map((r) => r.symbol))}
-                onAdd={(r) => setRows((rs) => (rs.length >= 60 ? rs : [...rs, r]))}
-              />
-              {rows.length > 0 ? (
-                <ul className="divide-y divide-line rounded-[var(--radius-control)] border border-line">
-                  {rows.map((r, i) => {
-                    const bad = r.pct !== '' && !(toNumber(r.pct) > 0 && toNumber(r.pct) <= 100)
-                    return (
-                      <li key={r.symbol} className="flex items-center gap-3 px-3 py-2">
-                        <AssetLogo item={{ ...r, asset_class: r.asset_class ?? (r.symbol === 'CASH' ? 'cash' : 'equity') }} size="sm" />
-                        <div className="min-w-0 flex-1">
-                          <p className="figure text-dense font-semibold text-fg">{r.symbol}</p>
-                          <p className="truncate text-caption text-fg-muted">{r.name}</p>
-                        </div>
-                        <label className="flex items-center gap-1">
-                          <span className="sr-only">Share of {r.symbol} in percent</span>
-                          <input
-                            inputMode="decimal"
-                            value={r.pct}
-                            aria-invalid={bad}
-                            onChange={(e) => setRows((rs) => rs.map((x, j) => (j === i ? { ...x, pct: e.target.value } : x)))}
-                            className={cn(
-                              'h-9 w-20 rounded-[var(--radius-control)] border bg-surface px-2 text-right figure text-body-sm text-fg',
-                              bad ? 'border-negative' : 'border-line',
-                            )}
-                          />
-                          <span className="text-dense text-fg-muted">%</span>
-                        </label>
-                        <Button
-                          size="icon-sm"
-                          variant="ghost"
-                          aria-label={`Remove ${r.symbol}`}
-                          onClick={() => setRows((rs) => rs.filter((_, j) => j !== i))}
-                        >
-                          <Trash2 aria-hidden />
-                        </Button>
-                      </li>
-                    )
-                  })}
-                </ul>
-              ) : (
-                <div>
-                  <p className="text-dense text-fg-muted">
-                    Not sure where to start? Pick an example and adjust it. These are starting points, not recommendations:
-                    Quantara checks whatever you choose against your profile.
-                  </p>
-                  <div className="mt-3 grid gap-2 sm:grid-cols-3">
-                    {STARTERS.map((st) => (
-                      <button
-                        key={st.title}
-                        type="button"
-                        disabled={!catalogue.data}
-                        onClick={() => setRows(st.mix.map(([sym, w]) => ({ symbol: sym, name: nameOf(sym), pct: String(w) })))}
-                        className="rounded-[var(--radius-control)] border border-line bg-bg px-3 py-3 text-left hover:border-accent hover:bg-accent-weak disabled:opacity-60"
-                      >
-                        <span className="block text-dense font-semibold text-fg">{st.title}</span>
-                        <span className="mt-0.5 block text-caption text-fg-muted">{st.text}</span>
-                        <span className="figure mt-2 block text-caption text-accent">
-                          {st.mix.map(([sym, w]) => `${sym} ${w}%`).join(' · ')}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-              <div className="flex items-center justify-between text-dense">
-                <span className="text-fg-muted">Total</span>
-                <span className={cn('figure', balanced ? 'text-positive' : 'text-warning')}>
-                  {formatPercent(total / 100, { dp: 2 })}
-                  {!balanced && rows.length > 0 ? ` · ${total < 100 ? 'add' : 'remove'} ${formatPercent(Math.abs(100 - total) / 100, { dp: 2 })}` : ''}
-                </span>
-              </div>
-              <div className="flex flex-wrap gap-2 pt-1">
-                <Button disabled={!ready || preview.isPending} onClick={() => preview.mutate({ holdings })}>
-                  Check the risks
-                </Button>
-                <Button variant="primary" disabled={!ready || submitting} onClick={submit}>
-                  {edit ? 'Prepare change for approval' : 'Create and review'}
-                </Button>
-              </div>
-              {submitError ? <ErrorState error={submitError} title="Couldn't save the plan" /> : null}
+          {example && rows.length > 0 ? (
+            <p className="mb-5 rounded-[10px] bg-surface-2 px-4 py-3 text-dense text-fg">
+              <span className="font-semibold">Example starting point: {example}.</span> A place to begin, not a recommendation:
+              change anything, and Quantara checks the result against your profile.
+            </p>
+          ) : null}
+
+          <div className="grid items-center gap-5 max-md:grid-cols-[auto_minmax(0,1fr)] md:grid-cols-[auto_minmax(0,1fr)] md:items-start md:gap-10">
+            <AllocationRing rows={rows} meta={meta} />
+            <div className="hidden md:block">
+              <DraftCheck rows={rows} />
             </div>
-          </Panel>
+            <div className="md:hidden">
+              <p className="text-body-sm text-fg-muted">
+                {rows.length === 0
+                  ? 'Choose what to hold, then shape each share.'
+                  : `${rows.length} holding${rows.length === 1 ? '' : 's'}. The check runs at 100%.`}
+              </p>
+              <Button variant="primary" className="mt-3" onClick={() => setSheet(true)}>
+                <Plus aria-hidden /> Add investments
+              </Button>
+            </div>
+          </div>
+
+          <div className="mt-8 flex items-center justify-between gap-3 border-t border-line pt-5">
+            <h2 className="text-body-sm font-semibold text-fg">
+              {rows.length === 0 ? 'Holdings' : `${rows.length} holding${rows.length === 1 ? '' : 's'}`}
+            </h2>
+            <Button size="sm" variant="secondary" onClick={() => setSheet(true)} className="max-md:hidden lg:hidden">
+              <Plus aria-hidden /> Add investments
+            </Button>
+          </div>
+
+          {rows.length === 0 ? (
+            <div className="mt-4 rounded-[14px] border border-line p-5">
+              <p className="text-body-sm text-fg">
+                <span className="hidden lg:inline">Drag investments here from the library, or start from an example.</span>
+                <span className="lg:hidden">Add investments, or start from an example.</span>
+              </p>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+                {STARTERS.map((s, i) => (
+                  <li key={s.title}>
+                    <button
+                      type="button"
+                      onClick={() => useExample(i)}
+                      className="group h-full w-full rounded-[12px] bg-surface-2/70 p-4 text-left transition-colors hover:bg-accent-weak"
+                    >
+                      <span className="block text-body-sm font-semibold text-fg group-hover:text-accent">{s.title}</span>
+                      <span className="mt-1 block text-caption text-fg-muted">{s.text}</span>
+                      <span className="figure mt-2 block text-caption text-fg-subtle">
+                        {s.mix.map(([sym, w]) => `${sym} ${w}%`).join(' · ')}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
+            <ul className="mt-2 -mx-3 divide-y divide-line/70">
+              {rows.map((r) => {
+                const item = meta.get(r.symbol) ?? { symbol: r.symbol, name: r.symbol, asset_class: '' }
+                return (
+                  <HoldingRow
+                    key={r.symbol}
+                    row={r}
+                    item={item}
+                    fresh={fresh === r.symbol}
+                    onCommitStart={snapshot}
+                    onChange={(pct) => setRows((cur) => setShare(cur, r.symbol, pct))}
+                    onRemove={() => remove(r.symbol)}
+                  />
+                )
+              })}
+            </ul>
+          )}
+
+          <div className="mt-8 border-t border-line pt-6 md:hidden">
+            <DraftCheck rows={rows} />
+          </div>
+
+          {/* ── Actions: whole-mix changes say what they do before they run ── */}
+          <div className="sticky bottom-[calc(58px+env(safe-area-inset-bottom))] z-10 -mx-4 mt-6 border-t border-line bg-surface/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 md:-bottom-12 lg:rounded-b-[var(--radius-sheet)]">
+            <div className="flex flex-wrap items-center gap-2">
+              {rows.length > 1 ? (
+                <Button size="sm" variant="ghost" className="max-sm:px-2" onClick={() => apply(splitEvenly(rows))}>
+                  <Scale aria-hidden /> Split evenly
+                </Button>
+              ) : null}
+              {rows.length > 0 && status !== 'complete' ? (
+                <Button size="sm" variant="ghost" className="max-sm:px-2" onClick={() => apply(scaleTo100(rows))}>
+                  <Wand2 aria-hidden />
+                  <span aria-hidden className="sm:hidden">
+                    {status === 'over' ? 'Scale to 100%' : 'Fill to 100%'}
+                  </span>
+                  <span className="max-sm:sr-only">{fitLabel}</span>
+                </Button>
+              ) : null}
+              <Button
+                size="sm"
+                variant="ghost"
+                className="max-sm:px-2"
+                onClick={undo}
+                disabled={history.length === 0}
+                aria-keyshortcuts="Control+Z Meta+Z"
+              >
+                <Undo2 aria-hidden /> <span className="max-sm:sr-only">Undo</span>
+              </Button>
+              <Button variant="primary" className="ml-auto" disabled={!complete || submitting} onClick={submit}>
+                {edit ? 'Review the change' : 'Create and review'} <ArrowRight aria-hidden />
+              </Button>
+            </div>
+            {submitError ? (
+              <ErrorState error={submitError} title="Couldn't save the plan" className="mt-2" />
+            ) : (
+              <p className="mt-1.5 text-caption text-fg-subtle">
+                {complete
+                  ? 'Next you review the plan. Nothing is saved until you approve it.'
+                  : 'The shares must add up to exactly 100%.'}
+              </p>
+            )}
+          </div>
+
+          {removed ? (
+            <output className="animate-rise fixed inset-x-4 bottom-[calc(140px+env(safe-area-inset-bottom))] z-40 mx-auto flex max-w-sm items-center gap-3 rounded-[12px] bg-fg px-4 py-3 text-dense text-canvas shadow-[var(--shadow-overlay)] md:bottom-24">
+              <span className="flex-1 truncate">Removed {removed.name}</span>
+              <button type="button" onClick={undo} className="font-semibold text-frame-accent hover:underline">
+                Undo
+              </button>
+            </output>
+          ) : null}
           </section>
         </div>
-
-        <section className="min-w-0">
-        <Step n={edit ? '02' : '03'} title="Check before you commit" />
-        <div className="space-y-4">
-        {rows.length > 0 && balanced && !invalid ? (
-          <Panel className="p-5">
-            <p className="eyebrow mb-4">Your mix</p>
-            <AllocationDonut
-              label="Planned allocation"
-              items={rows.map((r) => ({ key: r.symbol, label: r.symbol, sub: r.name, weight: toNumber(r.pct) / 100 }))}
-              centre={String(rows.length)}
-              centreLabel={rows.length === 1 ? 'holding' : 'holdings'}
-            />
-          </Panel>
-        ) : null}
-        <Panel aria-live="polite">
-          <PanelHeader title="Risk check" description="How this mix behaved over the last year, and what Quantara's checks found." />
-          {preview.isError ? (
-            <ErrorState error={preview.error} title="Couldn't check the risks" className="m-4" />
-          ) : preview.data ? (
-            <>
-              <div className="grid grid-cols-2 gap-x-4 gap-y-5 border-b border-line p-5 sm:grid-cols-3">
-                <Metric label="Change over the period" metric={preview.data.analytics.period_return} signed />
-                <Metric label="Typical yearly swing" metric={preview.data.analytics.volatility} />
-                <Metric label="Biggest fall" metric={preview.data.analytics.max_drawdown} />
-              </div>
-              {preview.data.analytics.by_asset_class.length ? (
-                <div className="border-b border-line p-5">
-                  <AllocationBar label="By type of investment" items={preview.data.analytics.by_asset_class} />
-                </div>
-              ) : null}
-              <DataNotice issues={dataIssues(preview.data.diagnosis)} className="mx-5 mt-4" />
-              <RiskInsights diagnosis={preview.data.diagnosis} />
-            </>
-          ) : (
-            <EmptyState icon={Search} title="Nothing checked yet" art="storm">
-              When the shares add up to 100%, choose Check the risks to see how the mix has behaved, using real past prices,
-              and whether anything is too much for your profile.
-            </EmptyState>
-          )}
-        </Panel>
-        </div>
-        </section>
       </div>
-    </>
+
+      {/* ── Library (phones and tablets): a bottom sheet ── */}
+      <Dialog.Root open={sheet} onOpenChange={setSheet}>
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/35 backdrop-blur-[2px] lg:hidden" />
+          <Dialog.Content
+            aria-describedby={undefined}
+            className="animate-sheet fixed inset-x-0 bottom-0 z-50 flex h-[85dvh] flex-col rounded-t-[22px] bg-canvas px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[var(--shadow-overlay)] lg:hidden"
+          >
+            <span aria-hidden className="mx-auto mb-3 h-1 w-10 rounded-full bg-line-strong/50" />
+            <div className="mb-3 flex items-center justify-between">
+              <Dialog.Title className="font-display text-[1.6rem] leading-none">Add investments</Dialog.Title>
+              <Dialog.Close asChild>
+                <Button size="sm" variant="primary">
+                  Done
+                </Button>
+              </Dialog.Close>
+            </div>
+            <p className="mb-3 text-dense text-fg-muted">
+              {rows.length} added · {status === 'over' ? `${fmt(-left)}% too much` : `${fmt(Math.max(0, left))}% left to place`}
+            </p>
+            <Library held={held} onAdd={add} draggable={false} className="min-h-0 flex-1" />
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
+    </div>
   )
 }

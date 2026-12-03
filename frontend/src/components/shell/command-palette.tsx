@@ -1,9 +1,8 @@
 import * as Dialog from '@radix-ui/react-dialog'
 import { useNavigate } from '@tanstack/react-router'
 import { Command } from 'cmdk'
-import { Laptop, LogOut, Moon, Search, Sun } from 'lucide-react'
+import { LogOut, Search } from 'lucide-react'
 import { useLogout } from '@/lib/queries'
-import { setThemePreference } from '@/lib/theme'
 import { useNav } from './nav'
 
 const itemCls =
@@ -53,17 +52,6 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
                     <span className="truncate text-dense text-fg-subtle">{item.description}</span>
                   </Command.Item>
                 ))}
-              </Command.Group>
-              <Command.Group heading="Appearance" className={groupCls}>
-                <Command.Item onSelect={() => run(() => setThemePreference('light'))} className={itemCls}>
-                  <Sun aria-hidden /> Use light theme
-                </Command.Item>
-                <Command.Item onSelect={() => run(() => setThemePreference('dark'))} className={itemCls}>
-                  <Moon aria-hidden /> Use dark theme
-                </Command.Item>
-                <Command.Item onSelect={() => run(() => setThemePreference('system'))} className={itemCls}>
-                  <Laptop aria-hidden /> Match system theme
-                </Command.Item>
               </Command.Group>
               <Command.Group heading="Account" className={groupCls}>
                 <Command.Item

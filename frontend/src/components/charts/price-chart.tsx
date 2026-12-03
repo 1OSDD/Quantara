@@ -25,6 +25,11 @@ function dateTicks(points: PricePointLite[], max: number): number[] {
   return Array.from({ length: n }, (_, k) => Math.round((k / (n - 1)) * (points.length - 1)))
 }
 
+/** "Aug 21, 2026": the readout's date, in the viewer's locale. */
+function longDate(iso: string): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+}
+
 function shortDate(iso: string, spanDays: number): string {
   const d = new Date(`${iso}T00:00:00Z`)
   return spanDays > 400
@@ -33,10 +38,15 @@ function shortDate(iso: string, spanDays: number): string {
 }
 
 /**
- * Interactive price chart: real pixel axes (text is never stretched), a crosshair with a value
- * tooltip on hover or touch, and arrow-key stepping for keyboard users. Points are plotted as
- * given, with no smoothing or resampling. Colour follows the change over the range shown, and the
- * change is also stated in text by the caller.
+ * Interactive price chart in the style of a native investing app: the price axis sits on the
+ * right edge so the line uses the full width, a readout above the plot states the date, price and
+ * change for the point under the finger or cursor (nothing floats over the line), and the start
+ * level is marked so a gain or loss reads at a glance. On phones the height follows the width
+ * (about 3:5) instead of a fixed desktop height. Points are plotted as given: no smoothing or
+ * resampling, and the scale always covers the real low and high.
+ *
+ * Touch: a horizontal drag scrubs (touch-action pan-y keeps vertical page scrolling native), and
+ * the crosshair disappears when the finger lifts. Keyboard: arrow keys step through the closes.
  */
 export function PriceChart({
   points,
@@ -67,8 +77,9 @@ export function PriceChart({
     return () => ro.disconnect()
   }, [])
 
-  const compact = width < 480
-  const pad = { t: 16, r: compact ? 8 : 12, b: 28, l: compact ? 48 : 64 }
+  const compact = width < 560
+  const plotH = compact ? Math.round(Math.min(height, Math.max(184, width * 0.6))) : height
+  const pad = { t: 10, r: compact ? 46 : 60, b: 24, l: 2 }
   const geom = useMemo(() => {
     if (points.length < 2) return null
     const vals = points.map((p) => p.value)
@@ -79,14 +90,16 @@ export function PriceChart({
     const y0 = Math.min(lo - margin, ticks[0] ?? lo)
     const y1 = Math.max(hi + margin, ticks[ticks.length - 1] ?? hi)
     const iw = Math.max(1, width - pad.l - pad.r)
-    const ih = height - pad.t - pad.b
+    const ih = plotH - pad.t - pad.b
     const x = (i: number) => pad.l + (i / (points.length - 1)) * iw
     const y = (v: number) => pad.t + (1 - (v - y0) / (y1 - y0)) * ih
-    const line = points.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.value).toFixed(1)}`).join('')
-    const area = `${line}L${x(points.length - 1).toFixed(1)},${pad.t + ih}L${pad.l},${pad.t + ih}Z`
+    const line = points.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(2)},${y(p.value).toFixed(2)}`).join('')
+    const area = `${line}L${x(points.length - 1).toFixed(2)},${pad.t + ih}L${pad.l},${pad.t + ih}Z`
     const days = (Date.parse(points[points.length - 1]!.date) - Date.parse(points[0]!.date)) / 86_400_000
-    return { lo, hi, ticks: ticks.filter((t) => t >= y0 && t <= y1), x, y, line, area, ih, days }
-  }, [points, width, height, compact, pad.l, pad.r, pad.t, pad.b])
+    const shownTicks = ticks.filter((t) => t >= y0 && t <= y1)
+    const whole = shownTicks.every((t) => Number.isInteger(t))
+    return { lo, hi, ticks: shownTicks, whole, x, y, line, area, ih, iw, days }
+  }, [points, width, plotH, compact, pad.l, pad.r, pad.t, pad.b])
 
   const first = points[0]
   const last = points[points.length - 1]
@@ -96,7 +109,8 @@ export function PriceChart({
   const up = last.value >= first.value
   const colour = up ? 'var(--positive)' : 'var(--negative)'
   const h = hover === null ? null : points[hover]
-  const change = h ? h.value / first.value - 1 : null
+  const shown = h ?? last
+  const change = shown.value / first.value - 1
   const summary = `${label}: ${format(first.value)} on ${formatIsoDate(first.date)} to ${format(last.value)} on ${formatIsoDate(last.date)}; low ${format(geom.lo)}, high ${format(geom.hi)}.`
 
   const pick = (e: PointerEvent<SVGRectElement>) => {
@@ -104,11 +118,27 @@ export function PriceChart({
     const frac = (e.clientX - r.left) / r.width
     setHover(Math.max(0, Math.min(points.length - 1, Math.round(frac * (points.length - 1)))))
   }
+  const release = (e: PointerEvent<SVGRectElement>) => {
+    if (e.pointerType !== 'mouse') setHover(null)
+  }
   const hx = hover === null ? 0 : geom.x(hover)
-  const tipLeft = hover === null ? 0 : Math.min(Math.max(hx, pad.l + 70), width - pad.r - 70)
+  const baseY = geom.y(first.value)
 
   return (
     <figure className={cn('relative select-none', className)}>
+      {/* Readout: the point under the finger or cursor, else the latest close. Fixed height, so
+          nothing jumps while scrubbing. */}
+      <div className="flex min-h-11 items-end justify-between gap-3 px-1 pb-2" aria-hidden>
+        <div className="min-w-0">
+          <p className="text-caption text-fg-muted">{h ? longDate(h.date) : `Close, ${longDate(last.date)}`}</p>
+          <p className="font-sans text-[1.0625rem] leading-tight font-semibold text-fg tabular-nums">{format(shown.value)}</p>
+        </div>
+        <p className={cn('shrink-0 text-dense font-semibold tabular-nums', change >= 0 ? 'text-positive' : 'text-negative')}>
+          {change >= 0 ? '+' : ''}
+          {(change * 100).toFixed(2)}%
+          <span className="ml-1 font-normal text-fg-muted">since {shortDate(first.date, geom.days)}</span>
+        </p>
+      </div>
       <div ref={wrap} className="relative rounded-md focus-within:ring-2 focus-within:ring-accent">
         {/* Keyboard and screen-reader access: arrow keys step through the closes. */}
         <input
@@ -120,72 +150,61 @@ export function PriceChart({
           onChange={(e) => setHover(Number(e.target.value))}
           onBlur={() => setHover(null)}
           aria-label={`${summary} Use the arrow keys to read values.`}
-          aria-valuetext={`${formatIsoDate((h ?? last).date)}: ${format((h ?? last).value)}`}
+          aria-valuetext={`${formatIsoDate(shown.date)}: ${format(shown.value)}`}
         />
-        <svg width={width} height={height} className="block touch-pan-y" aria-hidden>
+        <svg width={width} height={plotH} className="block touch-pan-y" aria-hidden shapeRendering="geometricPrecision">
           <defs>
             <linearGradient id={`${gid}-fill`} x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0%" stopColor={colour} stopOpacity="0.16" />
+              <stop offset="0%" stopColor={colour} stopOpacity="0.14" />
               <stop offset="100%" stopColor={colour} stopOpacity="0" />
             </linearGradient>
           </defs>
           {geom.ticks.map((t) => (
             <g key={t}>
-              <line x1={pad.l} x2={width - pad.r} y1={geom.y(t)} y2={geom.y(t)} className="stroke-line" strokeDasharray="2 4" />
-              <text x={pad.l - 8} y={geom.y(t)} dy="0.32em" textAnchor="end" className="fill-fg-subtle text-[11px] tabular-nums">
-                {format(t)}
+              <line x1={pad.l} x2={pad.l + geom.iw} y1={geom.y(t)} y2={geom.y(t)} className="stroke-line" strokeOpacity={0.7} strokeWidth={1} />
+              <text x={width - 2} y={geom.y(t)} dy="0.32em" textAnchor="end" className="fill-fg-subtle text-[10.5px] tabular-nums">
+                {geom.whole ? format(t).replace(/[.,]00(?=\D*$)/, '') : format(t)}
               </text>
             </g>
           ))}
-          <line x1={pad.l} x2={width - pad.r} y1={pad.t + geom.ih} y2={pad.t + geom.ih} className="stroke-line-strong" />
+          {/* Start level: above it the range gained, below it lost. */}
+          <line x1={pad.l} x2={pad.l + geom.iw} y1={baseY} y2={baseY} className="stroke-fg-subtle" strokeOpacity={0.55} strokeDasharray="1 3" strokeLinecap="round" />
           {dateTicks(points, compact ? 3 : 6).map((i, k, arr) => (
             <text
               key={i}
               x={geom.x(i)}
-              y={height - 8}
+              y={plotH - 6}
               textAnchor={k === 0 ? 'start' : k === arr.length - 1 ? 'end' : 'middle'}
-              className="fill-fg-subtle text-[11px]"
+              className="fill-fg-subtle text-[10.5px]"
             >
               {shortDate(points[i]!.date, geom.days)}
             </text>
           ))}
           <path d={geom.area} fill={`url(#${gid}-fill)`} />
-          <path d={geom.line} fill="none" stroke={colour} strokeWidth={2} strokeLinejoin="round" />
+          <path d={geom.line} fill="none" stroke={colour} strokeWidth={1.75} strokeLinejoin="round" strokeLinecap="round" />
           {h && hover !== null ? (
             <g>
-              <line x1={hx} x2={hx} y1={pad.t} y2={pad.t + geom.ih} className="stroke-fg-muted" strokeDasharray="3 3" />
-              <line x1={pad.l} x2={width - pad.r} y1={geom.y(h.value)} y2={geom.y(h.value)} className="stroke-fg-subtle" strokeDasharray="3 3" />
+              <line x1={hx} x2={hx} y1={pad.t} y2={pad.t + geom.ih} className="stroke-fg-muted" strokeWidth={1} />
               <circle cx={hx} cy={geom.y(h.value)} r={4.5} fill={colour} className="stroke-surface" strokeWidth={2} />
             </g>
-          ) : null}
+          ) : (
+            <circle cx={geom.x(points.length - 1)} cy={geom.y(last.value)} r={3} fill={colour} />
+          )}
           <rect
             x={pad.l}
             y={0}
-            width={Math.max(1, width - pad.l - pad.r)}
-            height={height}
+            width={geom.iw}
+            height={plotH}
             fill="transparent"
             onPointerMove={pick}
             onPointerDown={pick}
+            onPointerUp={release}
+            onPointerCancel={release}
             onPointerLeave={(e) => {
               if (e.pointerType === 'mouse') setHover(null)
             }}
           />
         </svg>
-        {h && hover !== null ? (
-          <div
-            className="pointer-events-none absolute top-1 z-10 -translate-x-1/2 rounded-lg border border-line bg-surface px-3 py-2 shadow-[var(--shadow-overlay)]"
-            style={{ left: tipLeft }}
-          >
-            <p className="text-caption whitespace-nowrap text-fg-muted">{formatIsoDate(h.date)}</p>
-            <p className="font-sans text-body-sm font-semibold whitespace-nowrap text-fg tabular-nums">{format(h.value)}</p>
-            {change !== null && hover > 0 ? (
-              <p className={cn('text-caption font-medium whitespace-nowrap tabular-nums', change >= 0 ? 'text-positive' : 'text-negative')}>
-                {change >= 0 ? '+' : ''}
-                {(change * 100).toFixed(2)}% since {formatIsoDate(first.date)}
-              </p>
-            ) : null}
-          </div>
-        ) : null}
       </div>
     </figure>
   )

@@ -343,25 +343,33 @@ function Flow({ account, name }: { account: AccountSettings; name: string }) {
 function Frame({ children, progress, onBack, onSkip, busy }: { children: ReactNode; progress: number; onBack?: () => void; onSkip?: () => void; busy?: boolean }) {
   return (
     <div className="flex min-h-dvh flex-col bg-canvas">
-      <header className="sticky top-0 z-10 border-b border-line bg-canvas/90 pt-[env(safe-area-inset-top)] backdrop-blur-md">
-        <div className="mx-auto flex h-14 max-w-2xl items-center gap-3 px-4">
+      {/* The same navy frame as the app and the sign-in pages, so setup reads as one journey. */}
+      <header className="sticky top-0 z-10 bg-frame pt-[env(safe-area-inset-top)] text-frame-fg">
+        <div className="mx-auto flex h-[60px] max-w-2xl items-center gap-3 px-4">
           {onBack ? (
-            <Button variant="ghost" size="icon" aria-label="Back" onClick={onBack} disabled={busy} className="size-11">
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Back"
+              onClick={onBack}
+              disabled={busy}
+              className="size-11 text-frame-muted hover:bg-frame-2 hover:text-frame-fg"
+            >
               <ArrowLeft aria-hidden />
             </Button>
           ) : (
             <Link to="/welcome" aria-label="Quantara" className="flex size-11 items-center justify-center">
-              <QuantaraMark title="" className="size-6" />
+              <QuantaraMark title="" className="size-7 text-white" />
             </Link>
           )}
           <progress
             aria-label="Setup progress"
             max={100}
             value={Math.round(progress * 100)}
-            className="h-1.5 flex-1 appearance-none overflow-hidden rounded-full bg-surface-2 [&::-moz-progress-bar]:bg-accent [&::-webkit-progress-bar]:bg-surface-2 [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-accent [&::-webkit-progress-value]:transition-[width] [&::-webkit-progress-value]:duration-300"
+            className="h-1.5 flex-1 appearance-none overflow-hidden rounded-full bg-frame-2 [&::-moz-progress-bar]:bg-frame-accent [&::-webkit-progress-bar]:bg-frame-2 [&::-webkit-progress-value]:rounded-full [&::-webkit-progress-value]:bg-frame-accent [&::-webkit-progress-value]:transition-[width] [&::-webkit-progress-value]:duration-300"
           />
           {onSkip ? (
-            <Button variant="ghost" size="sm" onClick={onSkip} disabled={busy}>
+            <Button variant="ghost" size="sm" onClick={onSkip} disabled={busy} className="text-frame-muted hover:bg-frame-2 hover:text-frame-fg">
               Skip for now
             </Button>
           ) : null}

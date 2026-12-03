@@ -24,7 +24,7 @@ const STATES: Record<
   STALE: { label: 'Stale', icon: TriangleAlert, tone: 'text-warning', description: 'Older than expected for the market state.' },
   CACHED: { label: 'Cached', icon: Archive, tone: 'text-warning', description: 'Provider unavailable; last cached value with its age.' },
   UNAVAILABLE: { label: 'Unavailable', icon: CircleSlash, tone: 'text-negative', description: 'No trustworthy value; nothing is substituted.' },
-  REPLAY: { label: 'Replay', icon: History, tone: 'text-replay', description: 'Deterministic historical replay — not live data.' },
+  REPLAY: { label: 'Replay', icon: History, tone: 'text-replay', description: 'Historical replay, not live data.' },
 }
 
 export function freshnessMeta(state: Freshness) {

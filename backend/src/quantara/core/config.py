@@ -61,6 +61,11 @@ class Settings(BaseSettings):
     singleton_watchdog_seconds: float = Field(
         default=5.0, gt=0, alias="QUANTARA_SINGLETON_WATCHDOG_SECONDS"
     )
+    # Seconds a starting instance waits for the lock before giving up (0 = fail at once). Hosts
+    # that start the new container before stopping the old one (Railway) need a wait here.
+    singleton_wait_seconds: float = Field(
+        default=0.0, ge=0, le=900, alias="QUANTARA_SINGLETON_WAIT_SECONDS"
+    )
     scheduler_enabled: bool = Field(default=True, alias="QUANTARA_SCHEDULER_ENABLED")
 
     # Provider credentials (P1+). Only presence is ever reported, never values.
@@ -117,6 +122,18 @@ class Settings(BaseSettings):
     smtp_user: str = Field(default="", alias="QUANTARA_SMTP_USER")
     smtp_password: SecretStr = Field(default=SecretStr(""), alias="QUANTARA_SMTP_PASSWORD")
     smtp_from: str = Field(default="", alias="QUANTARA_SMTP_FROM")
+
+    @field_validator("database_url", mode="before")
+    @classmethod
+    def _psycopg_driver(cls, value: object) -> object:
+        """Hosted Postgres (Railway, Heroku-style) hands out ``postgres://`` or ``postgresql://``
+        URLs; Quantara ships only the psycopg 3 driver, so name it explicitly."""
+        raw = value.get_secret_value() if isinstance(value, SecretStr) else value
+        if isinstance(raw, str):
+            for prefix in ("postgres://", "postgresql://"):
+                if raw.startswith(prefix):
+                    return "postgresql+psycopg://" + raw[len(prefix) :]
+        return value
 
     @field_validator("role")
     @classmethod

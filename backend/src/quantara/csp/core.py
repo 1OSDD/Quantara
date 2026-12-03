@@ -667,6 +667,18 @@ class _Search:
                 if failed:
                     node.outcome, node.failed = "violation", failed
             else:
+                # The new value itself must satisfy its constraints: forward checking only prunes
+                # *other* variables, so a constraint whose scope is just `var` (a one-member group
+                # minimum) or whose other variables are all assigned would otherwise go unchecked.
+                for c in self.csp.by_var[var]:
+                    if c.violated(a, domains, self.ctr):
+                        failed = c.name
+                        break
+                if failed:
+                    node.outcome, node.failed = "violation", failed
+                    self._trace(node)
+                    del a[var]
+                    continue
                 if self.o.inference == "fc":
                     child, pr, wipe = forward_check(self.csp, a, domains, var, self.ctr)
                 else:

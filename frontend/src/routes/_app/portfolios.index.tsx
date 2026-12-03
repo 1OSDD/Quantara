@@ -3,10 +3,10 @@ import { Link, createFileRoute } from '@tanstack/react-router'
 import { BriefcaseBusiness, Plus } from 'lucide-react'
 import { EmptyState, ErrorState, PageHeader } from '@/components/states/states'
 import { Button } from '@/components/ui/button'
-import { Badge, Panel, Skeleton } from '@/components/ui/primitives'
+import { Panel, Skeleton } from '@/components/ui/primitives'
 import { GOALS, portfoliosQuery } from '@/lib/domain'
-import { formatIsoDate, formatPercent } from '@/lib/format'
-import { AssetLogo } from '@/components/market/market-bits'
+import { formatDay, formatPercent } from '@/lib/format'
+import { AllocationRibbon } from '@/components/viz/portfolio-viz'
 
 export const Route = createFileRoute('/_app/portfolios/')({
   component: PortfoliosPage,
@@ -25,7 +25,7 @@ function PortfoliosPage() {
     <>
       <PageHeader
         title="Portfolios"
-        description="Plan a mix of investments and see its risks. Nothing changes until you approve it, and Quantara never places trades."
+        description="Plan a mix of investments and see its risks. Nothing changes until you approve it."
         actions={newButton}
       />
       {q.isError ? (
@@ -40,43 +40,48 @@ function PortfoliosPage() {
           </EmptyState>
         </Panel>
       ) : (
-        <ul className="grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {q.data.map((p) => (
-            <li key={p.id} className="min-w-0">
-              <Link
-                to="/portfolios/$portfolioId"
-                params={{ portfolioId: p.id }}
-                className="block h-full rounded-[var(--radius-panel)] border border-line bg-surface p-5 hover:border-line-strong"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-body-sm font-semibold text-fg">{p.name}</p>
-                    <p className="text-dense text-fg-muted">
-                      {GOALS.find((g) => g.value === p.goal)?.label ?? p.goal}
+        <ul className="divide-y divide-line border-y border-line">
+          {q.data.map((p) => {
+            const goal = GOALS.find((g) => g.value === p.goal)?.label ?? p.goal
+            return (
+              <li key={p.id}>
+                <Link
+                  to="/portfolios/$portfolioId"
+                  params={{ portfolioId: p.id }}
+                  className="group grid gap-5 py-7 transition-colors md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-12"
+                >
+                  <div className="min-w-0">
+                    <p className="font-display text-[2rem] leading-none text-fg group-hover:text-accent sm:text-[2.25rem]">{p.name}</p>
+                    <p className="mt-2 text-dense text-fg-muted">
+                      {[goal, `${p.holdings.length} holding${p.holdings.length === 1 ? '' : 's'}`, `created ${formatDay(p.created_at)}`].join(', ')}
                     </p>
-                  </div>
-                  {p.pending_proposals > 0 ? <Badge tone="warning">Waiting for your approval</Badge> : null}
-                </div>
-                {p.holdings.length === 0 ? (
-                  <p className="mt-4 text-dense text-fg-muted">No approved holdings yet.</p>
-                ) : (
-                  <ul className="mt-4 space-y-1">
-                    {p.holdings.slice(0, 4).map((h) => (
-                      <li key={h.symbol} className="flex items-center justify-between gap-3 text-dense">
-                        <AssetLogo item={h} size="xs" />
-                        <span className="min-w-0 flex-1 truncate text-fg">{h.name}</span>
-                        <span className="figure text-fg-muted">{formatPercent(h.weight, { dp: 1 })}</span>
-                      </li>
-                    ))}
-                    {p.holdings.length > 4 ? (
-                      <li className="text-caption text-fg-subtle">and {p.holdings.length - 4} more</li>
+                    {p.pending_proposals > 0 ? (
+                      <p className="mt-3 inline-flex items-center gap-2 text-dense font-medium text-accent">
+                        <span aria-hidden className="size-2 rounded-full bg-brass" />
+                        Waiting for your approval
+                      </p>
                     ) : null}
-                  </ul>
-                )}
-                <p className="mt-4 text-caption text-fg-subtle">Created {formatIsoDate(p.created_at)}</p>
-              </Link>
-            </li>
-          ))}
+                  </div>
+                  <div className="min-w-0 self-center">
+                    {p.holdings.length === 0 ? (
+                      <p className="text-dense text-fg-muted">No approved holdings yet.</p>
+                    ) : (
+                      <>
+                        <AllocationRibbon holdings={p.holdings} legend={false} height="h-8" />
+                        <p className="figure mt-2 truncate text-caption text-fg-muted">
+                          {p.holdings
+                            .slice()
+                            .sort((a, b) => b.weight - a.weight)
+                            .map((h) => `${h.symbol === 'CASH' ? 'Cash' : h.symbol} ${formatPercent(h.weight, { dp: 0 })}`)
+                            .join(', ')}
+                        </p>
+                      </>
+                    )}
+                  </div>
+                </Link>
+              </li>
+            )
+          })}
         </ul>
       )}
     </>

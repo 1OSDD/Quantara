@@ -23,7 +23,7 @@ class UserSettings(Base):
     )
     # {"step": str, "answers": {...}, "completed_at": iso | None, "first_portfolio": str | None}
     onboarding: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False, default=dict)
-    # {"goal": str | None, "exclusions": [str], "theme": "system" | "light" | "dark"}
+    # {"goal": str | None, "exclusions": [str], "theme": "light" (default) | "dark" | "system"}
     preferences: Mapped[dict[str, Any]] = mapped_column(JSONB, nullable=False, default=dict)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()

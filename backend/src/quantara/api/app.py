@@ -70,6 +70,7 @@ def build_runtime(settings: Settings) -> Runtime:
         event_bus=InProcessEventBus(),
         jobs=LocalJobRunner(),
         scheduler_enabled=settings.scheduler_enabled,
+        lock_wait_seconds=settings.singleton_wait_seconds,
     )
 
 

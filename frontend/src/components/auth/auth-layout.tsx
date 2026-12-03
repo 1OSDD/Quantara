@@ -13,50 +13,65 @@ export function AuthLayout({ title, intro, children, footer }: { title: string; 
   return (
     <div className="grid min-h-dvh bg-canvas lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
       <main className="flex flex-col px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-12 sm:py-8">
-        <Link to="/welcome" className="flex w-fit items-center gap-2.5 rounded-md" aria-label="Quantara, about">
-          <QuantaraMark title="" />
-          <span className="font-display text-[1.6rem] leading-none text-fg">Quantara</span>
-        </Link>
-        <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
+        {/* Below lg the cover is hidden, so the navy frame becomes a band at the top: the same
+            frame as the app header and onboarding, which makes the entry pages read as one journey. */}
+        <header className="-mx-5 -mt-[max(1.5rem,env(safe-area-inset-top))] bg-frame px-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-6 text-frame-fg sm:-mx-12 sm:-mt-8 sm:px-12 sm:pt-6 lg:m-0 lg:bg-transparent lg:p-0 lg:text-fg">
+          <Link to="/welcome" className="flex w-fit items-center gap-2.5 rounded-md" aria-label="Quantara, about">
+            <QuantaraMark title="" className="text-white lg:text-accent dark:lg:text-white" />
+            <span className="font-display text-[1.6rem] leading-none text-white lg:text-fg">Quantara</span>
+          </Link>
+          <p className="mt-3 font-display text-[1.25rem] leading-tight text-frame-accent italic lg:hidden">
+            Intelligent investment decision support
+          </p>
+        </header>
+        <div className="mx-auto flex w-full max-w-sm flex-1 flex-col pt-10 pb-12 lg:justify-center lg:py-10">
           <h1 className="font-display text-[2.5rem] leading-none text-fg sm:text-[2.75rem]">{title}</h1>
           {intro ? <div className="mt-2 text-body-sm text-fg-muted">{intro}</div> : null}
           <div className="mt-8">{children}</div>
           {footer ? <div className="mt-6 space-y-2 text-dense text-fg-muted">{footer}</div> : null}
         </div>
         <p className="text-caption text-fg-subtle">
-          Academic decision-support system (ICS 487). Not investment advice; no trades are executed.
+          <Link to="/about" className="underline underline-offset-2 hover:text-fg">
+            About Quantara
+          </Link>
         </p>
       </main>
-      <aside aria-hidden className="relative hidden overflow-hidden border-l border-line bg-surface-2/40 lg:block">
+      <aside aria-hidden className="relative hidden min-h-dvh flex-col overflow-hidden bg-frame text-frame-fg lg:flex">
         <AuthCover />
       </aside>
     </div>
   )
 }
 
-/** Editorial cover after the presentation's title slide; the engraving is decorative (public domain, see /art/CREDITS.json). */
+/** Cover panel on the navy frame. The text sits above the engraving in normal flow, so the art
+ * only ever fills the space left below it (public-domain engraving, see /art/CREDITS.json). */
 export function AuthCover() {
   return (
-    <div className="absolute inset-0 flex flex-col p-12 xl:p-16">
-      <p className="font-display text-[5.5rem] leading-[0.94] text-fg xl:text-[7rem]">Quantara</p>
-      <p className="mt-3 font-display text-[1.9rem] leading-tight text-accent">Intelligent Investment Decision Support</p>
-      <ol className="mt-10 max-w-lg border-t border-rule">
-        {[
-          ['Every number has a source.', 'Prices, dates and freshness are shown, never invented.'],
-          ['The engines calculate; the AI explains.', 'Language models never compute the figures.'],
-          ['You decide.', 'Every change is a proposal you approve. No trades are ever placed.'],
-        ].map(([t, d], i) => (
-          <li key={t} className="flex gap-4 border-b border-rule py-4">
-            <span className="figure pt-1 text-caption text-accent">0{i + 1}</span>
-            <span>
-              <span className="block text-body-sm font-semibold text-fg">{t}</span>
-              <span className="block text-dense text-fg-muted">{d}</span>
-            </span>
-          </li>
-        ))}
-      </ol>
-      <img src="/art/storm.webp" alt="" className="engraving absolute right-0 bottom-0 left-0 h-[38%] w-full object-cover object-top" />
-    </div>
+    <>
+      <div className="px-12 pt-20 xl:px-16 xl:pt-24">
+        <p className="font-display text-[4.5rem] leading-[0.92] text-white xl:text-[5.75rem]">Quantara</p>
+        <p className="mt-3 font-display text-[1.6rem] leading-tight text-frame-accent italic">Intelligent investment decision support</p>
+        <ol className="mt-10 max-w-lg border-t border-frame-muted/25">
+          {[
+            ['Every number has a source.', 'Prices carry their provider and date, and nothing is invented.'],
+            ['Answers you can check.', 'The advisor explains figures; it never makes them up.'],
+            ['You decide.', 'Every change waits for your approval.'],
+          ].map(([t, d], i) => (
+            <li key={t} className="grid grid-cols-[2rem_minmax(0,1fr)] gap-3 border-b border-frame-muted/25 py-4">
+              <span className="font-display text-[1.4rem] leading-none text-frame-accent">{i + 1}</span>
+              <span>
+                <span className="block text-body-sm font-semibold">{t}</span>
+                <span className="block text-dense text-frame-muted">{d}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div className="relative mt-10 min-h-[7rem] flex-1">
+        <img src="/art/storm.webp" alt="" className="engraving-frame absolute inset-0 size-full object-cover object-[50%_20%]" />
+        <span className="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-frame to-transparent" />
+      </div>
+    </>
   )
 }
 

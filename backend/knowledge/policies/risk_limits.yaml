@@ -2,7 +2,7 @@
 # regulatory requirements. They turn portfolio statistics into plain-language risk insights and
 # can be changed by a knowledge engineer (a new version is then recorded).
 policy_id: risk_limits
-version: 1.3.0  # 1.3.0: commodity_max, growth_min, cash_max, look-through; 1.2.0: spread_min_risky_weight; 1.1.0: risk_aversion per profile
+version: 1.5.0  # 1.5.0: cash only when held or chosen, diversifiers; 1.4.0: stale_material_sessions; 1.3.0: commodity_max, growth_min, cash_max, look-through; 1.2.0: spread_min_risky_weight; 1.1.0: risk_aversion per profile
 label: Quantara policy assumption
 default_profile: balanced
 
@@ -94,9 +94,18 @@ general:
   spread_min_risky_weight: 0.5 # ...and only when at least half is outside cash
   diversification_ratio_min: 1.15
   meta_min_weight: 0.05        # MR-DQ-01: data problems matter for holdings above 5%
+  stale_material_sessions: 2   # RSK-DQ-003, MR-DQ-01, monitoring M1: a price counts as out of date for analysis
+                               # only when at least 2 expected sessions (crypto: days) are missing. One late
+                               # provider day barely moves 1-year statistics; the date is still shown.
 
 # Quantara classification of funds that already spread money across a whole market.
 broad_market_funds: [SPY, IVV, VOO, VTI, DIA, IWM, VEA, VWO, SCHD, AGG, BND]
+
+# 1.5.0: cash enters a suggestion only when the investor holds it or adds it; cash_min and cash_max
+# then apply to it. When the investments considered cannot meet the profile's limits, the optimiser
+# also considers these broad funds (US and international stocks, bonds, gold) instead of parking
+# the rest in cash. Every suggestion is still solved under the same limits and risk-checked.
+diversifiers: [VTI, VEA, AGG, SHY, IEF, GLD]
 
 # Look-through (1.3.0): funds whose holdings Quantara has from a recorded source. S&P 500 trackers
 # use knowledge/reference/sp500.json (SPY daily holdings). Other equity funds (QQQ, VTI, VEA, ...)

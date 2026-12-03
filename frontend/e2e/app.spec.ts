@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { INVESTOR, expectNoA11yViolations, setTheme, shot, signIn } from './helpers'
+import { INVESTOR, expectNoA11yViolations, setTheme, shot, signIn, studioAdd } from './helpers'
 
 test.describe('Shell and access', () => {
   test('anonymous visitors are redirected to sign in', async ({ page }, info) => {
@@ -78,11 +78,8 @@ test.describe('Investor flows', () => {
   test('a new portfolio waits for approval, then shows its risk check', async ({ page }, info) => {
     await signIn(page)
     await page.goto('/portfolios/new')
-    const add = page.getByPlaceholder(/Add an investment/)
-    for (const sym of ['BTC/USD', 'CASH']) {
-      await add.fill(sym === 'CASH' ? 'cash' : 'bitcoin')
-      await page.getByRole('list', { name: 'Search results' }).getByRole('button', { name: new RegExp(sym.replace('/', '\\/')) }).first().click()
-    }
+    await studioAdd(page, 'bitcoin', /BTC\/USD/)
+    await studioAdd(page, 'cash', /CASH/)
     await page.getByRole('button', { name: 'Split evenly' }).click()
     await page.getByRole('button', { name: 'Create and review' }).click()
     await expect(page.getByRole('heading', { name: 'Review your new portfolio' })).toBeVisible()
@@ -95,11 +92,8 @@ test.describe('Investor flows', () => {
   test('improving a portfolio suggests mixes and needs approval', async ({ page }, info) => {
     await signIn(page)
     await page.goto('/portfolios/new')
-    const add = page.getByPlaceholder(/Add an investment/)
-    for (const [q, sym] of [['bitcoin', 'BTC/USD'], ['cash', 'CASH']] as const) {
-      await add.fill(q)
-      await page.getByRole('list', { name: 'Search results' }).getByRole('button', { name: new RegExp(sym.replace('/', '\\/')) }).first().click()
-    }
+    await studioAdd(page, 'bitcoin', /BTC\/USD/)
+    await studioAdd(page, 'cash', /CASH/)
     await page.getByRole('button', { name: 'Split evenly' }).click()
     await page.getByRole('button', { name: 'Create and review' }).click()
     await page.getByRole('button', { name: 'Approve' }).click()
@@ -200,7 +194,7 @@ test.describe('Technical area', () => {
   test('command palette navigates by keyboard', async ({ page }, info) => {
     test.skip(info.project.name === 'mobile', 'keyboard shortcut is a desktop affordance')
     await signIn(page)
-    await expect(page.getByRole('button', { name: /Search or jump to/ })).toBeVisible()
+    await expect(page.getByRole('button', { name: /Search investments, pages, help/ })).toBeVisible()
     await page.keyboard.press('Control+k')
     await expect(page.getByRole('dialog')).toBeVisible()
     await page.keyboard.type('markets')

@@ -251,3 +251,32 @@ def test_spec_validation() -> None:
         AllocationSpec(assets=tuple(f"X{i}" for i in range(26)))
     with pytest.raises(ValueError, match="unknown"):
         AllocationSpec(assets=("A",), upper={"B": 0.1})
+
+
+@pytest.mark.parametrize("algorithm", ["A1", "A5", "A8"])
+def test_a_one_member_group_minimum_holds_with_propagation(algorithm: str) -> None:
+    """Regression (2026-12-03): with forward checking, the assigned value was not checked against
+    its own constraints, so "cash at least 3%" (a group of one) could be left at zero."""
+    from quantara.csp.allocation import AllocationSpec, Group, build_csp
+    from quantara.csp.core import SearchOptions, solve
+
+    spec = AllocationSpec(
+        assets=("BTC/USD", "CASH", "ETH/USD", "VTI", "AGG"),
+        grid=0.05,
+        upper={"CASH": 0.3},
+        lower={},
+        min_position=0.02,
+        locked={},
+        excluded=frozenset(),
+        groups=(
+            Group("crypto", "Crypto", ("BTC/USD", "ETH/USD"), hi=0.05, source="policy"),
+            Group("equity", "Stocks", ("VTI",), hi=0.7, source="policy"),
+            Group("cash", "Cash", ("CASH",), lo=0.03, source="policy"),
+        ),
+        min_holdings=None,
+        max_holdings=2,
+    )
+    res = solve(build_csp(spec), algorithm, SearchOptions(max_nodes=20_000, trace_limit=0))
+    assert res.solution is not None
+    assert res.solution["CASH"] >= 1
+    assert sum(1 for v in res.solution.values() if v) <= 2

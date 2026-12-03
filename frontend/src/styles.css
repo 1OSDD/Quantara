@@ -13,24 +13,24 @@
 /* ── Colour tokens: must match src/design-system/tokens.ts (enforced by tokens.test.ts) ── */
 :root,
 [data-theme='light'] {
-  --bg: #F4EFE3;
-  --surface: #FCFAF4;
-  --surface-2: #EEE8DA;
-  --border: #DDD6C6;
-  --border-strong: #7D8194;
-  --text: #121A33;
-  --text-muted: #3B4157;
-  --text-subtle: #5C6071;
-  --accent: #2440A8;
-  --accent-hover: #172A80;
-  --accent-fg: #FAF7EF;
-  --accent-weak: #DCE2F3;
-  --positive: #0E6E38;
-  --negative: #B42318;
-  --warning: #8F4E00;
-  --info: #2F5DA8;
+  --bg: #F3EFE6;
+  --surface: #FFFDF9;
+  --surface-2: #ECE7DB;
+  --border: #DCD5C6;
+  --border-strong: #7C8196;
+  --text: #0F1733;
+  --text-muted: #3A4058;
+  --text-subtle: #585D71;
+  --accent: #2340B0;
+  --accent-hover: #172C86;
+  --accent-fg: #FBF8F1;
+  --accent-weak: #DDE3F5;
+  --positive: #0B6B3A;
+  --negative: #B3261E;
+  --warning: #8A4B00;
+  --info: #2D5BA6;
   --replay: #6B3FA0;
-  --navy: #172A80;
+  --navy: #172C86;
   /* Categorical allocation palette: distinct hues, so neighbouring slices never blur together. */
   --seg-1: #2440A8;
   --seg-2: #0F766E;
@@ -52,25 +52,31 @@
   --ac-real-estate: #7C3AED;
   --ac-crypto: #C2410C;
   --ac-cash: #6B665C;
+  --frame: #0F1838;
+  --frame-2: #1A2550;
+  --frame-fg: #EEE9DC;
+  --frame-muted: #A9B1D0;
+  --brass: #D9AA57;
+  --frame-accent: #AFC0F8; /* royal blue, lightened for text and marks on the navy frame */
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --bg: #0D1533;
-  --surface: #131D42;
-  --surface-2: #1A2550;
-  --border: #2B3768;
-  --border-strong: #6F7CAD;
-  --text: #F4EFE3;
-  --text-muted: #C9D1EC;
-  --text-subtle: #A9B3D8;
-  --accent: #A3B5F2;
-  --accent-hover: #BECBF6;
-  --accent-fg: #0E1A52;
-  --accent-weak: #22306B;
-  --positive: #74D19C;
-  --negative: #FF9584;
-  --warning: #F5C451;
+  --bg: #0A1128;
+  --surface: #10193A;
+  --surface-2: #16214A;
+  --border: #253263;
+  --border-strong: #6E7BAE;
+  --text: #EFE9DB;
+  --text-muted: #C6CEEA;
+  --text-subtle: #A6B0D6;
+  --accent: #A4B6F7;
+  --accent-hover: #C0CDF9;
+  --accent-fg: #0C1650;
+  --accent-weak: #1F2C66;
+  --positive: #6FD39B;
+  --negative: #FF968A;
+  --warning: #F2C25A;
   --info: #93B2F5;
   --replay: #C6A8F5;
   --navy: #0A1029;
@@ -94,6 +100,12 @@
   --ac-real-estate: #B79CF5;
   --ac-crypto: #F59A5B;
   --ac-cash: #B8B2A7;
+  --frame: #050917;
+  --frame-2: #111A38;
+  --frame-fg: #EDE7D8;
+  --frame-muted: #9CA6CB;
+  --brass: #E6B862;
+  --frame-accent: #AFC0F8;
   color-scheme: dark;
 }
 
@@ -120,6 +132,12 @@
   --font-serif: 'Instrument Serif', 'Cambria', Georgia, serif;
   --font-mono: 'Plex Mono', 'Consolas', ui-monospace, monospace;
   --color-navy: var(--navy);
+  --color-frame: var(--frame);
+  --color-frame-2: var(--frame-2);
+  --color-frame-fg: var(--frame-fg);
+  --color-frame-muted: var(--frame-muted);
+  --color-brass: var(--brass);
+  --color-frame-accent: var(--frame-accent);
   --color-navy-fg: var(--navy-fg);
   --color-rule: var(--rule);
   --color-negative-weak: var(--negative-weak);
@@ -132,8 +150,9 @@
   --color-ac-crypto: var(--ac-crypto);
   --color-ac-cash: var(--ac-cash);
 
-  --radius-control: 8px;
-  --radius-panel: 14px;
+  --radius-control: 7px;
+  --radius-panel: 8px;
+  --radius-sheet: 20px;
   --shadow-overlay: var(--shadow-overlay);
 
   /* Type scale (UI_UX_SPEC §2.2) */
@@ -172,11 +191,7 @@
     min-height: 100dvh;
     line-height: 1.5;
     background-color: var(--bg);
-    background-image: radial-gradient(ellipse at 50% 30%, var(--paper-glow), transparent 70%), url('/art/paper.png');
-    background-size: 100% 100%, 320px 320px;
-    background-attachment: fixed;
   }
-  [data-theme='dark'] body { background-image: radial-gradient(ellipse at 30% 20%, var(--paper-glow), transparent 70%); }
   h1, h2, h3 { line-height: 1.2; font-weight: 600; letter-spacing: -0.005em; }
   ::selection { background: color-mix(in oklab, var(--accent) 28%, transparent); }
   :focus-visible {
@@ -234,19 +249,19 @@
 }
 /* Functional section headings: sans, so data pages read as a modern financial product. */
 @utility section-title {
-  font-family: var(--font-sans);
-  font-size: 1.1875rem;
-  line-height: 1.3;
-  font-weight: 600;
-  letter-spacing: -0.012em;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.01em;
   color: var(--text);
 }
 @utility eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  font-weight: 600;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  letter-spacing: 0;
+  font-weight: 500;
   color: var(--text-subtle);
 }
 /* Figures: tabular sans numerals (aligned columns without a typewriter look). */
@@ -267,5 +282,59 @@
   user-select: none;
   mix-blend-mode: multiply;
 }
+/* Engraving on the navy frame (both themes): paper drops out, the lines read as warm light. */
+@utility engraving-frame {
+  pointer-events: none;
+  user-select: none;
+  filter: grayscale(1) invert(1) sepia(0.45) brightness(0.95);
+  mix-blend-mode: screen;
+  opacity: 0.5;
+}
 [data-theme='dark'] .engraving { mix-blend-mode: screen; filter: invert(1) hue-rotate(180deg) brightness(0.9); opacity: 0.55; }
 .display-em em, em.display-em { font-style: italic; color: var(--accent); }
+
+/* Portfolio Studio share slider: filled to the value, 24px thumb (28px on touch screens). */
+.studio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+.studio-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--accent) 0 var(--fill, 0%), var(--surface-2) var(--fill, 0%) 100%);
+}
+.studio-range::-moz-range-track { height: 6px; border-radius: 999px; background: var(--surface-2); }
+.studio-range::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--accent); }
+.studio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  margin-top: -9px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  box-shadow: 0 1px 3px rgb(15 23 51 / 0.25);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.studio-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+}
+.studio-range:active::-webkit-slider-thumb { transform: scale(1.15); }
+.studio-range:focus-visible { outline: none; }
+.studio-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px color-mix(in oklab, var(--accent) 30%, transparent); }
+@media (pointer: coarse) {
+  .studio-range::-webkit-slider-thumb { width: 28px; height: 28px; margin-top: -11px; }
+}
+
+/* Swipeable chip and tab rows: scroll by touch, wheel or keyboard without a visible bar. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}

@@ -12,7 +12,7 @@ import uuid
 from datetime import datetime
 from typing import Any
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
@@ -80,6 +80,9 @@ class RiskDiagnosis(BaseModel):
     trace_id: uuid.UUID | None
     rulebase_ref: str
     policy_ref: str
+    # The profile's numeric limits (Quantara policy assumptions), so screens can place a figure
+    # against the investor's own limit (e.g. volatility against vol_max) without re-deriving it.
+    limits: dict[str, float] = Field(default_factory=dict)
     assumption: str = (
         "Limits used here are Quantara policy assumptions, not industry standards or advice "
         "rules. No finding means none of these checks was triggered, not that the portfolio "
@@ -200,14 +203,26 @@ def build_facts(  # noqa: PLR0912, PLR0915 (one block per fact family, kept toge
     return wm
 
 
-def stale_symbols(db: Session, symbols: list[str], now: datetime) -> set[str]:
+def stale_symbols(
+    db: Session, symbols: list[str], now: datetime, *, min_lag: int | None = None
+) -> set[str]:
+    """Holdings whose prices are materially out of date: at least ``min_lag`` expected sessions
+    (crypto: days) missing, by default the policy's ``stale_material_sessions`` (Quantara policy
+    assumption). A smaller lag is still reported by the freshness state and the as-of date."""
+    if min_lag is None:
+        min_lag = int(load_policy("risk_limits").data["general"]["stale_material_sessions"])
     rows = db.execute(
         select(Instrument.symbol, Instrument.type, func.max(PriceBarDaily.session_date))
         .join(PriceBarDaily, PriceBarDaily.symbol == Instrument.symbol)
         .where(Instrument.symbol.in_(symbols))
         .group_by(Instrument.symbol, Instrument.type)
     )
-    return {s for s, t, last in rows if classify(t, last, now).freshness is Freshness.STALE}
+    out: set[str] = set()
+    for s, t, last in rows:
+        st = classify(t, last, now)
+        if st.freshness is Freshness.STALE and st.lag >= min_lag:
+            out.add(s)
+    return out
 
 
 def diagnose(
@@ -301,4 +316,9 @@ def diagnose(
         trace_id=trace_id,
         rulebase_ref=rulebase.ref,
         policy_ref=policy.ref,
+        limits={
+            k: float(v)
+            for k, v in prof.items()
+            if isinstance(v, int | float) and not isinstance(v, bool) and k != "risk_aversion"
+        },
     )

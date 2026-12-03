@@ -18,7 +18,10 @@ test.describe('Welcome, registration and onboarding', () => {
 
   test('a new investor registers, answers the questions and starts from a labelled example', async ({ page }, info) => {
     const email = `e2e-new-${Date.now()}-${info.project.name}@example.test`
+    // Light is the default even when the device prefers dark; dark is only ever a choice.
+    await page.emulateMedia({ colorScheme: 'dark' })
     await page.goto('/welcome')
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
     await page.getByRole('link', { name: /Create (your )?account/ }).first().click()
     await expect(page.getByRole('heading', { name: 'Create your account' })).toBeVisible()
     await expectNoA11yViolations(page)
@@ -32,6 +35,7 @@ test.describe('Welcome, registration and onboarding', () => {
 
     await expect(page).toHaveURL(/\/onboarding/)
     await expect(page.getByRole('heading', { name: 'Welcome, Sam.' })).toBeVisible()
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light')
     await expectNoA11yViolations(page)
     await shot(page, `onboarding-intro-${info.project.name}`)
     await page.getByRole('button', { name: /Let’s begin/ }).click()

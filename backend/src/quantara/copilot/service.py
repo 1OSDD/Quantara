@@ -184,7 +184,7 @@ def status(settings: Settings) -> AdvisorStatus:
     return AdvisorStatus(
         ai_available=False,
         mode="guided",
-        message="Quantara answers common questions with its own analysis. Conversational AI is not switched on for this server.",
+        message="AI chat is turned off, so the advisor answers common questions with Quantara's own analysis.",
     )
 
 

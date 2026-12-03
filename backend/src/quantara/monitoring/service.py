@@ -124,6 +124,9 @@ def _raise(
     return a
 
 
+VOL_FIT_RULE = "RSK-FIT-001"
+
+
 def check_portfolio(
     db: Session, p: Portfolio, now: datetime, policy: Policy | None = None
 ) -> list[Alert]:
@@ -147,7 +150,21 @@ def check_portfolio(
             out.append(a)
 
     # Rule M1: data for a holding has gone stale (no learning: a data fact, not a preference).
-    for s in sorted(stale_symbols(db, symbols, now)):
+    stale_now = stale_symbols(db, symbols, now)
+    # A stale-price alert describes a condition, not an event: once the holding's prices have
+    # caught up it is closed as "resolved", so a past delay is never presented as a current one.
+    for old in db.scalars(
+        select(Alert).where(
+            Alert.user_id == p.user_id,
+            Alert.portfolio_id == p.id,
+            Alert.kind == "stale",
+            Alert.status == "open",
+        )
+    ):
+        if old.subject not in stale_now:
+            old.status = "resolved"
+            old.decided_at = now
+    for s in sorted(stale_now):
         add(
             _raise(
                 db,
@@ -229,7 +246,9 @@ def check_portfolio(
             )
         diag = diagnose(db, holdings, analytics, user_id=p.user_id, now=now, persist=False)
         for ins in diag.insights:
-            if ins.severity != "high":
+            # RSK-FIT-001 (volatility above the profile) is Rule M3's subject, with its learned
+            # band; raising it here as well would show the investor the same alert twice.
+            if ins.severity != "high" or ins.rule_id == VOL_FIT_RULE:
                 continue
             add(
                 _raise(

@@ -78,6 +78,6 @@ test.afterAll(async ({ browser }) => {
   // Leave the shared test account on the system theme, as the other specs expect.
   const page = await browser.newPage()
   await signIn(page, INVESTOR)
-  await saveAccountTheme(page, 'system')
+  await saveAccountTheme(page, 'light')
   await page.close()
 })

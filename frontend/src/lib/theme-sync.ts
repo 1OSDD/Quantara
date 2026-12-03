@@ -5,23 +5,16 @@ import { getThemePreference, setThemePreference, useTheme, type ThemePreference 
 
 /**
  * The theme follows the account across devices. The browser copy (theme.ts) only paints the
- * first frame before the account loads. An explicit choice saved on the server wins; a choice
- * made in this browser before accounts stored it is uploaded once.
+ * first frame before the account loads; the account's saved choice then applies. Accounts that
+ * never chose are light (the server's default), never switched by the operating system.
  */
 export function useThemeSync(): void {
   const account = useQuery(accountQuery)
-  const { mutate } = useSavePreferences()
-  const prefs = account.data?.preferences
+  const theme = account.data?.preferences.theme
   // Runs when the account's stored theme changes, not on every local change.
   useEffect(() => {
-    if (!prefs) return
-    const preference = getThemePreference()
-    if (prefs.theme !== 'system') {
-      if (prefs.theme !== preference) setThemePreference(prefs.theme)
-    } else if (preference !== 'system') {
-      mutate({ ...prefs, theme: preference })
-    }
-  }, [prefs, mutate])
+    if (theme && theme !== getThemePreference()) setThemePreference(theme)
+  }, [theme])
 }
 
 /** Theme choice for menus and settings: applies at once and saves to the account. */
@@ -33,7 +26,7 @@ export function useThemeChoice(): { preference: ThemePreference; choose: (p: The
     preference,
     choose: (p) => {
       setThemePreference(p)
-      const prefs = account.data?.preferences ?? { goal: null, exclusions: [], theme: 'system' as const }
+      const prefs = account.data?.preferences ?? { goal: null, exclusions: [], theme: 'light' as const }
       save.mutate({ ...prefs, theme: p })
     },
   }

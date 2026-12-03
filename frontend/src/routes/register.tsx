@@ -97,8 +97,7 @@ function RegisterPage() {
             {register.isPending ? 'Creating your account…' : 'Create account'}
           </Button>
           <p className="text-caption text-fg-subtle">
-            Your portfolios, profile and advisor chats are private to your account. Quantara is for learning; it
-            never places trades.
+            Your portfolios, profile and advisor chats are private to your account.
           </p>
         </form>
       )}

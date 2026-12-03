@@ -16,3 +16,15 @@ experiments/data
 frontend/dist
 frontend/e2e/.results
 frontend/.tanstack
+credentials*.json
+docs
+presentation
+scripts
+experiments
+artifacts/*
+!artifacts/experiments
+frontend/test-results
+frontend/playwright-report
+frontend/blob-report
+frontend/coverage
+backend/tests

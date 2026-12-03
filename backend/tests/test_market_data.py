@@ -374,3 +374,16 @@ def test_alpaca_total_return_route_and_chained_update(catalog: sessionmaker[Sess
     assert closes["2026-11-24"] == pytest.approx(101.0)  # stored history untouched
     assert closes["2026-11-25"] == pytest.approx(102.0)
     assert closes["2026-11-27"] == pytest.approx(103.0)
+
+
+def test_alpaca_stock_end_stays_outside_the_blocked_recent_window() -> None:
+    from quantara.data.providers import alpaca_stock_end
+
+    # 19:53 ET on Dec 2: the Dec 2 close is settled, but a bare "2026-12-02" covers the whole
+    # day and Alpaca's free plan answers 403 (recent SIP data). A timestamp 16 minutes back works.
+    evening = datetime(2026, 12, 3, 0, 53, tzinfo=UTC)
+    assert alpaca_stock_end(date(2026, 12, 2), evening) == "2026-12-03T00:37:00Z"
+    # Once the whole day is older than the window, the plain date is used.
+    assert alpaca_stock_end(date(2026, 12, 1), evening) == "2026-12-01"
+    morning = datetime(2026, 12, 3, 14, 0, tzinfo=UTC)
+    assert alpaca_stock_end(date(2026, 12, 2), morning) == "2026-12-02"

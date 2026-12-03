@@ -60,3 +60,16 @@ export async function expectNoA11yViolations(page: Page) {
 export async function shot(page: Page, name: string) {
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true })
 }
+
+/** Add an investment in the Portfolio Studio: from the side library on wide screens, or from the
+ * bottom sheet on phones (closed again afterwards). */
+export async function studioAdd(page: Page, query: string, name: RegExp) {
+  await expect(page.getByRole('region', { name: 'Your portfolio' })).toBeVisible()
+  const openSheet = page.getByRole('button', { name: 'Add investments' }).filter({ visible: true })
+  const onPhone = (await openSheet.count()) > 0
+  if (onPhone) await openSheet.first().click()
+  const scope = onPhone ? page.getByRole('dialog', { name: 'Add investments' }) : page.getByRole('complementary', { name: 'Investment library' })
+  await scope.getByPlaceholder(/Add an investment/).fill(query)
+  await scope.getByRole('list', { name: 'Search results' }).getByRole('button', { name }).first().click()
+  if (onPhone) await scope.getByRole('button', { name: 'Done' }).click()
+}

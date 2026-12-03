@@ -79,7 +79,6 @@ function AlertRow({ a }: { a: AlertOut }) {
   )
 }
 
-/** What needs attention: monitoring alerts with feedback that tunes their sensitivity. */
 /** Open stale-price alerts for a portfolio as one data issue (or none). */
 export function staleAlertIssue(alerts: AlertOut[] | undefined, portfolioId?: string): DataIssue[] {
   const stale = (alerts ?? []).filter(
@@ -93,6 +92,7 @@ export function staleAlertIssue(alerts: AlertOut[] | undefined, portfolioId?: st
       key: 'stale-alerts',
       title: stale.length === 1 ? 'A price has not updated' : `${stale.length} prices have not updated`,
       text: `The last known price is used for ${names.join(', ')}; figures that depend on it may be out of date.`,
+      material: true,
     },
   ]
 }
@@ -101,11 +101,14 @@ export function AlertsPanel({
   portfolioId,
   className,
   dataNotice = true,
+  compact = false,
 }: {
   portfolioId?: string
   className?: string
   /** Show the gathered stale-price notice here (off where the page already shows it). */
   dataNotice?: boolean
+  /** Ledger column on Home: smaller heading, shorter empty state. */
+  compact?: boolean
 }) {
   const q = useQuery(alertsQuery)
   const check = useCheckAlerts()
@@ -116,8 +119,8 @@ export function AlertsPanel({
   )
   return (
     <section aria-labelledby="attention-title" className={className}>
-      <div className="flex items-end justify-between gap-3 border-b border-rule pb-2">
-        <h2 id="attention-title" className="font-display text-[1.6rem] leading-none">
+      <div className={cn('flex items-end justify-between gap-3', compact ? 'mb-2' : 'border-b border-rule pb-2')}>
+        <h2 id="attention-title" className={cn('font-display leading-none', compact ? 'text-[1.5rem]' : 'text-[1.6rem]')}>
           What needs attention
         </h2>
         <Button size="sm" variant="ghost" onClick={() => check.mutate()} disabled={check.isPending}>
@@ -131,8 +134,9 @@ export function AlertsPanel({
         <div className="flex items-start gap-3 py-5 text-dense text-fg-muted">
           <BellRing aria-hidden className="mt-0.5 size-4 shrink-0 text-accent" />
           <p>
-            Nothing needs your attention right now. Quantara checks your portfolios every day for large price moves, risk
-            above your profile, stale prices and due reviews.
+            {compact
+              ? 'Nothing right now. Quantara checks every day for large moves, risk above your profile and due reviews.'
+              : 'Nothing needs your attention right now. Quantara checks your portfolios every day for large price moves, risk above your profile, stale prices and due reviews.'}
           </p>
         </div>
       ) : (

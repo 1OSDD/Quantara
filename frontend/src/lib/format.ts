@@ -118,3 +118,13 @@ export function providerLabel(p: string | null | undefined): string {
     .map((x) => PROVIDER_NAMES[x] ?? x.charAt(0).toUpperCase() + x.slice(1))
     .join(' and ')
 }
+
+/** Calendar date for reading, e.g. "Dec 2, 2026" (or "Dec 2026" with ``month``). Parsed as a
+ * plain date, so a session date never shifts by a day across time zones. */
+export function formatDay(value: string | null | undefined, opts: { month?: boolean } = {}): string {
+  if (!value) return EM_DASH
+  const [y, m, d] = value.slice(0, 10).split('-').map(Number)
+  if (!y || !m || !d) return EM_DASH
+  const dt = new Date(Date.UTC(y, m - 1, d))
+  return dt.toLocaleDateString('en-US', opts.month ? { month: 'short', year: 'numeric', timeZone: 'UTC' } : { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+}

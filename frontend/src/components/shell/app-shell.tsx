@@ -1,5 +1,5 @@
-import { Outlet } from '@tanstack/react-router'
-import { useEffect, useState } from 'react'
+import { Outlet, useRouter } from '@tanstack/react-router'
+import { useEffect, useRef, useState } from 'react'
 import { FreshnessProvider } from '@/components/data/freshness-registry'
 import type { Session } from '@/lib/queries'
 import { useThemeSync } from '@/lib/theme-sync'
@@ -45,6 +45,16 @@ export function AppShell({ session }: { session: Session }) {
   useThemeSync()
   const [collapsed, toggle] = useSidebarCollapsed()
   const [paletteOpen, setPaletteOpen] = useState(false)
+  const mainRef = useRef<HTMLElement>(null)
+  const router = useRouter()
+  // The sheet scrolls on its own on larger screens: start each new page at its top.
+  useEffect(
+    () =>
+      router.subscribe('onResolved', ({ pathChanged }) => {
+        if (pathChanged) mainRef.current?.scrollTo({ top: 0 })
+      }),
+    [router],
+  )
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -65,17 +75,22 @@ export function AppShell({ session }: { session: Session }) {
       >
         Skip to content
       </a>
-      <div className="flex min-h-dvh bg-canvas">
+      {/* Frame and sheet: the navy rail and header form an L around the page, which sits on its own
+          paper sheet and scrolls independently on larger screens (ADR-040). */}
+      <div className="min-h-dvh bg-canvas md:grid md:h-dvh md:grid-cols-[auto_minmax(0,1fr)] md:grid-rows-[60px_minmax(0,1fr)] md:overflow-hidden md:bg-frame">
         <Sidebar collapsed={collapsed} onToggle={toggle} />
-        <div className="flex min-w-0 flex-1 flex-col">
-          <TopBar session={session} onOpenPalette={() => setPaletteOpen(true)} />
+        <TopBar session={session} onOpenPalette={() => setPaletteOpen(true)} />
+        <main
+          id="main"
+          ref={mainRef}
+          tabIndex={-1}
+          className="sheet relative min-w-0 bg-canvas px-4 pt-6 pb-28 outline-none sm:px-6 md:overflow-y-auto md:overscroll-contain md:rounded-tl-[var(--radius-sheet)] md:px-8 md:pt-8 md:pb-12 xl:px-12"
+        >
           <OfflineBanner />
-          <main id="main" tabIndex={-1} className="flex-1 px-4 pt-6 pb-24 outline-none sm:px-6 md:pb-10 lg:px-8">
-            <div className="mx-auto w-full max-w-[1440px]">
-              <Outlet />
-            </div>
-          </main>
-        </div>
+          <div className="mx-auto w-full max-w-[1400px]">
+            <Outlet />
+          </div>
+        </main>
       </div>
       <MobileNav />
       <UpdatePrompt />

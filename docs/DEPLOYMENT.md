@@ -75,6 +75,43 @@ budget below caps the total. **Nothing has been purchased.**
 6. Check: `https://<name>/readyz` answers 200; sign in; register a test student with the code.
 7. Schedule backups (§7).
 
+### 4b. Railway (chosen for the classroom deployment, 2026-12-03)
+
+Railway builds the repository's `Dockerfile` (`railway.json`). Facts checked on docs.railway.com
+on 2026-12-03:
+- Railway injects `PORT`, and the container listens on it.
+- With no healthcheck path, a new deploy becomes active when its container starts, and the old one
+  then gets SIGTERM (overlap 0 s by default).
+
+1. Create a project with a **PostgreSQL** service and an app service from this repository (GitHub, or
+   `railway up` from a local checkout; `.gitignore` keeps `.env`, `credentials*.json` and local data out).
+2. App service variables (Railway's Variables tab; never in the repository):
+   - `QUANTARA_DATABASE_URL=${{Postgres.DATABASE_URL}}`. A `postgres://` or `postgresql://` URL is
+     accepted and switched to the psycopg driver.
+   - `QUANTARA_ENV=production`, `QUANTARA_COOKIE_SECURE=true`, `FORWARDED_ALLOW_IPS=*` (behind
+     Railway's proxy, so client IPs reach the rate limits).
+   - `QUANTARA_SECRET_KEY`: a new random value of at least 32 characters.
+   - `QUANTARA_PUBLIC_URL` and `QUANTARA_CORS_ORIGINS`: `https://<service>.up.railway.app`, or the custom domain.
+   - `QUANTARA_REGISTRATION_CODE=<class code>`.
+   - `QUANTARA_SINGLETON_WAIT_SECONDS=120`: a new deploy waits for the previous instance to release
+     the single-instance lock (ADR-029) instead of failing.
+   - Provider keys, `OPENROUTER_API_KEY`, `COPILOT_ENABLED=true`, and `COPILOT_MODEL` as on the
+     development machine. Sonnet 4.6 stays the primary model.
+3. **Do not set a healthcheck path.** A new deploy only takes the lock after the old instance stops. A
+   healthcheck would keep the old instance running until the new one answers, which never happens,
+   and the deploy would fail after the timeout. Keep one replica.
+4. Generate a domain (Settings → Networking). Migrations run on every start (`alembic upgrade head`;
+   all migrations are additive).
+5. Create the instructor's account in the service shell (`railway ssh`), never through registration:
+   `quantara create-user --email <instructor> --role admin --role investor`.
+6. Check: `/readyz` answers 200; sign in; register a test student with the code; open a price chart.
+
+The image's runtime files were checked on 2026-12-03 without Docker, by staging exactly the
+Dockerfile's runtime `COPY` sources and loading every policy, rule base, the S&P 500 reference list,
+the built frontend and the stored experiment results from that copy. The image itself has not yet
+been built: Docker is not installed locally and CI runs only on a push. Railway's build is the first
+real build.
+
 ## 5. Accounts (ADR-037)
 
 - **Registration** creates an investor account only. The role is fixed on the server: a request

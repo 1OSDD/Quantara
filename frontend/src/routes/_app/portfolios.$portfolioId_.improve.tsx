@@ -393,7 +393,7 @@ function ImprovePage() {
               <MixComparison key={view.record_id ?? 'v'} view={view} busy={propose.isPending} onUse={(alt) => use(alt, view)} />
               {view.risk ? (
                 <Panel>
-                  <PanelHeader title="Risk check of the suggested mix" description="Quantara's rule checks run on the suggested alternative." />
+                  <PanelHeader title="Risk check of the suggested mix" />
                   <RiskInsights diagnosis={view.risk} />
                 </Panel>
               ) : null}

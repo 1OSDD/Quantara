@@ -30,7 +30,8 @@ class Onboarding(BaseModel):
 class Preferences(BaseModel):
     goal: Literal["grow_wealth", "save_for_goal", "income", "preserve", "learn"] | None = None
     exclusions: list[str] = Field(default_factory=list, max_length=20)
-    theme: Literal["system", "light", "dark"] = "system"
+    # Light unless the investor chose otherwise; "system" (follow the device) is opt-in.
+    theme: Literal["system", "light", "dark"] = "light"
 
 
 class AccountSettings(BaseModel):

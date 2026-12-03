@@ -557,9 +557,13 @@ def _policy_constraints(  # noqa: PLR0912, PLR0915 - one block per policy limit
     prof: dict[str, Any],
     broad: set[str],
     trackers: dict[str, set[str]] | None = None,
+    *,
+    cash_floor: bool = True,
 ) -> list[str]:
     """Translate the profile's policy limits (risk_limits.yaml) into optimiser constraints.
 
+    Cash is a candidate only when the investor holds it or adds it (1.5.0); its profile minimum
+    and maximum then apply as written. ``cash_floor`` is False when the investor excludes it.
     Returns plain-language notes about limits that had to be adapted to the candidates."""
     notes: list[str] = []
     by_class: dict[str, list[str]] = {}
@@ -621,25 +625,15 @@ def _policy_constraints(  # noqa: PLR0912, PLR0915 - one block per policy limit
             )
 
     if CASH in c.names:
-        if float(prof["cash_min"]) > 0:
+        if cash_floor and float(prof["cash_min"]) > 0:
             c.groups.append(
                 Group("cash", "Cash", (CASH,), lo=float(prof["cash_min"]), source="policy")
             )
             c.sources["group_min:cash"] = "profile"
         if "cash_max" in prof and float(prof["cash_max"]) < 1.0:
-            cash_max = float(prof["cash_max"])
-            others = [s for s in c.names if s != CASH]
-            reach_others = _reach(c, others)
-            need = 0.0 if reach_others is None else 1.0 - reach_others
-            if need > cash_max:
-                cash_max = min(1.0, round(need + 0.005, 3))
-                notes.append(
-                    f"Your profile suggests at most {float(prof['cash_max']):.0%} in cash, but "
-                    "with only these investments and their limits about "
-                    f"{need:.0%} has to stay in cash; adding other investments would let more "
-                    "of it be invested."
-                )
-            c.cap(CASH, cash_max, "profile")
+            # Never raised to absorb what the other limits leave over (1.5.0): when the
+            # investments cannot add up to 100%, broad funds are considered instead (optimize).
+            c.cap(CASH, float(prof["cash_max"]), "profile")
 
     # Growth floor (best fit / best return only), reduced to what the candidates can reach.
     floor = float(prof.get("growth_min", 0.0))
@@ -695,7 +689,11 @@ def _metric(  # noqa: PLR0917
 # ── Main entry point ──────────────────────────────────────────────────
 
 
-def optimize(  # noqa: PLR0912, PLR0915 - one orchestration pass, sections commented
+def _meets_limits(view: OptimizationView) -> bool:
+    return view.available and view.conflict is None and view.recommended is not None
+
+
+def optimize(
     db: Session,
     *,
     user_id: uuid.UUID,
@@ -706,9 +704,94 @@ def optimize(  # noqa: PLR0912, PLR0915 - one orchestration pass, sections comme
     now: datetime | None = None,
     profile: str | None = None,
 ) -> OptimizationView:
-    """``profile`` overrides the investor's saved profile (portfolio drafts for a stated risk
+    """Suggested mixes for these holdings under the profile's limits.
+
+    Cash is never added on the investor's behalf: it is considered only when it is held or added
+    (and may then move within the cash limits). When the investments considered cannot meet the
+    limits, the policy's broad diversifier funds are considered too and the suggestion says so;
+    if that does not help either, the original explanation of the conflict is returned.
+
+    ``profile`` overrides the investor's saved profile (portfolio drafts for a stated risk
     level); it must be one of the policy's profiles."""
     now = now or datetime.now(UTC)
+    policy = load_policy("risk_limits")
+    considered = {*(h["symbol"] for h in holdings), *body.add}
+    diversifiers = [str(s) for s in policy.data.get("diversifiers", [])]
+    # An exclusion of a diversifier that is not otherwise considered only shapes the second pass.
+    first_body = body.model_copy(
+        update={"exclude": [s for s in body.exclude if s in considered or s not in diversifiers]}
+    )
+    kw: dict[str, Any] = {
+        "user_id": user_id,
+        "portfolio_id": portfolio_id,
+        "version": version,
+        "holdings": holdings,
+        "now": now,
+        "profile": profile,
+    }
+    view = _optimize_once(db, body=first_body, **kw)
+    used_body = first_body
+    only_cash = not (considered - {CASH})  # nothing priced to build on
+    if (view.available and not _meets_limits(view)) or only_cash:
+        extra = [
+            s
+            for s in diversifiers
+            if s not in considered and s not in body.exclude and s not in body.keep
+        ][: max(0, MAX_CANDIDATES - len(considered))]
+        tried = _usable(db, extra)
+        if tried:
+            wider_body = body.model_copy(update={"add": [*body.add, *tried]})
+            wider = _optimize_once(db, body=wider_body, **kw)
+            if _meets_limits(wider):
+                rec = next(a for a in wider.alternatives if a.key == wider.recommended)
+                used = [w.symbol for w in rec.weights if w.symbol in tried and w.weight > 0]
+                wider.notes.insert(
+                    0,
+                    "Your current investments alone cannot meet your profile's limits, so broad "
+                    f"funds were considered as well ({', '.join(tried)}). The suggestion uses "
+                    + (", ".join(used) if used else "none of them")
+                    + ". Cash is never added unless you hold it or choose it.",
+                )
+                view, used_body = wider, wider_body
+            else:
+                # The wider run's conflict names what really blocks a suggestion (not the lack of
+                # other investments), so it is the one explained.
+                if wider.available:
+                    view, used_body = wider, wider_body
+                view.notes.insert(
+                    0,
+                    "Your current investments cannot meet your profile's limits, and adding broad "
+                    f"funds ({', '.join(tried)}) did not make it possible either. The limits "
+                    "below explain what conflicts; cash is not added to fill the gap.",
+                )
+    if view.available:
+        view.record_id = _record(db, user_id, now, view, used_body, policy.ref)
+    return view
+
+
+def _usable(db: Session, symbols: list[str]) -> list[str]:
+    """Investable diversifiers that have prices in the database."""
+    if not symbols:
+        return []
+    insts = {
+        i.symbol: i for i in db.scalars(select(Instrument).where(Instrument.symbol.in_(symbols)))
+    }
+    ok = [s for s in symbols if s in insts and insts[s].investable]
+    series = load_closes(db, ok)
+    return [s for s in ok if s in series]
+
+
+def _optimize_once(  # noqa: PLR0912, PLR0915 - one orchestration pass, sections commented
+    db: Session,
+    *,
+    user_id: uuid.UUID,
+    portfolio_id: uuid.UUID,
+    version: int,
+    holdings: list[dict[str, Any]],
+    body: OptimizeIn,
+    now: datetime,
+    profile: str | None = None,
+) -> OptimizationView:
     policy = load_policy("risk_limits")
     profile_class, assumed = profile_for(db, user_id, policy)
     if profile is not None:
@@ -726,8 +809,8 @@ def optimize(  # noqa: PLR0912, PLR0915 - one orchestration pass, sections comme
     )
     current = {h["symbol"]: float(h["weight"]) for h in holdings}
 
-    # 1. Candidates
-    wanted = list(dict.fromkeys([*current, *body.add, CASH]))
+    # 1. Candidates: the holdings and what the investor added. Cash only when held or added.
+    wanted = list(dict.fromkeys([*current, *body.add]))
     insts = {
         i.symbol: i for i in db.scalars(select(Instrument).where(Instrument.symbol.in_(wanted)))
     }
@@ -785,6 +868,7 @@ def optimize(  # noqa: PLR0912, PLR0915 - one orchestration pass, sections comme
             prof,
             set(policy.data["broad_market_funds"]),
             trackers_from_policy(policy.data),
+            cash_floor=CASH not in body.exclude,
         )
     )
     for s in body.exclude:
@@ -833,7 +917,6 @@ def optimize(  # noqa: PLR0912, PLR0915 - one orchestration pass, sections comme
             view.alternatives = [
                 _current_alt(names, insts, w0, mu, cov, rf, end, window, basis, return_ok)
             ]
-            view.record_id = _record(db, user_id, now, view, body, policy.ref)
             return view
 
     # 4. Stage B: alternatives on the same feasible set
@@ -955,8 +1038,22 @@ def optimize(  # noqa: PLR0912, PLR0915 - one orchestration pass, sections comme
         )
 
     view.available = True
-    view.record_id = _record(db, user_id, now, view, body, policy.ref)
     return view
+
+
+def returns_with_gaps(prices: np.ndarray) -> np.ndarray:
+    """Simple returns on a calendar that may start before the series does.
+
+    A crypto-only window follows the 7-day calendar, so when it opens on a weekend the
+    benchmark has no close yet and forward-filling cannot help. Steps without a price at
+    either end are NaN (left out by the caller) instead of failing the whole request.
+    """
+    p = np.asarray(prices, dtype=np.float64)
+    out = np.full(max(p.shape[0] - 1, 0), np.nan)
+    has = np.isfinite(p) & (p > 0)
+    step = has[1:] & has[:-1]
+    out[step] = p[1:][step] / p[:-1][step] - 1.0
+    return out
 
 
 def _estimates(  # noqa: PLR0915 - one estimation pass, sections commented
@@ -1009,7 +1106,7 @@ def _estimates(  # noqa: PLR0915 - one estimation pass, sections commented
         mkt = load_closes(db, [proxy]).get(proxy)
         if mkt is not None:
             closes = mkt.closes.reindex(pd.Index(data.dates)).ffill()
-            m_r = am.simple_returns(closes.to_numpy())
+            m_r = returns_with_gaps(closes.to_numpy())
             ok = np.isfinite(m_r)
             if int(ok.sum()) >= MIN_OBSERVATIONS:
                 b = capm_betas(data.r[ok][:, risky], m_r[ok])

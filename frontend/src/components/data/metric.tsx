@@ -1,12 +1,13 @@
-import { TriangleAlert } from 'lucide-react'
 import { Tooltip } from '@/components/ui/primitives'
 import { cn } from '@/lib/cn'
-import { EM_DASH, formatBasisPoints, formatInteger, formatIsoDate, formatPercent, formatPrice, formatRatio, providerLabel } from '@/lib/format'
+import { EM_DASH, formatBasisPoints, formatDay, formatInteger, formatIsoDate, formatPercent, formatPrice, formatRatio, providerLabel } from '@/lib/format'
 import { BASIS_LABEL, type Metric as MetricT } from '@/lib/metric'
 import { FreshnessBadge } from './freshness-badge'
 import { useReportFreshness } from './freshness-registry'
 
-const OUT_OF_DATE = new Set(['STALE', 'CACHED', 'REPLAY'])
+/** States that keep a visible mark on the value itself: replayed history (watermark) and a
+ * cached value while the provider is down. An older close is shown by its date instead. */
+const MARKED = new Set(['CACHED', 'REPLAY'])
 
 export function formatMetricValue(m: MetricT, opts: { signed?: boolean; dp?: number } = {}): string {
   if (m.value === null) return EM_DASH
@@ -49,9 +50,8 @@ function ProvenanceCard({ metric }: { metric: MetricT }) {
         ))}
       </dl>
       {metric.warnings.map((w) => (
-        <p key={w.code} className="flex gap-1.5 text-warning">
-          <TriangleAlert aria-hidden className="mt-0.5 size-3.5 shrink-0" />
-          <span>{w.message}</span>
+          <p key={w.code} className="border-l-2 border-warning pl-2 text-fg">
+          {w.message}
         </p>
       ))}
     </div>
@@ -91,18 +91,16 @@ export function Metric({
             size === 'lg' ? 'figure text-[2.25rem] font-semibold leading-none tracking-tight' : 'figure text-section font-medium tracking-tight',
             unavailable && 'text-fg-subtle',
           )}
-          aria-label={`${label}: ${unavailable ? `unavailable — ${metric.unavailable_reason}` : text}`}
+          aria-label={`${label}: ${unavailable ? `unavailable — ${metric.unavailable_reason}` : text}${metric.warnings.length > 0 ? ' (has notes)' : ''}`}
         >
-          {text}
-          {metric.warnings.length > 0 ? (
-            <TriangleAlert aria-hidden className="ml-1.5 inline size-4 align-[-2px] text-warning" />
-          ) : null}
+          <span className={cn(metric.warnings.length > 0 && 'underline decoration-warning/70 decoration-dotted underline-offset-4')}>{text}</span>
         </button>
       </Tooltip>
-        {/* Freshness is shown once per section (DataStatus); a value only carries its own mark
-            when it is genuinely out of date, so stale data is never presented as current. */}
-        {OUT_OF_DATE.has(metric.freshness) && !unavailable ? (
-          <FreshnessBadge state={metric.freshness} />
+        {/* Freshness is shown once per section (DataStatus). An older close carries its date, so it
+            is never presented as current; replayed or cached values keep their badge. */}
+        {MARKED.has(metric.freshness) && !unavailable ? <FreshnessBadge state={metric.freshness} /> : null}
+        {metric.freshness === 'STALE' && metric.as_of && !unavailable ? (
+          <span className="text-caption text-fg-subtle">close of {formatDay(metric.as_of)}</span>
         ) : null}
         {/* Total return is the norm and goes unlabelled; price return (no dividends) is flagged. */}
         {metric.return_derived && metric.source.basis === 'split_only' && !unavailable ? (

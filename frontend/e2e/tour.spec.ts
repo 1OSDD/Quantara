@@ -55,8 +55,8 @@ test.describe('screenshot tour', () => {
     await visit(page, '/portfolios/new', 'builder', p)
     await investorClean(page)
     await page.getByRole('button', { name: /Simple three-fund mix/ }).click()
-    await page.getByRole('button', { name: 'Check the risks' }).click()
-    await expect(page.getByText('Typical yearly swing').first()).toBeVisible({ timeout: 60_000 })
+    // The Studio's draft check runs by itself once the mix adds up to 100%.
+    await expect(page.getByText('Typical yearly swing', { exact: true }).filter({ visible: true })).toBeVisible({ timeout: 60_000 })
     await page.waitForLoadState('networkidle')
     await shot(page, `${p}-builder-checked`)
     await investorClean(page)
@@ -95,10 +95,10 @@ test.describe('screenshot tour', () => {
     }
     await visit(page, '/advisor', 'advisor', p)
     // Saved chats (kept in the account, so they persist between runs) can share this title;
-    // pick the suggestion, not a history entry.
+    // pick the visible suggestion (phones and desktop render separate lists), not a history entry.
     await page
       .locator('button:not([aria-label="Conversation history"] button)')
-      .filter({ hasText: /^How risky is my portfolio\?$/ })
+      .filter({ hasText: /^How risky is my portfolio\?$/, visible: true })
       .first()
       .click()
     // The answer arrives with its risk card (a typed block drawn from the risk engine's result).

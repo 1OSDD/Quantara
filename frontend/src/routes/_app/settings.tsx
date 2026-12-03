@@ -19,9 +19,9 @@ export const Route = createFileRoute('/_app/settings')({
 })
 
 const OPTIONS: Array<{ value: ThemePreference; label: string; icon: typeof Sun; help: string }> = [
-  { value: 'light', label: 'Light', icon: Sun, help: 'Bright, low-glare neutrals' },
-  { value: 'dark', label: 'Dark', icon: Moon, help: 'Midnight navy surfaces for long sessions' },
-  { value: 'system', label: 'System', icon: Laptop, help: 'Follow the operating system' },
+  { value: 'light', label: 'Light', icon: Sun, help: 'The default' },
+  { value: 'dark', label: 'Dark', icon: Moon, help: 'Easier on the eyes at night' },
+  { value: 'system', label: 'System', icon: Laptop, help: 'Matches your device' },
 ]
 
 function ThemeSwatch({ theme }: { theme: 'light' | 'dark' }) {
@@ -49,10 +49,10 @@ function SettingsPage() {
   const technical = isLabUser(session)
   return (
     <>
-      <PageHeader title="Settings" description="Appearance and account." />
+      <PageHeader title="Settings" />
       <div className="grid gap-4 lg:grid-cols-2">
         <Panel aria-labelledby="appearance-h" className="lg:col-span-2">
-          <PanelHeader id="appearance-h" title="Appearance" description="Light and dark are equal citizens. Your choice follows your account to every device." />
+          <PanelHeader id="appearance-h" title="Appearance" description="Saved to your account, so it applies on every device." />
           <fieldset className="p-5">
             <legend className="sr-only">Theme</legend>
             <div className="grid gap-3 sm:grid-cols-3">
@@ -129,7 +129,7 @@ function SettingsPage() {
         </Panel>
 
         <Panel aria-labelledby="about-h">
-          <PanelHeader id="about-h" title="About this build" />
+          <PanelHeader id="about-h" title="About" />
           <dl className="divide-y divide-line px-5 py-1">
             <Field label="Version" mono>
               {info.data?.version ?? '—'}
@@ -142,9 +142,8 @@ function SettingsPage() {
             <Field label="Advisor">{info.data ? (info.data.copilot_enabled ? 'Available' : 'Not set up') : '—'}</Field>
           </dl>
           <p className="border-t border-line px-5 py-3 text-caption text-fg-muted">
-            Quantara supports your decisions; it is not investment advice and it never places trades.{' '}
-            <Link to="/credits" className="text-accent underline underline-offset-2 hover:no-underline">
-              Logo credits
+            <Link to="/about" className="text-accent underline underline-offset-2 hover:no-underline">
+              About Quantara and its data sources
             </Link>
           </p>
         </Panel>

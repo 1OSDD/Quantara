@@ -10,9 +10,9 @@ export function MobileNav() {
   return (
     <nav
       aria-label="Primary"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden [body:has(#advisor-input:focus)_&]:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-line/70 bg-surface/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150 md:hidden [body:has(#advisor-input:focus)_&]:hidden"
     >
-      <ul className="grid grid-cols-5">
+      <ul className="mx-auto grid max-w-lg grid-cols-5 px-1">
         {INVESTOR_NAV.map((item) => {
           const active = isActivePath(pathname, item.to)
           return (
@@ -21,12 +21,18 @@ export function MobileNav() {
                 to={item.to}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'relative flex h-14 flex-col items-center justify-center gap-0.5 text-[0.6875rem] font-medium transition-colors',
-                  active ? 'text-accent' : 'text-fg-muted active:text-fg',
+                  'group flex h-[58px] flex-col items-center justify-center gap-1 text-[0.6875rem] font-medium tracking-[0.01em] transition-colors',
+                  active ? 'text-accent' : 'text-fg-subtle',
                 )}
               >
-                {active ? <span aria-hidden className="absolute top-0 h-0.5 w-8 rounded-full bg-accent" /> : null}
-                <item.icon aria-hidden className="size-[22px]" strokeWidth={active ? 1.9 : 1.6} />
+                <span
+                  className={cn(
+                    'flex h-7 w-12 items-center justify-center rounded-full transition-[background-color,transform] duration-200 group-active:scale-90',
+                    active && 'bg-accent-weak',
+                  )}
+                >
+                  <item.icon aria-hidden filled={active} className="size-[21px] [--knock:var(--accent-weak)]" />
+                </span>
                 {item.label}
               </Link>
             </li>

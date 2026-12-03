@@ -1,8 +1,10 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, createFileRoute } from '@tanstack/react-router'
-import { ArrowRight, ArrowUp, Check, ChevronDown, Copy, History, MessageSquarePlus, RotateCcw, Sparkles, Square, Trash2, X } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react'
+import * as Dialog from '@radix-ui/react-dialog'
+import { ArrowRight, ArrowUp, ArrowUpRight, Check, ChevronDown, Copy, RotateCcw, Sparkles, Square, Trash2, X } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type RefObject } from 'react'
 import { QuantaraMark } from '@/components/brand/mark'
+import { HistoryIcon, NewChatIcon } from '@/components/brand/nav-icons'
 import { AdvisorBlock } from '@/components/investor/advisor-blocks'
 import { ContentView } from '@/components/investor/advisor-content'
 import { starterSuggestions, type Suggestion } from '@/components/investor/advisor-suggestions'
@@ -113,7 +115,25 @@ function CopyButton({ text }: { text: string }) {
   )
 }
 
-function SuggestionChip({ s, onAsk, size = 'chip' }: { s: Suggestion; onAsk: (q: string) => void; size?: 'chip' | 'card' }) {
+function SuggestionChip({ s, onAsk, size = 'chip' }: { s: Suggestion; onAsk: (q: string) => void; size?: 'chip' | 'card' | 'row' }) {
+  if (size === 'row') {
+    const row = 'flex min-h-12 w-full items-center gap-3 py-3 text-left text-body-sm leading-snug text-fg active:bg-surface-2/60'
+    const body = (
+      <>
+        <span className="min-w-0 flex-1">{s.text}</span>
+        <ArrowUpRight aria-hidden className="size-4 shrink-0 text-fg-subtle" />
+      </>
+    )
+    return s.to ? (
+      <Link to={s.to} className={row}>
+        {body}
+      </Link>
+    ) : (
+      <button type="button" onClick={() => onAsk(s.text)} className={row}>
+        {body}
+      </button>
+    )
+  }
   const cls =
     size === 'card'
       ? 'group flex min-h-11 w-full items-center gap-2 rounded-xl border border-line bg-surface px-3 py-2 text-left text-dense leading-snug text-fg shadow-[0_1px_2px_rgba(16,24,40,0.04)] transition-colors hover:border-accent hover:bg-accent-weak/40'
@@ -259,7 +279,7 @@ function HistoryList({
     <div className="flex h-full min-h-0 flex-col">
       <div className="p-3">
         <Button variant="primary" className="w-full" onClick={onNew}>
-          <MessageSquarePlus aria-hidden /> New chat
+          <NewChatIcon aria-hidden /> New chat
         </Button>
       </div>
       <p className="px-4 pb-1 text-caption font-medium text-fg-subtle">Recent · saved to your account</p>
@@ -337,16 +357,41 @@ function PortfolioContext({ portfolioId }: { portfolioId: string | null }) {
           How the advisor works
           <ChevronDown aria-hidden className="size-4 text-fg-muted transition-transform group-open:rotate-180" />
         </summary>
-        <ol className="space-y-2 border-t border-line px-3 py-3 text-dense text-fg-muted">
-          <li>1. You ask in your own words.</li>
-          <li>2. The advisor asks Quantara’s engines for the analysis it needs and shows each step as it runs.</li>
-          <li>3. Every figure comes from that analysis and is checked before the answer appears; anything that can’t be checked is removed.</li>
-          <li>4. It can prepare a proposal but never makes a change; nothing changes until you approve it.</li>
-          <li>5. Results from this chat are kept on the server for a limited time so follow-ups can use them; deleting the chat deletes them.</li>
-        </ol>
+        <ul className="list-disc space-y-2 border-t border-line py-3 pr-3 pl-7 text-dense text-fg-muted marker:text-fg-subtle">
+          <li>Ask in your own words. You can watch each step of the analysis as it runs.</li>
+          <li>Every figure comes from Quantara’s own analysis of your portfolio and is checked before you see it.</li>
+          <li>The advisor can prepare a change, but nothing changes until you approve it.</li>
+          <li>Deleting a conversation deletes everything kept from it.</li>
+        </ul>
       </details>
     </div>
   )
+}
+
+/**
+ * Phones: keeps the conversation and composer above the on-screen keyboard. Browsers that resize
+ * the page for the keyboard need nothing; iOS Safari only shrinks the visual viewport, so its
+ * height is measured and exposed as `--kb` (the space the keyboard covers).
+ */
+function useKeyboardInset(target: RefObject<HTMLElement | null>, scroller: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const vv = window.visualViewport
+    if (!vv) return
+    const update = () => {
+      const kb = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop))
+      const box = scroller.current
+      const atEnd = box ? box.scrollHeight - box.scrollTop - box.clientHeight < 120 : false
+      target.current?.style.setProperty('--kb', `${kb}px`)
+      if (box && atEnd) requestAnimationFrame(() => box.scrollTo({ top: box.scrollHeight }))
+    }
+    update()
+    vv.addEventListener('resize', update)
+    vv.addEventListener('scroll', update)
+    return () => {
+      vv.removeEventListener('resize', update)
+      vv.removeEventListener('scroll', update)
+    }
+  }, [target, scroller])
 }
 
 function AdvisorPage() {
@@ -389,6 +434,8 @@ function AdvisorPage() {
   const [failed, setFailed] = useState<{ question: string; stopped: boolean; message?: string } | null>(null)
   const [loadError, setLoadError] = useState(false)
   const scroller = useRef<HTMLDivElement>(null)
+  const shell = useRef<HTMLDivElement>(null)
+  useKeyboardInset(shell, scroller)
   const input = useRef<HTMLTextAreaElement>(null)
   const list = portfolios.data ?? []
   const active = conv.portfolioId ?? list[0]?.id ?? null
@@ -540,36 +587,43 @@ function AdvisorPage() {
   const starters = turns.length === 0 && !pending && holdings !== null ? starterSuggestions(holdings) : []
   const lastAnswerIndex = useMemo(() => turns.map((t) => t.role).lastIndexOf('assistant'), [turns])
 
+  // Larger screens: three columns filling the sheet exactly (60px header and the sheet's padding).
+  // Phones: a full-bleed surface between the header and the tab bar; while typing, the tab bar
+  // hides and the surface ends at the keyboard (`--kb`), so the composer is always in reach.
   return (
-    <div className="-mt-2 grid h-[calc(100dvh-10.5rem)] min-h-[26rem] gap-4 md:h-[calc(100dvh-7rem)] lg:grid-cols-[15rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)_18rem]">
+    <div
+      ref={shell}
+      className="max-md:fixed max-md:inset-x-0 max-md:top-[calc(60px+env(safe-area-inset-top))] max-md:bottom-[calc(59px+env(safe-area-inset-bottom))] max-md:z-20 max-md:flex max-md:flex-col max-md:bg-canvas max-md:[body:has(#advisor-input:focus)_&]:bottom-[var(--kb,0px)] md:-mt-2 md:grid md:h-[calc(100dvh-132px)] md:min-h-[26rem] md:gap-4 lg:grid-cols-[15rem_minmax(0,1fr)] xl:grid-cols-[15rem_minmax(0,1fr)_18rem]"
+    >
       <aside aria-label="Conversation history" className="hidden min-h-0 overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface lg:block">
         <HistoryList list={saved} activeId={conv.id} onOpen={open} onDelete={remove} onNew={startNew} />
       </aside>
 
       <section
         aria-label="Conversation with the advisor"
-        className="relative flex min-h-0 flex-col overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface-2/40"
+        className="relative flex min-h-0 flex-1 flex-col overflow-clip md:rounded-[var(--radius-panel)] md:border md:border-line md:bg-surface-2/40"
       >
-        <header className="flex items-center gap-1.5 border-b border-line bg-surface px-3 py-2.5 sm:px-4">
+        <header className="flex h-14 shrink-0 items-center gap-1 border-b border-line px-1.5 md:h-auto md:gap-1.5 md:bg-surface md:px-4 md:py-2.5">
           <Button
-            size="icon-sm"
+            size="icon"
             variant="ghost"
-            className="lg:hidden"
-            aria-label="Conversation history"
+            className="size-11 text-fg-muted lg:hidden"
+            aria-label="Conversations"
+            aria-haspopup="dialog"
             aria-expanded={showHistory}
-            onClick={() => setShowHistory((v) => !v)}
+            onClick={() => setShowHistory(true)}
           >
-            <History aria-hidden />
+            <HistoryIcon aria-hidden className="size-[22px]" />
           </Button>
-          <h1 className="mr-auto min-w-0 truncate text-body font-semibold text-fg max-sm:sr-only">Advisor</h1>
-          <span aria-hidden className="mr-auto sm:hidden" />
+          <h1 className="mr-auto min-w-0 truncate text-body font-semibold text-fg max-md:sr-only">Advisor</h1>
           {list.length > 0 ? (
-            <label className="flex min-w-0 items-center gap-2 text-dense text-fg-muted">
-              <span className="hidden sm:inline">Portfolio</span>
+            <label className="relative flex min-w-0 flex-1 items-center justify-center gap-2 text-dense text-fg-muted md:flex-none">
+              <span className="hidden md:inline">Portfolio</span>
+              <span className="relative inline-flex min-w-0 items-center">
               <select
                 value={active ?? ''}
                 onChange={(e) => setConv((c) => ({ ...c, portfolioId: e.target.value }))}
-                className="h-9 max-w-[9rem] min-w-0 truncate rounded-lg sm:max-w-[11rem] border border-line bg-surface px-2 text-dense text-fg"
+                className="h-11 max-w-[13rem] min-w-0 appearance-none truncate rounded-lg bg-transparent pr-6 pl-2 text-center font-display text-[1.3rem] text-fg md:h-9 md:max-w-[11rem] md:border md:border-line md:bg-surface md:text-left md:font-sans md:text-dense"
                 aria-label="Portfolio the advisor talks about"
               >
                 {list.map((p) => (
@@ -578,44 +632,77 @@ function AdvisorPage() {
                   </option>
                 ))}
               </select>
+              <ChevronDown aria-hidden className="pointer-events-none absolute right-1 size-4 text-fg-subtle md:right-2" />
+              </span>
             </label>
+          ) : (
+            <span className="flex-1 md:hidden" />
+          )}
+          {/* Only a state worth knowing is shown, in words; full-AI mode needs no badge. */}
+          {aiState === 'off' || aiState === 'down' ? (
+            <span
+              className="hidden h-9 shrink-0 items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 text-caption text-fg-muted md:inline-flex"
+              title={(aiState === 'down' ? status.data?.degraded : status.data?.message) ?? undefined}
+            >
+              <span aria-hidden className={cn('size-1.5 rounded-full', aiState === 'down' ? 'bg-warning' : 'bg-fg-subtle')} />
+              {aiState === 'down' ? 'AI paused' : 'Guided'}
+            </span>
           ) : null}
-          <span
-            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-line bg-surface px-2.5 text-caption text-fg-muted"
-            title={(aiState === 'down' ? status.data?.degraded : status.data?.message) ?? undefined}
-          >
-            <span aria-hidden className={cn('size-1.5 rounded-full', aiState === 'on' ? 'bg-positive' : aiState === 'down' ? 'bg-warning' : 'bg-fg-subtle')} />
-            <span className="max-sm:sr-only">{aiState === 'on' ? 'AI on' : aiState === 'down' ? 'AI paused' : aiState === 'off' ? 'Guided' : '…'}</span>
-          </span>
-          <Button size="icon-sm" variant="ghost" aria-label="New chat" className="lg:hidden" onClick={startNew}>
-            <MessageSquarePlus aria-hidden />
+          <Button size="icon" variant="ghost" aria-label="New chat" className="size-11 text-fg-muted lg:hidden" onClick={startNew}>
+            <NewChatIcon aria-hidden className="size-[22px]" />
           </Button>
         </header>
 
-        {showHistory ? (
-          <div className="absolute inset-x-0 top-[3.25rem] bottom-0 z-20 flex flex-col border-t border-line bg-surface lg:hidden">
-            <div className="flex items-center justify-between px-4 pt-3">
-              <p className="text-body-sm font-semibold text-fg">Conversations</p>
-              <Button size="icon-sm" variant="ghost" aria-label="Close history" onClick={() => setShowHistory(false)}>
-                <X aria-hidden />
-              </Button>
-            </div>
-            <HistoryList list={saved} activeId={conv.id} onOpen={open} onDelete={remove} onNew={startNew} />
-          </div>
-        ) : null}
+        <Dialog.Root open={showHistory} onOpenChange={setShowHistory}>
+          <Dialog.Portal>
+            <Dialog.Overlay className="fixed inset-0 z-40 bg-frame/40 backdrop-blur-[2px] lg:hidden" />
+            <Dialog.Content
+              aria-describedby={undefined}
+              className="animate-sheet fixed inset-x-0 bottom-0 z-50 flex max-h-[85dvh] flex-col rounded-t-[1.25rem] bg-surface pb-[env(safe-area-inset-bottom)] shadow-[var(--shadow-overlay)] outline-none lg:hidden"
+            >
+              <span aria-hidden className="mx-auto mt-2.5 h-1 w-10 rounded-full bg-line-strong/50" />
+              <div className="flex items-center justify-between px-4 pt-2">
+                <Dialog.Title className="font-display text-[1.5rem] leading-none text-fg">Conversations</Dialog.Title>
+                <Dialog.Close asChild>
+                  <Button size="icon" variant="ghost" aria-label="Close" className="size-11">
+                    <X aria-hidden />
+                  </Button>
+                </Dialog.Close>
+              </div>
+              <HistoryList list={saved} activeId={conv.id} onOpen={open} onDelete={remove} onNew={startNew} />
+            </Dialog.Content>
+          </Dialog.Portal>
+        </Dialog.Root>
 
-        <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 py-5 sm:px-6" aria-live="polite">
+        <div ref={scroller} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6" aria-live="polite">
           <div className="mx-auto flex min-h-full max-w-3xl flex-col gap-7">
           {turns.length === 0 ? (
-            <div className="my-auto py-4 text-center">
-              <img src="/art/ionic.webp" alt="" className="engraving mx-auto mb-4 h-20 w-auto opacity-80 sm:h-24" />
-              <p className="font-display text-[1.75rem] leading-tight sm:text-[1.875rem]">
-                Ask about your <em className="display-em">portfolio.</em>
+            // Phones: the greeting and suggestions sit just above the composer, where the thumb is.
+            <div className="mt-auto md:my-auto md:py-4 md:text-center">
+              <img src="/art/ionic.webp" alt="" className="engraving mx-auto mb-4 hidden h-24 w-auto opacity-80 lg:block" />
+              <p className="font-display text-[2rem] leading-[1.05] text-fg md:text-[1.875rem]">
+                {activePortfolio.data ? (
+                  <>
+                    Ask about <em className="display-em">{activePortfolio.data.name}.</em>
+                  </>
+                ) : (
+                  <>
+                    Ask about your <em className="display-em">portfolio.</em>
+                  </>
+                )}
               </p>
-              <p className="mx-auto mt-3 max-w-md text-body-sm text-fg-muted">
-                {status.data?.message ??
-                  'Answers use Quantara’s own analysis. The advisor explains; it never invents numbers and only suggests changes for you to approve.'}
+              <p className="mt-2 text-body-sm text-fg-muted md:mx-auto md:mt-3 md:max-w-md">
+                {status.data?.message ?? 'Risk, holdings, what-ifs or a term you want explained. Nothing changes without your approval.'}
               </p>
+              {starters.length > 0 ? (
+                <ul aria-label="Suggested questions" className="mt-5 divide-y divide-line border-y border-line md:hidden">
+                  {starters.map((s) => (
+                    <li key={s.text}>
+                      <SuggestionChip s={s} onAsk={ask} size="row" />
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
           ) : null}
           {turns.map((t, i) =>
@@ -703,12 +790,12 @@ function AdvisorPage() {
           </div>
         </div>
 
-        <div className="border-t border-line bg-surface px-3 pt-3 pb-3 sm:px-4">
+        <div className="shrink-0 px-3 pt-2 pb-2 max-md:[body:has(#advisor-input:focus)_&]:pb-[max(0.5rem,calc(env(safe-area-inset-bottom)-var(--kb,0px)))] md:border-t md:border-line md:bg-surface md:px-4 md:pt-3 md:pb-3">
           {aiState === 'down' && status.data?.degraded ? (
             <output className="mx-auto mb-2 block max-w-3xl text-caption text-fg-muted">{status.data.degraded}</output>
           ) : null}
           {starters.length > 0 ? (
-            <div className="mx-auto mb-3 max-w-3xl">
+            <div className="mx-auto mb-3 hidden max-w-3xl md:block">
               <p className="mb-2 text-caption font-medium text-fg-subtle">Suggested for {activePortfolio.data?.name ?? 'you'}</p>
               <div className="grid grid-cols-2 gap-2">
                 {starters.map((s) => (
@@ -722,7 +809,7 @@ function AdvisorPage() {
               e.preventDefault()
               ask(draft)
             }}
-            className="mx-auto flex max-w-3xl items-end gap-2 rounded-2xl border border-line bg-surface p-1.5 pl-3.5 shadow-[0_1px_3px_rgba(16,24,40,0.06)] focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/15"
+            className="mx-auto flex max-w-3xl items-end gap-2 rounded-[1.5rem] border border-line bg-surface p-1.5 pl-4 shadow-[0_1px_3px_rgba(16,24,40,0.06)] focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/15 md:rounded-2xl md:pl-3.5"
           >
             <label htmlFor="advisor-input" className="sr-only">
               Ask about your portfolio
@@ -737,22 +824,22 @@ function AdvisorPage() {
                 resize(e.currentTarget)
               }}
               onKeyDown={onKey}
-              placeholder="Ask about your portfolio…"
+              placeholder={activePortfolio.data ? `Ask about ${activePortfolio.data.name}…` : 'Ask about your portfolio…'}
               maxLength={1000}
               className="max-h-40 min-h-9 min-w-0 flex-1 resize-none bg-transparent py-1.5 text-[1rem] leading-6 outline-none placeholder:text-fg-subtle"
             />
             {pending ? (
-              <Button type="button" variant="secondary" size="icon" onClick={stop} aria-label="Stop the answer">
+              <Button type="button" variant="secondary" size="icon" onClick={stop} aria-label="Stop the answer" className="rounded-full">
                 <Square aria-hidden className="fill-current" />
               </Button>
             ) : (
-              <Button type="submit" variant="primary" size="icon" disabled={!draft.trim() || !contextReady} aria-label="Send">
+              <Button type="submit" variant="primary" size="icon" disabled={!draft.trim() || !contextReady} aria-label="Send" className="rounded-full">
                 <ArrowUp aria-hidden />
               </Button>
             )}
           </form>
           <p className="mx-auto mt-1.5 hidden max-w-3xl text-caption text-fg-subtle sm:block">
-            Enter to send · Shift + Enter for a new line · Educational analysis, not financial advice
+            Enter to send · Shift + Enter for a new line · Not financial advice
           </p>
         </div>
       </section>

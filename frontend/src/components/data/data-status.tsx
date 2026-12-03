@@ -1,45 +1,36 @@
-import { CalendarCheck, ChevronDown, TriangleAlert } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/cn'
-import { formatIsoDate } from '@/lib/format'
+import { formatDay } from '@/lib/format'
 import type { Freshness } from '@/lib/metric'
 
 const BEHIND = new Set<Freshness>(['STALE', 'CACHED'])
 
 /**
- * One line per section saying how current its figures are, instead of a label on every number.
- * When any figure is out of date the line says so plainly (amber); it never calls old data current.
+ * One quiet line per section saying which closing prices its figures use. The dates are always the
+ * true ones, so old data is never presented as current; whether a delay matters for the analysis is
+ * decided by the risk rules (policy-gated) and said once, near the analysis, by DataNotice.
  */
 export function DataStatus({
   items,
   className,
-  what = 'Prices',
+  what = 'Closing prices',
 }: {
   items: Array<{ freshness: Freshness; as_of?: string | null }>
   className?: string
   what?: string
 }) {
-  const shown = items.filter((i) => i.freshness !== 'UNAVAILABLE')
+  const shown = items.filter((i) => i.freshness !== 'UNAVAILABLE' && i.as_of)
   if (shown.length === 0) return null
-  const dates = shown.map((i) => i.as_of).filter((d): d is string => !!d).sort()
-  const latest = dates[dates.length - 1]
-  const behind = shown.filter((i) => BEHIND.has(i.freshness))
-  if (behind.length === 0) {
-    return (
-      <p className={cn('inline-flex items-center gap-1.5 text-caption text-fg-subtle', className)}>
-        <CalendarCheck aria-hidden className="size-3.5" />
-        {what} as of the close on {latest ? formatIsoDate(latest) : '—'}
-      </p>
-    )
-  }
-  const oldest = behind
-    .map((i) => i.as_of)
-    .filter((d): d is string => !!d)
-    .sort()[0]
+  const dates = shown.map((i) => i.as_of!).sort()
+  const latest = dates[dates.length - 1]!
+  const older = shown.filter((i) => BEHIND.has(i.freshness) && i.as_of! < latest)
+  const oldest = dates[0]!
   return (
-    <p className={cn('inline-flex items-center gap-1.5 text-caption font-medium text-warning', className)}>
-      <TriangleAlert aria-hidden className="size-3.5" />
-      {behind.length === shown.length ? `${what} are out of date` : `Some ${what.toLowerCase()} are out of date`}
-      {oldest ? ` (oldest ${formatIsoDate(oldest)})` : ''}
+    <p className={cn('text-caption text-fg-subtle', className)}>
+      {what}, {formatDay(latest)}
+      {older.length > 0 && oldest < latest
+        ? `; ${shown.length === 1 ? '' : `${older.length} from `}as early as ${formatDay(oldest)}`
+        : ''}
     </p>
   )
 }
@@ -48,37 +39,42 @@ export interface DataIssue {
   key: string
   title: string
   text: string
+  /** Affects how far the figures can be relied on (said plainly); otherwise a methodology note. */
+  material?: boolean
 }
 
-/** Genuine data issues gathered into one concise, expandable notice (nothing when there are none). */
+/**
+ * Data issues near the analysis they affect. Material ones (decided by the risk rules and the
+ * monitor, not by the interface) get one plain line each; methodology notes sit in a closed
+ * "About this analysis" disclosure. Nothing renders when there is nothing to say.
+ */
 export function DataNotice({ issues, className }: { issues: DataIssue[]; className?: string }) {
+  const material = issues.filter((i) => i.material)
+  const notes = issues.filter((i) => !i.material)
   if (issues.length === 0) return null
-  const first = issues[0]!
   return (
-    <details className={cn('group rounded-[var(--radius-panel)] border border-warning/40 bg-warning-weak/60', className)}>
-      <summary className="flex cursor-pointer list-none items-start gap-2.5 px-4 py-3">
-        <TriangleAlert aria-hidden className="mt-0.5 size-4 shrink-0 text-warning" />
-        <span className="min-w-0 flex-1 text-dense text-fg">
-          <span className="font-semibold">
-            {issues.length === 1 ? first.title : `${issues.length} things to know about the data`}
-          </span>
-          {issues.length === 1 ? <span className="text-fg-muted"> — {first.text}</span> : null}
-        </span>
-        {issues.length > 1 ? (
-          <span className="flex shrink-0 items-center gap-1 text-caption font-medium text-fg-muted">
-            Details <ChevronDown aria-hidden className="size-3.5 transition-transform group-open:rotate-180" />
-          </span>
-        ) : null}
-      </summary>
-      {issues.length > 1 ? (
-        <ul className="space-y-1.5 border-t border-warning/30 px-4 py-3 pl-11">
-          {issues.map((i) => (
-            <li key={i.key} className="text-dense">
-              <span className="font-medium text-fg">{i.title}.</span> <span className="text-fg-muted">{i.text}</span>
-            </li>
-          ))}
-        </ul>
+    <div className={cn('space-y-2', className)}>
+      {material.map((i) => (
+        <p key={i.key} className="border-l-2 border-warning pl-3 text-dense">
+          <span className="font-semibold text-fg">{i.title}.</span> <span className="text-fg-muted">{i.text}</span>
+        </p>
+      ))}
+      {notes.length > 0 ? (
+        <details className="group text-dense">
+          <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-fg-muted hover:text-fg">
+            About this analysis
+            <span className="text-fg-subtle">({notes.length})</span>
+            <ChevronDown aria-hidden className="size-3.5 transition-transform group-open:rotate-180" />
+          </summary>
+          <ul className="mt-2 space-y-1.5 border-l border-line pl-3">
+            {notes.map((i) => (
+              <li key={i.key}>
+                <span className="font-medium text-fg">{i.title}.</span> <span className="text-fg-muted">{i.text}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
       ) : null}
-    </details>
+    </div>
   )
 }

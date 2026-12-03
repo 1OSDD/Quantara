@@ -3,6 +3,13 @@
 Concise, current state (2026-12-03). Details live in code and tests. Final report: `docs/FINAL_REPORT.md`.
 
 ## Done
+- **Railway readiness (2026-12-03):**
+  - the image now includes `backend/knowledge` (it was missing, so the policy load would have failed at start) and the stored Lab experiment results
+  - the container listens on `$PORT`
+  - hosted `postgres://` URLs are accepted
+  - a new deploy waits for the old one's single-instance lock (`QUANTARA_SINGLETON_WAIT_SECONDS`)
+  - steps in `docs/DEPLOYMENT.md` §4b
+- **Cash rule (ADR-041, 2026-12-03):** suggestions never add cash unless it is held or chosen; when holdings cannot meet the limits, broad funds (policy `diversifiers`) are considered and named; CSP fix for one-member group minimums.
 - **P0 foundations:** auth/RBAC/CSRF, audit, hash-chained decision records, singleton guard, design tokens, CI workflow.
 - **M1 Data platform:**
   - catalogue of 541 instruments: the full S&P 500 (501 constituents; reference data in `backend/knowledge/reference/sp500.json`), plus curated ETFs, bonds, gold and commodities, REITs, crypto and CASH
@@ -97,6 +104,23 @@ Concise, current state (2026-12-03). Details live in code and tests. Final repor
   - installable app (manifest, icons, static-only service worker, offline page, update prompt);
   - deployment plan: one VM with Docker Compose, Caddy HTTPS (`deploy/Caddyfile`), nightly `scripts/backup-db.sh`;
   - fix: database sessions now commit before the response is sent (a client could see a 401 immediately after registering).
+- **Design overhaul (ADR-040; in the working tree, not committed, awaiting review):**
+  - navy frame and paper sheet shell, a custom outline/filled navigation icon set, serif sentence-case section titles;
+  - redesigned Home, Markets (discovery: ruled market strip, movers with comparable bars, sorted sectors, ranked lists, "start a portfolio with this"), asset page, portfolio list and detail (ribbon, risk bearing, money-versus-risk bars, version ribbons), Welcome, sign-in/registration cover (the engraving can no longer overlap the text) and the onboarding header;
+  - **Portfolio Studio:**
+    - drag and drop plus touch, keyboard and screen-reader paths, with a bottom-sheet library on phones;
+    - allocation ring; slider, steppers and exact entry; undo;
+    - over-100% handling that never changes other holdings silently;
+    - debounced draft check labelled as unsaved; the approval flow is unchanged;
+    - `lib/allocation.ts` has unit tests and `e2e/studio.spec.ts` covers the interactions.
+  - **Freshness at the root:**
+    - capped Alpaca `end` outside the blocked recent-SIP window;
+    - materiality policy of 2 sessions;
+    - stale alerts resolve themselves (migration `0006_alert_resolved`, additive);
+    - quiet dates instead of Stale badges and warning triangles;
+    - a single note beside the analysis.
+  - The monitor no longer repeats the volatility finding beside its own risk-band alert.
+  - The Advisor fits the new shell exactly, with no page scroll and the composer fixed above the tabs.
 - **Demo:**
   - accounts `demo@quantara.test` (investor) and `presenter@quantara.test` (investor, knowledge engineer, auditor)
   - passwords in the gitignored `credentials.demo.json`
@@ -118,11 +142,13 @@ Concise, current state (2026-12-03). Details live in code and tests. Final repor
 - **Not built:** CBR, frames and semantic networks, Black–Litterman.
 - **Unverified / not run:** Docker Compose was never verified (Docker not installed); remote CI has never run (nothing pushed).
 - **Licensing F-04 (blocker for any deployment other people sign in to):** Tiingo's free plan says the data may not be displayed or shared with another person; Alpaca's display terms were not found. Resolve before the class uses a hosted copy (`docs/DEPLOYMENT.md` §10).
+- **Redesign limits:** older open stale-price alerts on other local accounts close only when the monitor next runs for them (scheduler or "Check now"). A server started before these changes must be restarted to pick up the backend fixes. No physical-device testing was done.
 - **Classroom release limits:** no email verification; no SMTP configured; advisor usage counters are in memory (reset on restart); tested in browser emulation only, never on a physical phone; nothing has been deployed or purchased. E2E runs create `e2e-new-<time>-<project>@example.test` investor accounts in the development database.
 
-## Tests (last run 2026-12-03)
-- **Backend:** 291 passed. ruff, ruff format, mypy (102 files) and import-linter (5 contracts) are clean.
-- **Frontend:** tsc, oxlint and the production build are clean. Vitest: 47 passed (includes the service-worker cache policy).
-- **E2E** (Playwright with Chrome, desktop and mobile emulation, axe WCAG 2.2 AA scans, guided mode): 43 passed, 9 skipped (visual review runs only on request; one keyboard shortcut on mobile), 0 failed.
-- **Visual review:** `frontend/e2e/visual.spec.ts` passed with no horizontal overflow at 360–1920 px in light and dark; 102 screenshots in `artifacts/ui_review/screenshots/`.
+## Tests (last run 2026-12-03, after the design overhaul)
+- **Backend:** 296 passed. ruff, ruff format, mypy (102 files) and import-linter (5 contracts) are clean.
+  - New tests: stale alerts resolve themselves; no duplicate volatility alert; the optimiser no longer fails when a crypto-only window opens on a weekend.
+- **Frontend:** tsc, oxlint and the production build are clean. Vitest: 54 passed (adds the allocation arithmetic and the quiet-freshness metric tests).
+- **E2E** (Playwright with Chrome, desktop and mobile emulation, axe WCAG 2.2 AA scans, guided mode): 53 passed, 3 skipped (project-specific: drag and drop on desktop only, touch flow on mobile only, a keyboard shortcut on desktop only), 0 failed. Includes `e2e/studio.spec.ts` (drag and drop, search, over-100% handling, undo, draft check, bottom-sheet flow).
+- **Visual review:** `frontend/e2e/visual.spec.ts` passed with no horizontal overflow at 360–1920 px in light and dark; 102 screenshots in `artifacts/redesign/visual/`. Before/after pairs are in `artifacts/redesign/compare/`.
 - **Docs:** `scripts/check_docs.py` reports 0 problems.

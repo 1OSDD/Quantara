@@ -13,6 +13,7 @@ lock connection; if it is lost, every singleton duty is stopped and readiness tu
 from __future__ import annotations
 
 import threading
+import time
 from collections import defaultdict
 from collections.abc import Callable
 from concurrent.futures import Future, ProcessPoolExecutor
@@ -296,8 +297,10 @@ class Runtime:
         jobs: JobRunner,
         *,
         scheduler_enabled: bool = True,
+        lock_wait_seconds: float = 0.0,
     ) -> None:
         self.guard = guard
+        self._lock_wait = lock_wait_seconds
         self.scheduler = scheduler
         self.quote_stream = quote_stream
         self.event_bus = event_bus
@@ -308,7 +311,15 @@ class Runtime:
         guard.set_on_lost(self.stop_duties)
 
     def start(self) -> None:
-        if not self.guard.acquire():
+        deadline = time.monotonic() + self._lock_wait
+        acquired = self.guard.acquire()
+        while not acquired and time.monotonic() < deadline:
+            # A rolling deploy: the previous instance still runs. Its lock is released when it
+            # stops (session advisory lock), so wait for it instead of failing straight away.
+            log.info("singleton_lock_waiting", seconds_left=round(deadline - time.monotonic()))
+            time.sleep(min(2.0, max(0.0, deadline - time.monotonic())))
+            acquired = self.guard.acquire()
+        if not acquired:
             msg = (
                 "Another Quantara instance holds the singleton lock (ADR-029). v1 supports "
                 "exactly one instance; stop the other instance first."

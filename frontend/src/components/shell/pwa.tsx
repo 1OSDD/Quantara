@@ -7,7 +7,7 @@ export function OfflineBanner() {
   const online = useOnline()
   if (online) return null
   return (
-    <output className="flex items-center justify-center gap-2 border-b border-warning/30 bg-warning-weak px-4 py-2 text-dense text-fg">
+    <output className="mx-auto mb-5 flex max-w-[1400px] items-center gap-2 rounded-[var(--radius-control)] border border-warning/30 bg-warning-weak px-4 py-2 text-dense text-fg">
       <WifiOff aria-hidden className="size-4 shrink-0 text-warning" />
       You are offline. Prices, analysis and the Advisor need a connection; nothing here is updated until you are back.
     </output>

@@ -16,7 +16,7 @@ import csv
 import io
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, time, timedelta
 from typing import Any, Protocol
 from zoneinfo import ZoneInfo
 
@@ -28,6 +28,21 @@ from quantara.core.types import Freshness, PriceBasis
 from quantara.data.contracts import Adjustment, DailyBar, Provenance
 
 ET = ZoneInfo("America/New_York")
+# Alpaca's free plan refuses SIP queries that reach into the latest 15 minutes (HTTP 403
+# "subscription does not permit querying recent SIP data"; verified 2026-12-03).
+SIP_RECENT_BLOCK = timedelta(minutes=16)
+
+
+def alpaca_stock_end(end: date, now: datetime) -> str:
+    """``end`` for a stock-bars request. A bare date means the whole ET day, which reaches into
+    the blocked recent window until midnight ET, so every evening update would fail and settled
+    closes would look out of date. Cap it at a timestamp just outside that window."""
+    cap = now.astimezone(UTC) - SIP_RECENT_BLOCK
+    if datetime.combine(end, time(23, 59, 59), ET) <= cap:
+        return end.isoformat()
+    return cap.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
 ALPACA_DATA = "https://data.alpaca.markets"
 TIINGO_BASE = "https://api.tiingo.com"
 FRED_API = "https://api.stlouisfed.org/fred/series/observations"
@@ -151,6 +166,7 @@ class AlpacaProvider:
         *,
         crypto: bool,
         total_return: bool = False,
+        now: datetime | None = None,
     ) -> FetchResult:
         """Daily bars. Stocks use ``adjustment=all`` (splits and cash dividends, total return)
         when ``total_return`` is set: accepted by the ADR-032 reconciliation against Tiingo.
@@ -179,7 +195,7 @@ class AlpacaProvider:
             "symbols": ",".join(symbols),
             "timeframe": "1Day",
             "start": start.isoformat(),
-            "end": end.isoformat(),
+            "end": end.isoformat() if crypto else alpaca_stock_end(end, now or datetime.now(UTC)),
             "limit": 10000,
         }
         raw = self._paged_bars(path, params, auth=auth)

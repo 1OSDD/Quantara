@@ -7,7 +7,7 @@ import { cn } from '@/lib/cn'
 export function Panel({ className, ...props }: HTMLAttributes<HTMLElement>) {
   return (
     <section
-      className={cn('min-w-0 rounded-[var(--radius-panel)] border border-line bg-surface shadow-[var(--shadow-panel)]', className)}
+      className={cn('min-w-0 rounded-[var(--radius-panel)] border border-line bg-surface', className)}
       {...props}
     />
   )
@@ -29,7 +29,7 @@ export function PanelHeader({
   return (
     <header className={cn('flex items-start justify-between gap-4 px-5 pt-4 pb-3', className)}>
       <div className="min-w-0">
-        <h2 id={id} className="text-caption font-semibold tracking-[0.08em] text-fg-subtle uppercase">
+        <h2 id={id} className="font-display text-[1.375rem] leading-tight text-fg">
           {title}
         </h2>
         {description ? <p className="mt-0.5 text-dense text-fg-muted">{description}</p> : null}

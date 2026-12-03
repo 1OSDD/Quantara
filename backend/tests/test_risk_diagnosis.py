@@ -185,3 +185,33 @@ def test_lab_is_role_gated_and_explains(client: TestClient, seeded: sessionmaker
     assert client.get("/api/v1/lab/policies/risk_limits").json()["data"]["label"] == (
         "Quantara policy assumption"
     )
+
+
+def test_one_missing_session_is_not_material_but_two_are(seeded: sessionmaker[Session]) -> None:
+    """stale_material_sessions (Quantara policy assumption): one late provider day does not raise
+    a data finding or suppress checks; two missing days do."""
+    from quantara.portfolio.diagnosis import stale_symbols
+
+    assert load_policy("risk_limits").data["general"]["stale_material_sessions"] == 2
+    noon = datetime.min.time().replace(hour=12)
+    one_late = datetime.combine(END + timedelta(days=2), noon, tzinfo=UTC)  # expected END+1
+    two_late = datetime.combine(END + timedelta(days=3), noon, tzinfo=UTC)
+    holdings = [{"symbol": "BTC/USD", "weight": 0.5}, {"symbol": "ETH/USD", "weight": 0.5}]
+    both = ["BTC/USD", "ETH/USD"]
+    with seeded() as db:
+        assert stale_symbols(db, both, one_late) == set()
+        assert stale_symbols(db, both, one_late, min_lag=1) == set(both)
+        assert stale_symbols(db, both, two_late) == set(both)
+        a = portfolio_analytics(db, holdings)
+        d = diagnose(db, holdings, a, user_id=None, now=one_late, persist=False)
+    assert "RSK-DQ-003" not in _ids([i.model_dump() for i in d.data_notes])
+
+
+def test_diagnosis_reports_the_profile_limits_it_used(seeded: sessionmaker[Session]) -> None:
+    holdings = [{"symbol": "BTC/USD", "weight": 0.5}, {"symbol": "ETH/USD", "weight": 0.5}]
+    with seeded() as db:
+        a = portfolio_analytics(db, holdings)
+        d = diagnose(db, holdings, a, user_id=None, now=datetime.now(UTC), persist=False)
+    prof = load_policy("risk_limits").data["profiles"][d.profile_class]
+    assert d.limits["vol_max"] == prof["vol_max"]
+    assert "risk_aversion" not in d.limits

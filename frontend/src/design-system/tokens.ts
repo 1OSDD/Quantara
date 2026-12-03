@@ -23,6 +23,11 @@ export type TokenName =
   | 'warning'
   | 'info'
   | 'replay'
+  | 'frame'
+  | 'frame-2'
+  | 'frame-fg'
+  | 'frame-muted'
+  | 'brass'
   | 'positive-weak'
   | 'negative-weak'
   | 'warning-weak'
@@ -35,22 +40,22 @@ export type TokenName =
 
 export const tokens: Record<ThemeName, Record<TokenName, string>> = {
   light: {
-    bg: '#F4EFE3',
-    surface: '#FCFAF4',
-    'surface-2': '#EEE8DA',
-    border: '#DDD6C6',
-    'border-strong': '#7D8194',
-    text: '#121A33',
-    'text-muted': '#3B4157',
-    'text-subtle': '#5C6071',
-    accent: '#2440A8',
-    'accent-hover': '#172A80',
-    'accent-fg': '#FAF7EF',
-    'accent-weak': '#DCE2F3',
-    positive: '#0E6E38',
-    negative: '#B42318',
-    warning: '#8F4E00',
-    info: '#2F5DA8',
+    bg: '#F3EFE6',
+    surface: '#FFFDF9',
+    'surface-2': '#ECE7DB',
+    border: '#DCD5C6',
+    'border-strong': '#7C8196',
+    text: '#0F1733',
+    'text-muted': '#3A4058',
+    'text-subtle': '#585D71',
+    accent: '#2340B0',
+    'accent-hover': '#172C86',
+    'accent-fg': '#FBF8F1',
+    'accent-weak': '#DDE3F5',
+    positive: '#0B6B3A',
+    negative: '#B3261E',
+    warning: '#8A4B00',
+    info: '#2D5BA6',
     replay: '#6B3FA0',
     'positive-weak': '#DCEFE2',
     'negative-weak': '#FBE1DC',
@@ -61,23 +66,28 @@ export const tokens: Record<ThemeName, Record<TokenName, string>> = {
     'ac-real-estate': '#7C3AED',
     'ac-crypto': '#C2410C',
     'ac-cash': '#6B665C',
+    frame: '#0F1838',
+    'frame-2': '#1A2550',
+    'frame-fg': '#EEE9DC',
+    'frame-muted': '#A9B1D0',
+    brass: '#D9AA57',
   },
   dark: {
-    bg: '#0D1533',
-    surface: '#131D42',
-    'surface-2': '#1A2550',
-    border: '#2B3768',
-    'border-strong': '#6F7CAD',
-    text: '#F4EFE3',
-    'text-muted': '#C9D1EC',
-    'text-subtle': '#A9B3D8',
-    accent: '#A3B5F2',
-    'accent-hover': '#BECBF6',
-    'accent-fg': '#0E1A52',
-    'accent-weak': '#22306B',
-    positive: '#74D19C',
-    negative: '#FF9584',
-    warning: '#F5C451',
+    bg: '#0A1128',
+    surface: '#10193A',
+    'surface-2': '#16214A',
+    border: '#253263',
+    'border-strong': '#6E7BAE',
+    text: '#EFE9DB',
+    'text-muted': '#C6CEEA',
+    'text-subtle': '#A6B0D6',
+    accent: '#A4B6F7',
+    'accent-hover': '#C0CDF9',
+    'accent-fg': '#0C1650',
+    'accent-weak': '#1F2C66',
+    positive: '#6FD39B',
+    negative: '#FF968A',
+    warning: '#F2C25A',
     info: '#93B2F5',
     replay: '#C6A8F5',
     'positive-weak': '#173A2E',
@@ -89,6 +99,11 @@ export const tokens: Record<ThemeName, Record<TokenName, string>> = {
     'ac-real-estate': '#B79CF5',
     'ac-crypto': '#F59A5B',
     'ac-cash': '#B8B2A7',
+    frame: '#050917',
+    'frame-2': '#111A38',
+    'frame-fg': '#EDE7D8',
+    'frame-muted': '#9CA6CB',
+    brass: '#E6B862',
   },
 }
 
@@ -113,6 +128,13 @@ export const CONTRAST_REQUIREMENTS: ReadonlyArray<[TokenName, TokenName, number]
   ['text', 'accent-weak', 4.5],
   ['accent', 'accent-weak', 4.5],
   ['border-strong', 'surface', 3], // form-control boundaries (WCAG 1.4.11)
+  // The navy frame (rail and header) carries its own text colours.
+  ['frame-fg', 'frame', 4.5],
+  ['frame-muted', 'frame', 4.5],
+  ['frame-fg', 'frame-2', 4.5],
+  ['frame-muted', 'frame-2', 4.5],
+  ['brass', 'frame', 3],
+  ['brass', 'frame-2', 3],
   ['positive', 'positive-weak', 4.5], // change chips: text on their tinted background
   ['negative', 'negative-weak', 4.5],
   ['warning', 'warning-weak', 4.5],

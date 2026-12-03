@@ -8597,6 +8597,13 @@
             "type": "string",
             "title": "Policy Ref"
           },
+          "limits": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Limits"
+          },
           "assumption": {
             "type": "string",
             "title": "Assumption",

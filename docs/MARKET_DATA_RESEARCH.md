@@ -287,7 +287,7 @@ class MarketDataProvider(Protocol):
 | `DELAYED` | Provider-declared delay (e.g. SIP ≥ 15 min) | "Delayed 15m" |
 | `END_OF_DAY` | Official daily close for the latest completed session | "Close · Nov 27" |
 | `MARKET_CLOSED` | Market closed; showing last close | "Market closed" |
-| `STALE` | Older than expected for the market state (e.g. no update for more than 2 minutes during the session, or a missing EOD after 18:30 ET) | Amber badge with age |
+| `STALE` | Older than expected for the market state (e.g. no update for more than 2 minutes during the session, or a missing EOD after 18:30 ET) | The value's own close date ("close of Dec 1"); a plain note beside the analysis only when material (see below) |
 | `CACHED` | Served from cache because the provider failed | Badge with "as of" and age |
 | `UNAVAILABLE` | No valid data | Em dash plus reason; never a number |
 | `REPLAY` | Deterministic historical replay mode | Persistent watermark banner, "Replay: data as of <date>" |
@@ -297,6 +297,11 @@ Rules:
 2. Analytics record the dataset snapshot ID they used.
 3. Fabricated or synthetic data is never substituted.
 4. Cross-provider substitution, for example falling back from Alpaca to Tiingo, is allowed only for the same instrument and adjustment basis, and it is labelled with the actual source.
+5. **Materiality (ADR-040).** A `STALE` price is *material* when it is at least `general.stale_material_sessions` completed sessions behind (2, in `knowledge/policies/risk_limits.yaml` 1.4.0, a Quantara policy assumption). Only material delays raise the risk rule RSK-DQ-003 and the monitor's stale-price alert. Those alerts close themselves (`resolved`) once prices catch up. A delay of one session is still dated, never shown as current, but it is not raised as a warning.
+
+**Root cause found 2026-12-03, and the fix.** After the close, daily-bar requests to Alpaca with `end` set to today's date returned HTTP 403: *"subscription does not permit querying recent SIP data"*. The free plan blocks SIP data from the last 15 minutes, and a date-only `end` runs to the end of that day. Every equity and ETF therefore stayed one session behind each evening and showed as stale.
+
+`providers.alpaca_stock_end` now caps `end` at 16 minutes before the current time whenever the requested day reaches into that window, and keeps a plain date otherwise. Covered by `tests/test_market_data.py::test_alpaca_stock_end_stays_outside_the_blocked_recent_window`; verified against the live API on 2026-12-03, when the 2026-12-02 closes ingested.
 
 ## 7. Data validation (L1 quality gates)
 

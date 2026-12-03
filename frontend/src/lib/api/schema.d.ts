@@ -3230,6 +3230,10 @@ export interface components {
             rulebase_ref: string;
             /** Policy Ref */
             policy_ref: string;
+            /** Limits */
+            limits?: {
+                [key: string]: number;
+            };
             /**
              * Assumption
              * @default Limits used here are Quantara policy assumptions, not industry standards or advice rules. No finding means none of these checks was triggered, not that the portfolio is safe.

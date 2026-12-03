@@ -394,6 +394,7 @@ def _ingest_bars(
                     first.end,
                     crypto=first.route == "alpaca_crypto",
                     total_return=first.route == "alpaca_stock",
+                    now=now,
                 )
         except BudgetExhaustedError:
             exhausted = True

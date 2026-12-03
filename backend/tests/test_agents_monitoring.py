@@ -5,6 +5,7 @@ Price rows are synthetic test fixtures; they exercise the pipeline, not markets.
 
 from __future__ import annotations
 
+import uuid
 from datetime import UTC, datetime, timedelta
 
 import pytest
@@ -30,11 +31,13 @@ def _seed(factory: sessionmaker[Session], crash: bool) -> None:
     with factory() as db:
         sync_catalog(db)
         db.flush()
-        for sym, vol in (("BTC/USD", 0.035), ("ETH/USD", 0.045)):
+        # VTI and AGG: synthetic diversifier funds (policy 1.5.0), so a suggestion can move out
+        # of crypto without parking the rest in cash. They do not crash.
+        for sym, vol in (("BTC/USD", 0.035), ("ETH/USD", 0.045), ("VTI", 0.01), ("AGG", 0.003)):
             c = 100.0
             for i in range(N):
                 c *= 1 + (vol if i % 2 else -vol * 0.95)
-                if crash and i >= N - 3:
+                if crash and i >= N - 3 and sym in ("BTC/USD", "ETH/USD"):
                     c *= 0.85  # a sharp three-day fall at the end
                 db.add(
                     PriceBarDaily(
@@ -92,6 +95,8 @@ def test_monitoring_raises_plain_alerts_once_and_learns_within_bounds(
     assert "%" in move["title"]
     risk = [a for a in alerts if a["kind"] == "risk_band"]
     assert risk  # 60% bitcoin swings far beyond a balanced profile's limit
+    # ...and that is said once: the volatility finding is not raised again as a risk_finding.
+    assert not [a for a in alerts if a["title"] == "Swings more than suits your profile"]
     pol = load_policy("monitoring").data["thresholds"]["price_move"]
     r = client.post(
         f"/api/v1/alerts/{move['id']}/feedback", headers=h, json={"feedback": "not_useful"}
@@ -118,6 +123,43 @@ def test_monitoring_raises_plain_alerts_once_and_learns_within_bounds(
         assert threshold(db, uid, "price_move") == pytest.approx(pol["min"])
         db.rollback()
         assert verify_chain(db).ok
+
+
+def test_a_stale_price_alert_resolves_once_prices_catch_up(
+    client: TestClient, crashed: sessionmaker[Session]
+) -> None:
+    make_user(crashed, "inv@example.test", "investor")
+    h = login(client, "inv@example.test")
+    pid = _portfolio(
+        client, h, [{"symbol": "ETH/USD", "weight": 0.5}, {"symbol": "CASH", "weight": 0.5}]
+    )
+    with crashed() as db:  # an alert left over from a past delay
+        a = Alert(
+            user_id=_owner(db, pid),
+            portfolio_id=uuid.UUID(pid),
+            kind="stale",
+            severity="medium",
+            subject="ETH/USD",
+            title="Prices for Ethereum haven't updated",
+            text="old",
+            evidence={},
+            created_at=datetime.now(UTC) - timedelta(days=10),
+        )
+        db.add(a)
+        db.commit()
+    client.post("/api/v1/alerts/check", headers=h)
+    alerts = client.get("/api/v1/alerts", headers=h).json()
+    stale = [x for x in alerts if x["kind"] == "stale"]
+    assert stale
+    assert all(x["status"] == "resolved" for x in stale)  # prices are current now
+
+
+def _owner(db: Session, pid: str) -> uuid.UUID:
+    from quantara.portfolio.models import Portfolio
+
+    p = db.get(Portfolio, uuid.UUID(pid))
+    assert p is not None
+    return p.user_id
 
 
 def test_alerts_are_private(client: TestClient, crashed: sessionmaker[Session]) -> None:

@@ -70,7 +70,7 @@ export function MultiLineChart({
       <div className="relative">
         <svg
           viewBox={`0 0 ${W} ${H}`}
-          className="h-auto w-full touch-none"
+          className="h-auto w-full touch-pan-y"
           role="img"
           aria-label={label}
           onPointerMove={(e) => {
@@ -79,10 +79,15 @@ export function MultiLineChart({
             setHover(Math.round(((rel - pad.l) / (W - pad.l - pad.r)) * (base.length - 1)))
           }}
           onPointerLeave={() => setHover(null)}
+          // Touch: scrub while the finger is down; vertical swipes still scroll the page (pan-y).
+          onPointerUp={(e) => {
+            if (e.pointerType !== 'mouse') setHover(null)
+          }}
+          onPointerCancel={() => setHover(null)}
         >
           {geom.ticks.map((t) => (
             <g key={t}>
-              <line x1={pad.l} x2={W - pad.r} y1={geom.y(t)} y2={geom.y(t)} stroke="var(--rule)" strokeWidth="1" strokeDasharray="2 4" />
+              <line x1={pad.l} x2={W - pad.r} y1={geom.y(t)} y2={geom.y(t)} stroke="var(--rule)" strokeOpacity={0.8} strokeWidth="1" />
               <text x={pad.l - 6} y={geom.y(t) + 4} textAnchor="end" className="fill-fg-subtle figure text-[11px]">
                 {format(t)}
               </text>

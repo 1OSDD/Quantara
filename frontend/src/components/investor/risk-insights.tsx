@@ -35,10 +35,13 @@ export function dataIssues(diagnosis: RiskView['diagnosis']): DataIssue[] {
   for (const n of diagnosis.data_notes) byRule.set(n.rule_id, [...(byRule.get(n.rule_id) ?? []), n])
   const grouped: DataIssue[] = [...byRule.entries()].map(([rule, notes]) => {
     const first = notes[0]!
-    if (notes.length === 1) return { key: rule, title: first.title, text: first.text }
+    // Material: the rule says the figures themselves may be off (missing or materially old prices).
+    const material = first.severity === 'medium' || first.severity === 'high'
+    if (notes.length === 1) return { key: rule, title: first.title, text: first.text, material }
     const subjects = notes.map((n) => n.subject).filter(Boolean)
     return {
       key: rule,
+      material,
       title: `${first.title} (${notes.length})`,
       text: subjects.length ? `Affects ${subjects.join(', ')}. ${first.advice ?? ''}`.trim() : first.text,
     }

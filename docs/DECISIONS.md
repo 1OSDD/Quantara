@@ -533,3 +533,44 @@ All decisions dated 2026-11-30 (Phase 01) unless noted.
 - **Status:** Accepted as the plan (2026-12-03); not deployed. `docker-compose.yml` (`public` profile with Caddy), `deploy/Caddyfile`, `scripts/backup-db.sh`, `docs/DEPLOYMENT.md`.
 - **Decision:** One VM runs PostgreSQL, the single Quantara instance (ADR-029) and Caddy for HTTPS. If managed Postgres is preferred, use Supabase's session-mode pooler or a direct connection, because the transaction pooler drops session-level advisory locks. Shared AI use is limited server-side (per-user rate, one answer at a time, site concurrency, per-user daily answers and a site daily budget that falls back to guided mode).
 - **Consequences:** No high availability; nightly `pg_dump` backups. Market-data licences (Tiingo "may not display or share") must be resolved before other people use a deployment (`docs/DEPLOYMENT.md` §10).
+
+## ADR-040: Product design overhaul: navy frame and paper sheet, Portfolio Studio, quiet freshness
+- **Status:** Accepted (2026-12-03). Not yet committed; awaiting the owner's review. Shell: `frontend/src/components/shell/{app-shell,sidebar,top-bar,mobile-nav}.tsx`, `components/brand/nav-icons.tsx`; Studio: `routes/_app/portfolios.new.tsx`, `components/studio/`, `lib/allocation.ts` (+ tests), `e2e/studio.spec.ts`; visualisations: `components/viz/portfolio-viz.tsx`; freshness: `components/data/{data-status,metric}.tsx`, `backend/src/quantara/data/providers.py`, `portfolio/diagnosis.py`, `monitoring/service.py`, migration `0006_alert_resolved`, policy `risk_limits.yaml` 1.4.0.
+- **Decision:**
+  - The app sits on a navy *frame*: header, side rail and the public pages' cover. The page content sits on a paper *sheet* that scrolls on its own on larger screens. Navigation uses a custom icon set with outline and filled (active) forms. Section titles are serif and sentence case, with no tracked capitals.
+  - Portfolio construction is a Studio: a searchable library (drag and drop on pointer devices, + buttons for touch and keyboard), an allocation ring, and per-holding slider, steppers and exact entry. A change to one holding never alters another. Whole-mix actions (split evenly, fill or scale to 100%) are named before they run. Undo is available.
+  - The Studio's draft check calls the existing risk preview only when the mix is complete and has settled for about 0.7 s. It is labelled "Draft check, not saved". Creating still produces a proposal that needs approval.
+  - Freshness is fixed at the root:
+    - Alpaca's free plan refuses SIP data from the last 15 minutes, so daily-bar requests cap `end` outside that window.
+    - A price is "materially" out of date only at `general.stale_material_sessions` (2) or more completed sessions behind (policy assumption).
+    - Stale-price alerts close themselves (`resolved`) once prices catch up.
+    - The interface shows a quiet closing date instead of "Stale" badges and warning triangles. Material issues are stated once, beside the analysis they affect; methodology notes sit in a closed "About this analysis" disclosure. Replay and cached values keep their badges.
+  - The monitor no longer raises the volatility finding (RSK-FIT-001) a second time beside its own risk-band alert.
+- **Consequences:**
+  - Correctness is unchanged: every figure still carries its source and date in its tooltip, and old data is still dated rather than presented as current.
+  - Older open stale alerts close the next time the monitor runs for that user.
+  - The e2e suite was updated for the new labels ("Search investments, pages, help", the Studio flows).
+  - Not tested on physical devices; browser emulation only.
+- **Alternatives rejected:**
+  - Incremental polish of the card-grid layout (the owner judged it below expectations).
+  - Sending a risk request on every slider movement (wasteful, and it would flicker).
+  - Auto-rebalancing other holdings when one changes (silently changes choices the investor did not make).
+  - Hiding freshness entirely (would break CLAUDE.md rule 6).
+
+
+## ADR-041: Cash only when the investor holds or chooses it; broad funds instead of forced cash
+- **Status:** Accepted (2026-12-03). Implemented in `backend/src/quantara/portfolio/optimize.py` (`optimize`, `_optimize_once`, `_policy_constraints`), policy `risk_limits.yaml` 1.5.0 (`diversifiers`), and a CSP fix in `csp/core.py`. Tests: `test_optimize_policy.py` (`test_cash_never_exceeds_its_cap_broad_funds_are_considered_instead`, `test_cash_is_never_added_when_not_held`, `test_single_stock_portfolio_is_diversified_without_cash`, `test_excluding_held_cash_drops_its_minimum`) and `test_csp.py` (`test_a_one_member_group_minimum_holds_with_propagation`).
+- **Context:** The owner saw suggestions with up to 30% cash. CASH was always added to the candidates (`wanted = [*current, *add, CASH]`). The profile's cash minimum then forced it in, and the cash maximum was raised when the other limits could not add up to 100%: "Crypto core" on Balanced was 95.5% cash.
+  - On "Family savings" (Balanced), 26.2% cash was not caused by any limit. It is the utility portfolio's capital-allocation choice: λ = 4, the risky part's estimated excess return of about 5.1% and its volatility of about 13.1% give y* = 0.051 / (4 × 0.131²) ≈ 0.74, so about 26% stays riskless (Tobin 1958).
+  - Excluding cash moved that share mostly into AGG: 8.4% expected return at 10.7% volatility, against 8.1% and 9.7% with cash. The Sharpe ratio was about the same.
+- **Decision:**
+  1. CASH is a candidate only when the portfolio holds it or the investor adds it. When it is held, the profile's `cash_min` and `cash_max` apply as written; excluding it also drops its minimum. The cash maximum is never raised.
+  2. When the investments considered cannot meet the limits, or the portfolio holds only cash, the optimiser runs again with the policy's `diversifiers` (VTI, VEA, AGG, SHY, IEF, GLD; a Quantara policy assumption), filtered to investable funds with prices. Every option is solved under the same limits and risk-checked, and a note names the funds considered and used. If that still fails, the wider run's conflict explanation is shown and nothing is added.
+  3. One recommendation record is written per request, holding the request that produced the result (including the funds added).
+  4. CASH stays as the riskless asset inside the engines: the risk-free rate, Sharpe ratios, the CML, backtests and scenarios are unchanged. Saved portfolios that hold cash are unchanged.
+  5. The Studio starter "Steadier mix" no longer pre-fills cash.
+- **CSP fix found on the way:** with propagation (A5/A8), the value just assigned was never checked against its own constraints, so a one-member group minimum ("cash at least 3%") could end at zero. The search now checks it before forward checking or arc consistency.
+- **Consequence:** a holder of cash can still see a larger cash share in "best fit" (Family savings, Balanced: 26.2%; Careful: 50%, its cap), because risk aversion λ chooses it. To avoid that, the investor can exclude cash on the Improve page. Calibrating λ against the profile's volatility band is left open.
+- **Rejected:**
+  - Removing CASH from the engines. It would break the risk-free asset, the Sharpe ratio, the CML and two-fund separation.
+  - Silently using a T-bill fund (SGOV/BIL) as "cash by another name".

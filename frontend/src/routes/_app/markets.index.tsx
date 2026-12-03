@@ -1,13 +1,13 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link, createFileRoute, useNavigate } from '@tanstack/react-router'
-import { ChevronLeft, ChevronRight, Search, Star } from 'lucide-react'
+import { ChevronDown, ChevronLeft, ChevronRight, Plus, Search, Star } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { FreshnessBadge } from '@/components/data/freshness-badge'
 import { useReportFreshness } from '@/components/data/freshness-registry'
 import { formatMetricValue } from '@/components/data/metric'
 import { AssetLogo, ChangeChip, Sparkline } from '@/components/market/market-bits'
 import { EmptyState, ErrorState, PageHeader } from '@/components/states/states'
-import { Panel, Skeleton } from '@/components/ui/primitives'
+import { Skeleton } from '@/components/ui/primitives'
 import { cn } from '@/lib/cn'
 import {
   marketOverviewQuery,
@@ -19,7 +19,7 @@ import {
   type MarketSort,
   type OverviewTile,
 } from '@/lib/domain'
-import { formatCompactCurrency, formatIsoDate, formatPercent } from '@/lib/format'
+import { formatCompactCurrency, formatDay, formatPercent } from '@/lib/format'
 
 type Tab = 'overview' | Exclude<MarketCategory, 'all' | 'cash'>
 
@@ -79,10 +79,7 @@ function MarketsPage() {
 
   return (
     <>
-      <PageHeader
-        title="Markets"
-        description="Major markets, today's movers and every S&P 500 company, with the date of each price."
-      />
+      <PageHeader title="Markets" description="Discover what moved, browse every S&P 500 company and fund, and start a portfolio from anything you find." />
       <div className="mb-5 flex flex-col gap-3">
         <label className="relative block">
           <span className="sr-only">Search by name or symbol</span>
@@ -95,7 +92,7 @@ function MarketsPage() {
           />
         </label>
         {!searching ? (
-          <nav aria-label="Market sections" className="-mx-1 overflow-x-auto px-1">
+          <nav aria-label="Market sections" className="scrollbar-none -mx-1 overflow-x-auto px-1">
             <ul className="flex min-w-max gap-1 border-b border-line">
               {TABS.map((t) => {
                 const active = t.value === tab
@@ -121,8 +118,11 @@ function MarketsPage() {
         ) : null}
       </div>
       {searching ? <Listing category="all" query={search.q} /> : tab === 'overview' ? <Overview /> : <Listing category={tab} />}
-      <p className="mt-6 text-caption text-fg-subtle">
-        Daily closing prices. Past performance does not predict future results. Quantara never places trades.
+      <p className="mt-10 text-caption text-fg-subtle">
+        Daily closing prices. Past performance does not predict future results.{' '}
+        <Link to="/about" hash="data" className="underline underline-offset-2 hover:text-fg">
+          Data sources
+        </Link>
       </p>
     </>
   )
@@ -135,21 +135,21 @@ function Overview() {
   if (q.isError) return <ErrorState error={q.error} title="Couldn't load the market overview" />
   if (!q.data) {
     return (
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {Array.from({ length: 8 }, (_, i) => (
-          <Skeleton key={i} className="h-32" />
-        ))}
+      <div className="space-y-8">
+        <Skeleton className="h-36 w-full" />
+        <Skeleton className="h-72 w-full" />
       </div>
     )
   }
   const ov = q.data
   return (
-    <div className="space-y-8">
+    <div className="space-y-14">
       <section aria-labelledby="indicators-title">
-        <SectionHead id="indicators-title" title="Major markets" note={ov.session ? `Closing prices, ${formatIsoDate(ov.session)}` : undefined} />
-        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <SectionHead id="indicators-title" title="Major markets" note={ov.session ? `Closing prices, ${formatDay(ov.session)}` : undefined} />
+        {/* Hairline grid: the 1px gaps show the rule colour between cells. */}
+        <ul className="grid grid-cols-2 gap-px border-y border-line bg-line xl:grid-cols-4">
           {ov.indicators.map((t) => (
-            <li key={t.key}>
+            <li key={t.key} className="min-w-0 bg-canvas">
               <IndicatorCard tile={t} />
             </li>
           ))}
@@ -158,38 +158,42 @@ function Overview() {
 
       <section aria-labelledby="movers-title">
         <SectionHead id="movers-title" title="Today's biggest moves" note="S&P 500 companies, change since the previous close" />
-        <div className="grid gap-4 lg:grid-cols-2">
-          <MoverList title="Rising" items={ov.gainers} empty="No company rose in the latest session." />
-          <MoverList title="Falling" items={ov.losers} empty="No company fell in the latest session." />
-        </div>
+        <Movers ov={ov} />
       </section>
-
-      <div className="grid gap-4 lg:grid-cols-2 [&>*]:min-w-0">
-        <section aria-labelledby="traded-title">
-          <SectionHead id="traded-title" title="Most traded" note="By value traded in the latest session" />
-          <MoverList items={ov.most_traded} empty="No trading data yet." extra="traded" />
-        </section>
-        <section aria-labelledby="largest-title">
-          <SectionHead id="largest-title" title="Largest companies" note="By weight in the S&P 500" />
-          <MoverList items={ov.largest} empty="No company data yet." extra="weight" />
-        </section>
-      </div>
 
       {ov.sectors.length ? <Sectors ov={ov} /> : null}
 
-      <ul className="space-y-1 text-caption text-fg-subtle">
-        {ov.notes.map((n) => (
-          <li key={n}>{n}</li>
-        ))}
-      </ul>
+      <div className="grid gap-12 lg:grid-cols-2 [&>*]:min-w-0">
+        <section aria-labelledby="traded-title">
+          <SectionHead id="traded-title" title="Most traded" note="By value traded in the latest session" />
+          <Ranked items={ov.most_traded} empty="No trading data yet." extra="traded" />
+        </section>
+        <section aria-labelledby="largest-title">
+          <SectionHead id="largest-title" title="Largest companies" note="By weight in the S&P 500" />
+          <Ranked items={ov.largest} empty="No company data yet." extra="weight" />
+        </section>
+      </div>
+
+      {ov.notes.length ? (
+        <details className="group text-dense">
+          <summary className="inline-flex cursor-pointer list-none items-center gap-1 text-fg-muted hover:text-fg">
+            About these figures <ChevronDown aria-hidden className="size-3.5 transition-transform group-open:rotate-180" />
+          </summary>
+          <ul className="mt-2 space-y-1 border-l border-line pl-3 text-fg-muted">
+            {ov.notes.map((n) => (
+              <li key={n}>{n}</li>
+            ))}
+          </ul>
+        </details>
+      ) : null}
     </div>
   )
 }
 
 function SectionHead({ id, title, note, children }: { id: string; title: string; note?: string; children?: ReactNode }) {
   return (
-    <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-      <h2 id={id} className="section-title">
+    <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+      <h2 id={id} className="font-display text-[1.75rem] leading-none">
         {title}
       </h2>
       {note ? <p className="text-dense text-fg-subtle">{note}</p> : null}
@@ -203,30 +207,33 @@ function formatYieldChange(bps: number): string {
   return `${pts > 0 ? '+' : pts < 0 ? '−' : ''}${Math.abs(pts).toFixed(2)} pts`
 }
 
+/** Value date when a figure is not from the latest close; badge for replayed or cached values. */
+function WhenNote({ freshness, asOf }: { freshness: string; asOf?: string | null }) {
+  if (freshness === 'REPLAY' || freshness === 'CACHED') return <FreshnessBadge state={freshness} />
+  if (freshness === 'STALE' && asOf) return <span className="text-caption text-fg-subtle">close of {formatDay(asOf)}</span>
+  return null
+}
+
 function IndicatorCard({ tile }: { tile: OverviewTile }) {
   useReportFreshness(tile.value.value === null ? null : tile.value.freshness)
   const isYield = tile.value.unit === 'ratio' && tile.symbol === null
   const value = tile.value.value === null ? '—' : isYield ? formatPercent(tile.value.value, { dp: 2 }) : formatMetricValue(tile.value)
   const body = (
-    <div className="flex h-full flex-col rounded-[var(--radius-panel)] border border-line bg-surface p-4 shadow-[var(--shadow-panel)] transition-colors group-hover:border-accent/50">
-      <div className="flex items-start justify-between gap-2">
-        <div className="min-w-0">
-          <p className="text-body-sm font-semibold text-fg">{tile.label}</p>
-          <p className="truncate text-caption text-fg-subtle">
-            {tile.via ? `Via ${tile.via.split(',')[0]} (ETF)` : tile.symbol ? 'Price in US dollars' : 'Yield, US Treasury'}
-          </p>
-        </div>
-        {tile.value.freshness !== 'END_OF_DAY' ? <FreshnessBadge state={tile.value.freshness} /> : null}
-      </div>
-      <p className="figure mt-3 text-[1.5rem] font-semibold leading-none tracking-tight text-fg">{value}</p>
-      <div className="mt-2 flex items-end justify-between gap-2">
+    <div className="flex h-full flex-col px-4 py-5 transition-colors group-hover:bg-surface/70 sm:px-5">
+      <p className="text-body-sm font-semibold text-fg">{tile.label}</p>
+      <p className="truncate text-caption text-fg-subtle">
+        {tile.via ? `Via ${tile.via.split(',')[0]} (ETF)` : tile.symbol ? 'Price in US dollars' : 'Yield, US Treasury'}
+      </p>
+      <p className="figure mt-4 font-display text-[1.9rem] leading-none text-fg sm:text-[2.25rem]">{value}</p>
+      <div className="mt-2 flex flex-wrap items-center gap-2">
         {isYield ? (
           <ChangeChip value={tile.change.value} format={formatYieldChange} epsilon={0.5} size="sm" />
         ) : (
           <ChangeChip value={tile.change.value} size="sm" />
         )}
-        <Sparkline values={tile.spark} width={88} height={30} />
+        <WhenNote freshness={tile.value.freshness} asOf={tile.value.as_of} />
       </div>
+      <Sparkline values={tile.spark} width={220} height={40} className="mt-4 w-full max-w-full" />
     </div>
   )
   return tile.symbol ? (
@@ -243,92 +250,127 @@ function IndicatorCard({ tile }: { tile: OverviewTile }) {
   )
 }
 
-function MoverList({
-  title,
-  items,
-  empty,
-  extra,
-}: {
-  title?: string
-  items: InstrumentSummary[]
-  empty: string
-  extra?: 'traded' | 'weight'
-}) {
-  return (
-    <Panel className="overflow-hidden">
-      {title ? <p className="border-b border-line px-4 py-2.5 text-dense font-semibold text-fg-muted">{title}</p> : null}
+/** Rising and falling side by side, each bar scaled to the day's largest move so the two
+ * columns compare directly. */
+function Movers({ ov }: { ov: MarketOverview }) {
+  const all = [...ov.gainers, ...ov.losers].map((i) => Math.abs(i.change_1d.value ?? 0))
+  const max = Math.max(...all, 0.005)
+  const col = (title: string, items: InstrumentSummary[], empty: string, up: boolean) => (
+    <div className="min-w-0">
+      <h3 className={cn('mb-1 text-dense font-semibold', up ? 'text-positive' : 'text-negative')}>{title}</h3>
       {items.length === 0 ? (
-        <p className="px-4 py-6 text-dense text-fg-subtle">{empty}</p>
+        <p className="py-4 text-dense text-fg-subtle">{empty}</p>
       ) : (
-        <ul className="divide-y divide-line">
-          {items.map((i) => (
-            <li key={i.symbol}>
-              <Link
-                to="/markets/asset"
-                search={{ symbol: i.symbol }}
-                aria-label={`${i.name} (${i.symbol})`}
-                className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-surface-2/60"
-              >
-                <AssetLogo item={i} size="sm" />
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-body-sm font-medium text-fg">{i.name}</span>
-                  <span className="block truncate text-caption text-fg-subtle">
-                    {i.symbol}
-                    {extra === 'traded' && i.traded_value?.value != null
-                      ? ` · ${formatCompactCurrency(i.traded_value.value)} traded`
-                      : extra === 'weight' && i.index_weight?.value != null
-                        ? ` · ${formatPercent(i.index_weight.value, { dp: 2 })} of the S&P 500`
-                        : i.sector
-                          ? ` · ${i.sector}`
-                          : ''}
-                  </span>
-                </span>
-                <span className="figure text-body-sm text-fg">{formatMetricValue(i.last_close)}</span>
-                <span className="w-[5.5rem] text-right">
-                  <ChangeChip value={i.change_1d.value} size="sm" />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-    </Panel>
-  )
-}
-
-function Sectors({ ov }: { ov: MarketOverview }) {
-  const max = Math.max(...ov.sectors.map((s) => Math.abs(s.median_change_1d.value ?? 0)), 0.005)
-  return (
-    <section aria-labelledby="sectors-title">
-      <SectionHead id="sectors-title" title="Sectors today" note="Typical (median) change of the sector's S&P 500 companies" />
-      <Panel className="px-4 py-3">
-        <ul className="divide-y divide-line">
-          {ov.sectors.map((s) => {
-            const v = s.median_change_1d.value ?? 0
-            const w = `${(Math.abs(v) / max) * 50}%`
+        <ul className="divide-y divide-line border-t border-line">
+          {items.map((i) => {
+            const v = i.change_1d.value ?? 0
             return (
-              <li key={s.sector} className="grid grid-cols-[minmax(0,10rem)_1fr_auto] items-center gap-3 py-2 sm:grid-cols-[14rem_1fr_auto]">
+              <li key={i.symbol}>
                 <Link
-                  to="/markets"
-                  search={{ tab: 'stocks', sector: s.sector }}
-                  className="truncate text-dense text-fg hover:text-accent"
+                  to="/markets/asset"
+                  search={{ symbol: i.symbol }}
+                  aria-label={`${i.name} (${i.symbol})`}
+                  className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 py-2.5"
                 >
-                  {s.sector}
-                  <span className="ml-1 text-fg-subtle">({s.companies})</span>
+                  <AssetLogo item={i} size="sm" />
+                  <span className="min-w-0">
+                    <span className="block truncate text-body-sm font-medium text-fg group-hover:text-accent">{i.name}</span>
+                    <span aria-hidden className="mt-1 block h-1.5 rounded-full bg-surface-2">
+                      <span
+                        className={cn('block h-full rounded-full', up ? 'bg-positive/70' : 'bg-negative/70')}
+                        style={{ width: `${Math.max(2, (Math.abs(v) / max) * 100)}%` }}
+                      />
+                    </span>
+                  </span>
+                  <span className="text-right">
+                    <ChangeChip value={v} size="sm" />
+                    <span className="figure mt-0.5 block text-caption text-fg-subtle">{i.symbol}</span>
+                  </span>
                 </Link>
-                <span aria-hidden className="relative h-2 rounded-full bg-surface-2">
-                  <span className="absolute inset-y-0 left-1/2 w-px bg-line-strong/50" />
-                  <span
-                    className={cn('absolute inset-y-0 rounded-full', v >= 0 ? 'left-1/2 bg-positive' : 'right-1/2 bg-negative')}
-                    style={{ width: w }}
-                  />
-                </span>
-                <ChangeChip value={v} size="sm" />
               </li>
             )
           })}
         </ul>
-      </Panel>
+      )}
+    </div>
+  )
+  return (
+    <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+      {col('Rising', ov.gainers, 'No company rose in the latest session.', true)}
+      {col('Falling', ov.losers, 'No company fell in the latest session.', false)}
+    </div>
+  )
+}
+
+/** Numbered lists: the number is the rank the heading names. */
+function Ranked({ items, empty, extra }: { items: InstrumentSummary[]; empty: string; extra: 'traded' | 'weight' }) {
+  if (items.length === 0) return <p className="py-4 text-dense text-fg-subtle">{empty}</p>
+  return (
+    <ol className="divide-y divide-line border-t border-line">
+      {items.map((i, n) => (
+        <li key={i.symbol}>
+          <Link
+            to="/markets/asset"
+            search={{ symbol: i.symbol }}
+            aria-label={`${n + 1}. ${i.name} (${i.symbol})`}
+            className="group flex items-center gap-3 py-2.5"
+          >
+            <span aria-hidden className="figure w-5 text-right font-display text-[1.1rem] text-fg-subtle">
+              {n + 1}
+            </span>
+            <AssetLogo item={i} size="sm" />
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-body-sm font-medium text-fg group-hover:text-accent">{i.name}</span>
+              <span className="block truncate text-caption text-fg-subtle">
+                {i.symbol}
+                {extra === 'traded' && i.traded_value?.value != null
+                  ? `, ${formatCompactCurrency(i.traded_value.value)} traded`
+                  : extra === 'weight' && i.index_weight?.value != null
+                    ? `, ${formatPercent(i.index_weight.value, { dp: 2 })} of the S&P 500`
+                    : ''}
+              </span>
+            </span>
+            <span className="figure hidden text-body-sm text-fg sm:inline">{formatMetricValue(i.last_close)}</span>
+            <span className="w-[5.5rem] text-right">
+              <ChangeChip value={i.change_1d.value} size="sm" />
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+function Sectors({ ov }: { ov: MarketOverview }) {
+  const sectors = [...ov.sectors].sort((a, b) => (b.median_change_1d.value ?? 0) - (a.median_change_1d.value ?? 0))
+  const max = Math.max(...sectors.map((s) => Math.abs(s.median_change_1d.value ?? 0)), 0.005)
+  return (
+    <section aria-labelledby="sectors-title">
+      <SectionHead id="sectors-title" title="Sectors today" note="Typical (median) change of each sector's S&P 500 companies" />
+      <ul className="border-t border-line">
+        {sectors.map((s) => {
+          const v = s.median_change_1d.value ?? 0
+          const w = `${(Math.abs(v) / max) * 50}%`
+          return (
+            <li key={s.sector} className="grid grid-cols-[minmax(0,9.5rem)_1fr_auto] items-center gap-3 border-b border-line py-2 sm:grid-cols-[15rem_1fr_6rem]">
+              <Link to="/markets" search={{ tab: 'stocks', sector: s.sector }} className="truncate text-dense text-fg hover:text-accent">
+                {s.sector}
+                <span className="ml-1 text-fg-subtle">({s.companies})</span>
+              </Link>
+              <span aria-hidden className="relative h-5">
+                <span className="absolute inset-y-0 left-1/2 w-px bg-line-strong/60" />
+                <span
+                  className={cn('absolute inset-y-1 rounded-[3px]', v >= 0 ? 'left-1/2 bg-positive/70' : 'right-1/2 bg-negative/70')}
+                  style={{ width: w }}
+                />
+              </span>
+              <span className="text-right">
+                <ChangeChip value={v} size="sm" />
+              </span>
+            </li>
+          )
+        })}
+      </ul>
     </section>
   )
 }
@@ -359,9 +401,9 @@ function Listing({ category, query }: { category: MarketCategory; query?: string
   const go = (patch: Partial<MarketSearch>) => void navigate({ search: (s) => ({ ...s, ...patch }), replace: true })
 
   return (
-    <Panel className="overflow-hidden">
+    <div>
       {!query ? (
-        <div className="flex flex-col gap-3 border-b border-line px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-b border-line pb-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-dense text-fg-muted">
             {data ? (
               <>
@@ -406,7 +448,7 @@ function Listing({ category, query }: { category: MarketCategory; query?: string
           </div>
         </div>
       ) : (
-        <p className="border-b border-line px-4 py-3 text-dense text-fg-muted">
+        <p className="border-b border-line pb-3 text-dense text-fg-muted">
           {data ? `${total} result${total === 1 ? '' : 's'} for “${query}”` : 'Searching…'}
         </p>
       )}
@@ -437,7 +479,7 @@ function Listing({ category, query }: { category: MarketCategory; query?: string
             <caption className="sr-only">Investments</caption>
             <thead className="border-b border-line text-caption text-fg-subtle">
               <tr>
-                <th scope="col" className="px-4 py-2 font-medium">
+                <th scope="col" className="py-2 pr-2 font-medium">
                   Name
                 </th>
                 <th scope="col" className="hidden w-28 px-2 py-2 font-medium md:table-cell">
@@ -446,14 +488,14 @@ function Listing({ category, query }: { category: MarketCategory; query?: string
                 <th scope="col" className="w-24 px-2 py-2 text-right font-medium sm:w-28">
                   Price
                 </th>
-                <th scope="col" className="w-[5.75rem] px-2 py-2 text-right font-medium sm:w-28">
+                <th scope="col" className="hidden w-28 px-2 py-2 text-right font-medium sm:table-cell">
                   Today
                 </th>
                 <th scope="col" className="hidden w-28 px-2 py-2 text-right font-medium lg:table-cell">
                   Past year
                 </th>
-                <th scope="col" className="w-12 px-2 py-2">
-                  <span className="sr-only">Watchlist</span>
+                <th scope="col" className="w-10 py-2 pl-2 sm:w-[5.5rem]">
+                  <span className="sr-only">Actions</span>
                 </th>
               </tr>
             </thead>
@@ -464,7 +506,7 @@ function Listing({ category, query }: { category: MarketCategory; query?: string
             </tbody>
           </table>
           {pages > 1 ? (
-            <nav aria-label="Pages" className="flex items-center justify-between border-t border-line px-4 py-3 text-dense text-fg-muted">
+            <nav aria-label="Pages" className="flex items-center justify-between border-t border-line py-3 text-dense text-fg-muted">
               <span>
                 {(page - 1) * PAGE + 1}–{Math.min(page * PAGE, total)} of {total}
               </span>
@@ -490,7 +532,7 @@ function Listing({ category, query }: { category: MarketCategory; query?: string
           ) : null}
         </>
       )}
-    </Panel>
+    </div>
   )
 }
 
@@ -503,7 +545,7 @@ function Row({ i }: { i: InstrumentSummary }) {
   const secondary = i.type === 'EQUITY' ? (i.sector ?? 'Stock') : i.symbol === 'CASH' ? 'Cash' : i.type_label
   return (
     <tr className="transition-colors hover:bg-surface-2/50">
-      <td className="px-4 py-2.5">
+      <td className="py-2.5 pr-2">
         <Link
           to="/markets/asset"
           search={{ symbol: i.symbol }}
@@ -526,9 +568,12 @@ function Row({ i }: { i: InstrumentSummary }) {
         <>
           <td className="px-2 py-2.5 text-right">
             <span className="figure block text-body-sm text-fg">{formatMetricValue(i.last_close)}</span>
-            {i.freshness !== 'END_OF_DAY' ? <FreshnessBadge state={i.freshness} className="justify-end" /> : null}
+            <span className="mt-0.5 block sm:hidden">
+              <ChangeChip value={i.change_1d.value} size="sm" />
+            </span>
+            <WhenNote freshness={i.freshness} asOf={i.last_close.as_of} />
           </td>
-          <td className="px-2 py-2.5 text-right">
+          <td className="hidden px-2 py-2.5 text-right sm:table-cell">
             <ChangeChip value={i.change_1d.value} size="sm" />
           </td>
           <td className="hidden px-2 py-2.5 text-right lg:table-cell">
@@ -542,8 +587,17 @@ function Row({ i }: { i: InstrumentSummary }) {
           {i.symbol === 'CASH' ? 'Earns about the 3-month Treasury rate' : 'No price yet'}
         </td>
       )}
-      <td className="px-2 py-2.5 text-right">
-        {i.symbol === 'CASH' ? null : (
+      <td className="py-2.5 pl-2 text-right whitespace-nowrap">
+        <Link
+          to="/portfolios/new"
+          search={{ add: i.symbol }}
+          aria-label={`Start a portfolio with ${i.name}`}
+          title="Start a portfolio with this"
+          className="hidden size-8 items-center justify-center rounded-full text-fg-subtle transition-colors hover:bg-accent-weak hover:text-accent sm:inline-flex"
+        >
+          <Plus aria-hidden className="size-4" />
+        </Link>
+        {i.symbol === 'CASH' ? <span className="inline-block size-8" /> : (
           <button
             type="button"
             aria-pressed={i.on_watchlist}

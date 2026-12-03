@@ -160,6 +160,15 @@ export function useRiskPreview() {
   })
 }
 
+/** Risk check of an unsaved mix (Portfolio Studio draft). Cached per exact mix; nothing is stored. */
+export const draftCheckQuery = (holdings: HoldingIn[]) =>
+  queryOptions({
+    queryKey: ['draft-check', holdings],
+    queryFn: () => unwrap(api.POST('/api/v1/risk/preview', { body: { lookback: '1Y', holdings } })),
+    staleTime: 5 * 60_000,
+    placeholderData: keepPreviousData,
+  })
+
 export function useCreatePortfolio() {
   const qc = useQueryClient()
   return useMutation({

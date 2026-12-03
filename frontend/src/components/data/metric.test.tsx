@@ -44,9 +44,15 @@ describe('Metric', () => {
     expect(screen.queryByTitle(/Total return/)).toBeNull()
   })
 
-  it('still marks a value that is out of date, never presenting it as current', () => {
+  it('dates a value that is out of date, never presenting it as current', () => {
     wrap(<Metric label="Volatility" metric={{ ...base, freshness: 'STALE' }} />)
-    expect(screen.getByText('Stale')).toBeInTheDocument()
+    expect(screen.getByText('close of Nov 27, 2026')).toBeInTheDocument()
+    expect(screen.queryByText('Stale')).toBeNull() // a quiet date, not an alarm
+  })
+
+  it('keeps the watermark on replayed values', () => {
+    wrap(<Metric label="Volatility" metric={{ ...base, freshness: 'REPLAY' }} />)
+    expect(screen.getByText(/Replay/)).toBeInTheDocument()
   })
 
   it('flags price-return basis distinctly', () => {

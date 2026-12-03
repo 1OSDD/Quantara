@@ -37,29 +37,55 @@ The goal is trust through clarity, not spectacle. The design draws on patterns f
 
 ## 2. Visual language
 
-> **Shipped design system (2026-12-03).** §2.0 records what is implemented in `frontend/src/styles.css`; it supersedes the graphite values in §2.1–2.5, which are kept as the original plan.
+> **Shipped design system (2026-12-03, ADR-040).** §2.0 records what is implemented in `frontend/src/styles.css` and `src/design-system/tokens.ts`. It supersedes the graphite values in §2.1–2.5, which are kept as the original plan.
 
-### 2.0 Implemented: "Ledger and Portico"
+### 2.0 Implemented: "Frame and Sheet"
 
-Art direction: an engraved financial ledger. Warm parchment in light, midnight navy in dark, one ultramarine accent, editorial serif headings, engraved artwork used sparingly (welcome, empty states, the advisor's first screen). No gradients on data, no decorative charts.
+Art direction: a navy *frame* (header, side rail, the public pages' cover) holding a paper *sheet* where the work happens. Warm paper in light, deep midnight in dark (designed separately, not inverted). One ultramarine accent for actions, brass for the frame's highlights, editorial serif headings in sentence case, and engraved artwork only on the public pages and first screens. No gradients on data, no decorative charts, no tracked capitals, no grids of identical cards.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--bg` | #F4EFE3 | #0D1533 | Page background |
-| `--surface` / `--surface-2` | #FCFAF4 / #EEE8DA | #131D42 / #1A2550 | Panels / insets |
-| `--border` / `--border-strong` | #DDD6C6 / #7D8194 | #2B3768 / #6F7CAD | Hairlines / controls |
-| `--text` / `--text-muted` / `--text-subtle` | #121A33 / #3B4157 / #5C6071 | #F4EFE3 / #C9D1EC / #A9B3D8 | Text levels (all pass WCAG AA on `--surface`, axe-checked in e2e) |
-| `--accent` / `--accent-hover` / `--accent-fg` | #2440A8 / #172A80 / #FAF7EF | #A3B5F2 / #BECBF6 / #0E1A52 | Actions, links, focus |
-| `--positive` / `--negative` / `--warning` / `--info` | #0E6E38 / #B42318 / #8F4E00 / #2F5DA8 | #74D19C / #FF9584 / #F5C451 / #93B2F5 | Status, always with a sign or word |
-| `--replay` | #6B3FA0 | #C6A8F5 | Replay watermark |
-| `--seg-1…6`, `--ac-*` | see `styles.css` | see `styles.css` | Chart series and asset classes |
+| `--bg` | #F3EFE6 | #0A1128 | Sheet (page) background |
+| `--surface` / `--surface-2` | #FFFDF9 / #ECE7DB | #10193A / #16214A | Raised areas / insets |
+| `--border` / `--border-strong` | #DCD5C6 / #7C8196 | #253263 / #6E7BAE | Hairlines / controls |
+| `--text` / `--text-muted` / `--text-subtle` | #0F1733 / #3A4058 / #585D71 | #EFE9DB / #C6CEEA / #A6B0D6 | Text levels (WCAG AA, checked in `tokens.test.ts` and by axe in e2e) |
+| `--accent` | #2340B0 | #A4B6F7 | Actions, links, focus |
+| `--frame` / `--frame-2` | #0F1838 / #1A2550 | #050917 / #111A38 | Header and rail / controls on the frame |
+| `--frame-fg` / `--frame-muted` | #EEE9DC / #A9B1D0 | #EDE7D8 / #9CA6CB | Text on the frame (AA on both frame tones) |
+| `--brass` | #D9AA57 | #E6B862 | Mark, active rail bar, frame buttons, numbering |
+| `--positive` / `--negative` / `--warning` | #0B6B3A / #B3261E / #8A4B00 | #6FD39B / #FF968A / #F2C25A | Status, always with a sign or word |
+| `--replay`, `--seg-*`, `--ac-*` | see `styles.css` | see `styles.css` | Replay watermark, chart series, asset classes |
 
-- **Type:** Instrument Serif (headings, display), Instrument Sans (UI, variable 400–700), IBM Plex Mono (symbols, numbers in tables); tabular numerals for figures. Self-hosted WOFF2, `font-display: swap`.
-- **Motion:** `--ease-out` cubic-bezier(0.22, 1, 0.36, 1), `--dur-fast` 120 ms, `--dur-base` 200 ms, `--dur-slow` 320 ms; utilities `animate-rise` (6 px fade-up for page sections) and `animate-sheet` (bottom sheets). Financial values never animate. `prefers-reduced-motion` removes all of it.
-- **Icons:** Lucide for actions; custom navigation marks in `components/brand/nav-icons.tsx` (portico for Home, allocation ring for Portfolios, compass bubble for Advisor) drawn on the same 24 px grid and 1.5 px stroke.
-- **Theme:** `system` by default; the choice is saved to the account and follows the user to every device; the browser keeps a copy only to paint the first frame correctly.
-- **Mobile:** bottom tabs Home, Markets, Portfolios, Advisor, Profile with an active bar; hidden while typing in the advisor; safe-area insets; `100dvh`; inputs at least 16 px on touch screens so iOS does not zoom; bottom tabs are at least 56 px tall.
-- **Installable app:** manifest, maskable icon, theme colours per scheme, offline page (ADR-038).
+- **Shell:**
+  - On md and up, the grid is rail, header and sheet; the sheet has a rounded top-left corner and scrolls by itself, starting at the top on each navigation.
+  - The rail is 232 px wide expanded and 76 px collapsed. The active destination shows a brass bar and the filled form of its icon.
+  - Phones get a 60 px navy header and bottom tabs.
+- **Icons:** a custom navigation set in `components/brand/nav-icons.tsx` (Home, Markets, Portfolios, Advisor, Profile, Settings and the Lab pages), on a 24 px grid with outline and filled forms. Lucide is used for in-page actions.
+- **Visualisations** (`components/viz/portfolio-viz.tsx`):
+  - an allocation ribbon (one bar for the whole mix, linked hover with its legend);
+  - a risk bearing (yearly swing against the profile's limit, with the limit labelled as a policy assumption);
+  - a growth area (change from the first point, crosshair readout, fixed height).
+  - On the portfolio page, holdings show money-versus-risk bars, and the version history is drawn as ribbons.
+- **Portfolio Studio** (`/portfolios/new`):
+  - Library with search and categories. Drag and drop works on pointer devices; + buttons cover touch, keyboard and screen readers. On phones and tablets the library opens as a bottom sheet.
+  - An allocation ring shows the total, what is left and any over-allocation.
+  - Each holding has a slider (0.5% steps), ±1% steppers and exact entry, plus remove with undo and Ctrl/⌘+Z.
+  - Whole-mix actions say what they do before they run.
+  - The draft check runs once the mix is complete and has settled. Creating leads to the usual review and approval.
+- **Freshness in the interface** (`docs/MARKET_DATA_RESEARCH.md` §6):
+  - Sections carry a quiet line such as "Closing prices, Dec 2, 2026". An older close is shown by its date ("close of …"), never as current.
+  - Only material issues, as decided by the policy-gated risk rule and the monitor, appear as a plain line beside the analysis. Other notes sit in "About this analysis".
+  - Replay and cached values keep their badges. Diagnostics live in the Lab.
+- **Type:** Instrument Serif (headings, figures in heroes), Instrument Sans (interface), IBM Plex Mono (Lab tables). Figures use tabular numerals. Fonts are self-hosted WOFF2.
+- **Motion:** `--ease-out` cubic-bezier(0.22, 1, 0.36, 1); 120/200/320 ms. Motion answers actions: ring segments and ribbon shares ease to new values, a newly added holding briefly highlights, sheets slide up. Financial values never count up. `prefers-reduced-motion` removes all of it.
+- **Theme:** `system` by default; the choice is saved to the account and follows the user to every device.
+- **Mobile:**
+  - bottom tabs at least 56 px tall;
+  - library and pickers as bottom sheets;
+  - safe-area insets and `100dvh`;
+  - inputs at least 16 px, so iOS does not zoom;
+  - the Advisor fills exactly the space between header and tabs.
+- **Installable app:** manifest, maskable icon, offline page (ADR-038).
 
 ### 2.1 Color tokens
 
@@ -387,3 +413,17 @@ Verified widths (browser emulation, light and dark): 360, 390, 430, 768, 1024, 1
 - **Voice:** plain, precise and calm. Lead with the conclusion, then the evidence.
 - **Avoid:** hype ("AI-powered magic"), certainty about the future, and the words "safe", "guaranteed" and "risk-free asset". The defined term "risk-free rate" is allowed.
 - **Glossary tooltips:** cover technical terms (Sharpe, CVaR, frontier) with a one-line definition and a "Learn more" link to an in-app explainer.
+
+## 13. Final refinements (2026-12-03, ADR-040 addendum)
+- **Theme.** Light is the default for new accounts and signed-out visitors; the OS setting is followed only when "System" is chosen. The choice lives in Settings only (not the account menu) and is saved to the account.
+- **Brand on the frame.** On navy or dark surfaces the compass and the wordmark are white; on light surfaces the compass is royal blue and the wordmark is ink. Text accents on navy use `frame-accent` (a lightened royal blue). Gold (`brass`) is no longer used for the logo, navigation, headings or primary buttons; primary buttons on navy are white with navy text.
+- **Welcome.** The navy hero fills the first screen (`svh`). On desktop the engraving fades into the frame at its edges. On phones a faint compass replaces the engraving, and the paper sheet rises over the frame with the app's rounded corner.
+- **Sign-in pages.** The cover shows the wordmark and subtitle only, with no second compass. On phones the form sits near the top, under the navy band.
+- **Market status.** Shows only "US market open" (green dot) or "US market closed" (grey dot). The schedule stays in the tooltip, and the exchange-calendar logic is unchanged.
+- **Price charts.**
+  - A readout above the plot shows the date, price and change for the point being touched (otherwise the latest close); no tooltip covers the line.
+  - Prices are on the right edge, gridlines are hairlines, and a dotted line marks the starting level.
+  - On phones the height follows the width (about 3:5).
+  - Horizontal drags scrub and vertical swipes scroll the page (`touch-action: pan-y`); the crosshair disappears when the finger lifts.
+  - The time-range control is an equal-width segmented row that fits at 360 px.
+  - Swipeable chip rows hide their scrollbar (`scrollbar-none`).

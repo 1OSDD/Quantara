@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import secrets
+import threading
 import time
 
 import psycopg
@@ -76,3 +77,36 @@ def test_losing_the_lock_stops_duties_and_readiness(clean_db: object) -> None:
         assert runtime.guard.status()["lost_reason"]
     finally:
         runtime.shutdown()
+
+
+def test_a_new_instance_waits_for_the_previous_one_to_stop(clean_db: object) -> None:
+    # Railway-style rolling deploy: the new container starts while the old one still runs.
+    settings = make_test_settings(QUANTARA_SINGLETON_WAIT_SECONDS=10)
+    leader = build_runtime(settings)
+    follower = build_runtime(settings)
+    leader.start()
+    started = threading.Thread(target=follower.start)
+    try:
+        started.start()
+        time.sleep(0.5)
+        assert not follower.ready  # still waiting while the leader holds the lock
+        leader.shutdown()
+        started.join(timeout=10)
+        assert follower.ready
+    finally:
+        leader.shutdown()
+        follower.shutdown()
+
+
+def test_waiting_for_the_lock_gives_up_after_the_limit(clean_db: object) -> None:
+    settings = make_test_settings(QUANTARA_SINGLETON_WAIT_SECONDS=1)
+    leader = build_runtime(settings)
+    follower = build_runtime(settings)
+    leader.start()
+    try:
+        began = time.monotonic()
+        with pytest.raises(SingletonHeldError):
+            follower.start()
+        assert time.monotonic() - began >= 1
+    finally:
+        leader.shutdown()

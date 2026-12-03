@@ -33,7 +33,12 @@ def seeded(session_factory: sessionmaker[Session]) -> sessionmaker[Session]:
     with session_factory() as db:
         sync_catalog(db)
         db.flush()
-        for sym, drift, vol in (("BTC/USD", 0.0015, 0.03), ("ETH/USD", 0.001, 0.04)):
+        for sym, drift, vol in (
+            ("BTC/USD", 0.0015, 0.03),
+            ("ETH/USD", 0.001, 0.04),
+            ("VTI", 0.0004, 0.01),  # diversifier funds (policy 1.5.0)
+            ("AGG", 0.0001, 0.003),
+        ):
             c = 100.0
             for i in range(N):
                 c *= 1 + drift + vol * rng.standard_normal() + 0.002 * math.sin(i / 5)
@@ -105,7 +110,9 @@ def test_suggestions_respect_the_profile_and_change_nothing(
         w = {x["symbol"]: x["weight"] for x in alt["weights"]}
         assert sum(w.values()) == pytest.approx(1.0, abs=1e-9)
         assert w.get("BTC/USD", 0) + w.get("ETH/USD", 0) <= limits["crypto_max"] + 1e-4, alt["key"]
-        assert w.get("CASH", 0) >= limits["cash_min"] - 1e-4, alt["key"]
+        assert limits["cash_min"] - 1e-4 <= w.get("CASH", 0) <= limits["cash_max"] + 1e-4, alt[
+            "key"
+        ]
         assert alt["expected_return"]["source"]["method"].startswith("estimate")
     fit = next(a for a in v["alternatives"] if a["key"] == "fit")
     assert fit["volatility"]["value"] <= limits["vol_max"] + 1e-6
@@ -116,8 +123,8 @@ def test_suggestions_respect_the_profile_and_change_nothing(
     assert sources["budget"] == "system"
     assert v["frontier"]
     assert v["cml"] is not None
-    # A mostly-cash suggestion is not flagged as "spread across few investments" (rule base 1.2.0).
-    assert "RSK-CONC-004" not in {i["rule_id"] for i in v["risk"]["insights"]}
+    # Crypto and cash cannot reach 100% within the limits, so broad funds were considered (1.5.0).
+    assert any("broad funds were considered" in n for n in v["notes"]), v["notes"]
     equal = next(a for a in v["alternatives"] if a["key"] == "equal")
     assert "adjusted to fit your limits" in equal["text"]  # crypto cap moved it off 1/n
     assert v["risk"] is not None
@@ -168,6 +175,7 @@ def test_stage_a_limits_the_number_of_holdings(
     assert v["stage_a"]["status"] == "FEASIBLE"
     assert len(v["stage_a"]["support"]) <= 2
     safer = next(a for a in v["alternatives"] if a["key"] == "safer")
+
     held = [x for x in safer["weights"] if x["weight"] > 0]
     assert 1 <= len(held) <= 2
     assert all(x["weight"] >= 0.02 - 1e-4 for x in held)

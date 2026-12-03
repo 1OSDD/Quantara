@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link, createFileRoute } from '@tanstack/react-router'
-import { ArrowLeft, Star } from 'lucide-react'
+import { ArrowLeft, Plus, Star } from 'lucide-react'
 import { useState } from 'react'
 import { PriceChart } from '@/components/charts/price-chart'
 import { DataStatus } from '@/components/data/data-status'
@@ -54,7 +54,7 @@ function AssetPage() {
         <div className="flex min-w-0 items-start gap-4">
           <AssetLogo item={d} size="xl" />
           <div className="min-w-0">
-            <h1 className="font-sans text-[1.625rem] leading-tight font-semibold tracking-tight text-fg sm:text-[2rem]">{d.name}</h1>
+            <h1 className="font-display text-[2.25rem] leading-none text-fg sm:text-[3rem]">{d.name}</h1>
             <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-dense text-fg-muted">
               <span className="figure font-semibold text-fg">{d.symbol}</span>
               <span aria-hidden>·</span>
@@ -70,9 +70,9 @@ function AssetPage() {
             </p>
           </div>
         </div>
-        <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
+        <div className="flex flex-wrap items-end gap-x-6 gap-y-4">
           {price !== null ? (
-            <div>
+            <div className="w-full sm:w-auto">
               <p className="font-sans text-[2.25rem] leading-none font-semibold tracking-tight text-fg tabular-nums">{formatPrice(price)}</p>
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 <ChangeChip value={typeof d.change_1d.value === 'number' ? d.change_1d.value : null} />
@@ -80,15 +80,24 @@ function AssetPage() {
               </div>
             </div>
           ) : null}
-          <Button
-            variant={d.on_watchlist ? 'secondary' : 'primary'}
-            disabled={watch.isPending}
-            onClick={() => watch.mutate({ symbol: d.symbol, on: !d.on_watchlist })}
-            aria-pressed={d.on_watchlist}
-          >
-            <Star aria-hidden className={cn(d.on_watchlist && 'fill-current text-warning')} />
-            {d.on_watchlist ? 'On your watchlist' : 'Add to watchlist'}
-          </Button>
+          <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:gap-3">
+            <Button
+              variant={d.on_watchlist ? 'secondary' : 'primary'}
+              disabled={watch.isPending}
+              onClick={() => watch.mutate({ symbol: d.symbol, on: !d.on_watchlist })}
+              aria-pressed={d.on_watchlist}
+            >
+              <Star aria-hidden className={cn(d.on_watchlist && 'fill-current text-warning')} />
+              {d.on_watchlist ? 'On your watchlist' : 'Add to watchlist'}
+            </Button>
+            {d.symbol !== 'CASH' ? (
+              <Button asChild variant="secondary">
+                <Link to="/portfolios/new" search={{ add: d.symbol }}>
+                  <Plus aria-hidden /> Start a portfolio<span className="hidden sm:inline">&nbsp;with this</span>
+                </Link>
+              </Button>
+            ) : null}
+          </div>
         </div>
       </header>
 
@@ -103,7 +112,7 @@ function AssetPage() {
         <div className="space-y-4">
           <div className="grid gap-4 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
             <Panel>
-              <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4">
+              <div className="flex flex-col gap-3 px-4 pt-4 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-5">
                 <div>
                   <p className="text-body-sm font-semibold text-fg">Price history</p>
                   <p className="text-caption text-fg-muted">
@@ -119,7 +128,8 @@ function AssetPage() {
                     ) : null}
                   </p>
                 </div>
-                <fieldset className="-mx-1 flex max-w-full min-w-0 gap-0.5 overflow-x-auto rounded-lg bg-surface-2 p-0.5">
+                {/* Segmented control: equal columns that always fit (8 ranges at 360px), no scrolling. */}
+                <fieldset className="grid w-full grid-flow-col auto-cols-fr gap-0.5 rounded-lg bg-surface-2 p-0.5 sm:w-auto">
                   <legend className="sr-only">Time range</legend>
                   {RANGES.map((r) => (
                     <button
@@ -128,7 +138,7 @@ function AssetPage() {
                       aria-pressed={r === range}
                       onClick={() => setRange(r)}
                       className={cn(
-                        'h-8 min-w-10 shrink-0 rounded-md px-2 text-caption font-semibold transition-colors',
+                        'h-8 min-w-0 rounded-md px-1 text-caption font-semibold tabular-nums transition-colors sm:min-w-10 sm:px-2',
                         r === range ? 'bg-surface text-fg shadow-sm' : 'text-fg-muted hover:text-fg',
                       )}
                     >
@@ -137,7 +147,7 @@ function AssetPage() {
                   ))}
                 </fieldset>
               </div>
-              <div className="px-3 pt-3 pb-4 sm:px-5">
+              <div className="px-3 pt-2 pb-3 sm:px-5 sm:pb-4">
                 {history.isError ? (
                   <ErrorState error={history.error} title="Couldn't load the price history" />
                 ) : history.data ? (
@@ -145,10 +155,10 @@ function AssetPage() {
                     label={`${d.symbol} closing price`}
                     points={history.data.points.map((p) => ({ date: p.date, value: p.close }))}
                     format={(v) => formatPrice(v)}
-                    height={360}
+                    height={340}
                   />
                 ) : (
-                  <Skeleton className="h-[360px] w-full" />
+                  <Skeleton className="h-[260px] w-full sm:h-[384px]" />
                 )}
                 <DataStatus className="mt-2 px-2" items={[{ freshness: d.last_close.freshness, as_of: d.last_close.as_of }]} />
               </div>

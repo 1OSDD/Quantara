@@ -8,13 +8,14 @@ from __future__ import annotations
 import uuid
 from typing import Any
 
+import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session, sessionmaker
 
 from quantara.knowledge.policy import load_policy
 from quantara.portfolio.lookthrough import sp500_holdings
-from quantara.portfolio.optimize import OptimizeIn, optimize
+from quantara.portfolio.optimize import OptimizeIn, optimize, returns_with_gaps
 from tests.helpers import login, make_user
 from tests.test_advisor import _portfolio
 
@@ -110,21 +111,84 @@ def test_growth_case_meets_every_policy_limit(
     assert {s.key for s in est.sensitivity} >= {"blend", "prior", "history"}
 
 
-def test_cash_cap_adapts_when_nothing_else_can_absorb_it(
+def test_cash_never_exceeds_its_cap_broad_funds_are_considered_instead(
     client: TestClient, market: sessionmaker[Session]
 ) -> None:
+    """1.5.0: cash is not raised past cash_max to absorb what the crypto limit leaves over; the
+    policy's diversifier funds are considered, and the suggestion says so."""
     uid = make_user(market, "cash@example.test", "investor")
+    prof = load_policy("risk_limits").data["profiles"]["balanced"]
     with market() as db:
         v = _run(db, uid, {"BTC/USD": 0.5, "CASH": 0.5}, "balanced")
     fit = next(a for a in v.alternatives if a.key == "fit")
     assert fit.status == "OPTIMAL"
-    assert any("has to stay in cash" in n for n in v.notes)
-    assert any("growth investments" in n for n in v.notes)
-    w = _w(fit)
-    assert (
-        w.get("BTC/USD", 0)
-        <= load_policy("risk_limits").data["profiles"]["balanced"]["crypto_max"] + 1e-4
-    )
+    assert v.recommended == "fit"
+    assert any("broad funds were considered" in n for n in v.notes), v.notes
+    assert not any("has to stay in cash" in n for n in v.notes)
+    diversifiers = set(load_policy("risk_limits").data["diversifiers"])
+    for alt in v.alternatives:
+        if alt.key == "current" or alt.status != "OPTIMAL":
+            continue
+        w = _w(alt)
+        assert sum(w.values()) == pytest.approx(1.0, abs=1e-6)
+        assert w.get("BTC/USD", 0) <= prof["crypto_max"] + 1e-4, alt.key
+        assert prof["cash_min"] - 1e-4 <= w.get("CASH", 0) <= prof["cash_max"] + 1e-4, alt.key
+        assert set(w) <= {"BTC/USD", "CASH", *diversifiers}, alt.key
+
+
+@pytest.mark.parametrize("profile", ["conservative", "balanced", "aggressive"])
+def test_cash_is_never_added_when_not_held(
+    client: TestClient, market: sessionmaker[Session], profile: str
+) -> None:
+    uid = make_user(market, f"nocash-{profile}@example.test", "investor")
+    with market() as db:
+        v = _run(
+            db, uid, {"AAPL": 0.55, "VEA": 0.15, "QQQ": 0.15, "AGG": 0.10, "GLD": 0.05}, profile
+        )
+    assert v.available
+    assert "group_min:cash" not in {c.id for c in v.constraints}
+    for alt in v.alternatives:
+        assert "CASH" not in _w(alt), (profile, alt.key)
+
+
+def test_single_stock_portfolio_is_diversified_without_cash(
+    client: TestClient, market: sessionmaker[Session]
+) -> None:
+    uid = make_user(market, "single@example.test", "investor")
+    prof = load_policy("risk_limits").data["profiles"]["balanced"]
+    with market() as db:
+        v = _run(db, uid, {"NVDA": 1.0}, "balanced")
+    assert v.recommended == "fit", (v.notes, v.conflict)
+    assert any("broad funds were considered" in n for n in v.notes)
+    for alt in v.alternatives:
+        if alt.key == "current" or alt.status != "OPTIMAL":
+            continue
+        w = _w(alt)
+        assert "CASH" not in w, alt.key
+        assert w.get("NVDA", 0) <= prof["single_stock_max"] + 1e-4, alt.key
+
+
+def test_excluding_held_cash_drops_its_minimum(
+    client: TestClient, market: sessionmaker[Session]
+) -> None:
+    uid = make_user(market, "excash@example.test", "investor")
+    with market() as db:
+        v = optimize(
+            db,
+            user_id=uid,
+            portfolio_id=NIL,
+            version=0,
+            holdings=[
+                {"symbol": s, "weight": w} for s, w in {"VTI": 0.6, "AGG": 0.3, "CASH": 0.1}.items()
+            ],
+            body=OptimizeIn(goal="fit", lookback="1Y", exclude=["CASH"]),
+            profile="balanced",
+        )
+    assert v.conflict is None
+    assert v.recommended == "fit"
+    for alt in v.alternatives:
+        if alt.key != "current":
+            assert "CASH" not in _w(alt), alt.key
 
 
 def _insights(client: TestClient, h: dict[str, str], holdings: list[dict[str, Any]]) -> set[str]:
@@ -249,3 +313,10 @@ def test_suggestion_is_checked_against_the_profile_it_was_built_for(
     stocks = sum(x.weight for x in fit.weights if CLASS.get(x.symbol) == "equity")
     if stocks <= lim + 1e-6:  # the optimiser kept the limit, so the check must not flag it
         assert "RSK-AC-002" not in {i.rule_id for i in v.risk.insights}
+
+
+def test_benchmark_returns_tolerate_a_window_that_opens_before_the_first_close() -> None:
+    # Regression: a crypto-only window starting on a weekend made the optimiser fail with HTTP 500.
+    r = returns_with_gaps(np.array([np.nan, np.nan, 100.0, 100.0, 110.0]))
+    assert np.isnan(r[:2]).all()
+    np.testing.assert_allclose(r[2:], [0.0, 0.1])

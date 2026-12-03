@@ -10,21 +10,27 @@ const media = typeof window !== 'undefined' ? window.matchMedia('(prefers-color-
 function readPreference(): ThemePreference {
   try {
     const v = localStorage.getItem(STORAGE_KEY)
-    return v === 'light' || v === 'dark' || v === 'system' ? v : 'system'
+    // Light is the default; the operating system is followed only when someone chooses "System".
+    return v === 'light' || v === 'dark' || v === 'system' ? v : 'light'
   } catch {
-    return 'system'
+    return 'light'
   }
 }
 
-let preference: ThemePreference = typeof window !== 'undefined' ? readPreference() : 'system'
+let preference: ThemePreference = typeof window !== 'undefined' ? readPreference() : 'light'
 
 export function resolveTheme(pref: ThemePreference): ResolvedTheme {
   if (pref === 'system') return media?.matches ? 'dark' : 'light'
   return pref
 }
 
+/** Browser and installed-app chrome match the navy frame that tops every screen. */
+const FRAME = { light: '#0F1838', dark: '#050917' } as const
+
 function apply(): void {
-  document.documentElement.setAttribute('data-theme', resolveTheme(preference))
+  const resolved = resolveTheme(preference)
+  document.documentElement.setAttribute('data-theme', resolved)
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', FRAME[resolved])
   listeners.forEach((l) => l())
 }
 
@@ -52,7 +58,7 @@ export function useTheme(): {
   resolved: ResolvedTheme
   setPreference: (p: ThemePreference) => void
 } {
-  const pref = useSyncExternalStore(subscribe, () => preference, () => 'system' as const)
+  const pref = useSyncExternalStore(subscribe, () => preference, () => 'light' as const)
   return { preference: pref, resolved: resolveTheme(pref), setPreference: setThemePreference }
 }
 

@@ -175,7 +175,7 @@ export function MixComparison({
         <h2 id="compare-title" className="text-body font-semibold text-fg">
           Your portfolio now vs. an alternative
         </h2>
-        <div role="tablist" aria-label="Alternatives" className="-mx-1 mt-3 flex gap-1 overflow-x-auto pb-px">
+        <div role="tablist" aria-label="Alternatives" className="scrollbar-none -mx-1 mt-3 flex gap-1 overflow-x-auto pb-px">
           {options.map((o) => (
             <button
               key={o.key}
@@ -250,8 +250,7 @@ export function MixComparison({
           </div>
           <div className="flex flex-col gap-3 rounded-xl bg-surface-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-dense text-fg-muted">
-              Choosing this prepares a proposal. <strong className="font-medium text-fg">Nothing changes until you approve it</strong>, and
-              Quantara never places trades.
+              Choosing this prepares a proposal. <strong className="font-medium text-fg">Nothing changes until you approve it.</strong>
             </p>
             <Button variant="primary" disabled={busy} onClick={() => onUse(alt)} className="shrink-0">
               <Check aria-hidden /> Review this change
