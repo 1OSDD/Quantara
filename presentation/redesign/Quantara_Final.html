@@ -1,0 +1,1093 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantara · Final Presentation</title>
+<style>
+@font-face{font-family:"Instrument Serif";src:url("assets/fonts/instrument-serif-latin-400-normal.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Instrument Serif";src:url("assets/fonts/instrument-serif-latin-400-italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:block}
+@font-face{font-family:"Instrument Sans";src:url("assets/fonts/instrument-sans-latin-wght-normal.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:block}
+@font-face{font-family:"Instrument Sans";src:url("assets/fonts/instrument-sans-latin-wght-italic.woff2") format("woff2");font-weight:400 700;font-style:italic;font-display:block}
+@font-face{font-family:"Plex Mono";src:url("assets/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:block}
+@font-face{font-family:"Plex Mono";src:url("assets/fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:block}
+
+:root{
+  --paper:#F4EFE3; --paper-hi:#FAF7EF; --paper-lo:#EAE3D2;
+  --ink:#121A33; --ink-2:#3B4157; --muted:#6B6F7D;
+  --blue:#2440A8; --blue-deep:#172A80; --blue-night:#0E1A52; --blue-soft:#DCE2F3; --blue-mist:#C5CFEC;
+  --rule:rgba(36,64,168,.30); --rule-strong:rgba(36,64,168,.6);
+  --warn:#A8442A; --warn-soft:#F2DDD3;
+  --serif:"Instrument Serif", "Cambria", Georgia, serif;
+  --sans:"Instrument Sans", "Calibri", "Segoe UI", sans-serif;
+  --mono:"Plex Mono", "Consolas", monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0B1233;overflow:hidden}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+/* ---------- stage ---------- */
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;background:var(--paper);display:none}
+.slide.active{display:block}
+.slide::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:1;
+  background-image:url("assets/img/paper.png");background-size:320px 320px;}
+.slide::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 50% 45%,rgba(255,252,244,.55),rgba(255,252,244,0) 70%)}
+.slide > *{position:absolute;z-index:1}
+.slide.dark{background:var(--blue-deep);color:var(--paper)}
+.slide.dark::before{opacity:.35}
+.slide.dark::after{background:radial-gradient(ellipse at 30% 40%,rgba(60,90,200,.35),rgba(10,20,80,0) 70%)}
+
+/* ---------- type ---------- */
+.display{font-family:var(--serif);font-weight:400;line-height:.94;letter-spacing:-.012em;color:var(--ink)}
+.display em{font-style:italic;color:var(--blue)}
+.dark .display{color:var(--paper-hi)}
+.dark .display em{color:var(--blue-mist)}
+.lede{font-family:var(--sans);font-size:28px;line-height:1.42;color:var(--ink-2);font-weight:400}
+.dark .lede{color:#D9DEEF}
+.label{font-family:var(--mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:500}
+.note{font-family:var(--sans);font-style:italic;font-size:17px;color:var(--muted)}
+.dark .note{color:#AEB8DD}
+.head{left:90px;top:96px}
+
+/* ---------- frame furniture ---------- */
+.vl{width:1px;background:var(--rule)}
+.hl{height:1px;background:var(--rule)}
+.node{width:9px;height:9px;background:var(--blue);margin:-4px 0 0 -4px}
+.dark .vl,.dark .hl{background:rgba(197,207,236,.28)}
+.art{pointer-events:none;user-select:none}
+
+/* ---------- brand ---------- */
+.brand{display:flex;align-items:center;gap:14px;color:var(--blue)}
+.brand svg{width:34px;height:34px}
+.brand span{font-family:var(--serif);font-size:30px;color:var(--ink);letter-spacing:.01em}
+
+/* ======================= APP MOCKUP (shared) ======================= */
+.app{background:var(--paper-hi);border:1px solid rgba(18,26,51,.14);border-radius:18px;overflow:hidden;
+  box-shadow:0 2px 0 rgba(255,255,255,.6) inset,0 50px 90px -30px rgba(14,26,82,.35),0 18px 40px -20px rgba(14,26,82,.25);
+  font-family:var(--sans);color:var(--ink)}
+.app .side{position:absolute;left:0;top:0;bottom:0;width:214px;background:#F1ECDF;border-right:1px solid rgba(18,26,51,.08);padding:26px 18px}
+.app .side .brand span{font-size:26px}
+.app .side .brand svg{width:28px;height:28px}
+.app .nav{margin-top:34px;display:flex;flex-direction:column;gap:4px}
+.app .nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:9px;font-size:17px;color:var(--ink-2);text-decoration:none}
+.app .nav a svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
+.app .nav a.on{background:var(--paper-hi);color:var(--blue);font-weight:600;box-shadow:0 1px 0 rgba(18,26,51,.06)}
+.app .who{position:absolute;left:18px;right:18px;bottom:22px;display:flex;gap:12px;align-items:center;padding-top:16px;border-top:1px solid rgba(18,26,51,.08)}
+.app .av{width:38px;height:38px;border-radius:50%;background:var(--blue);color:var(--paper-hi);display:grid;place-items:center;font-family:var(--serif);font-size:20px}
+.app .who .n{font-size:16px;font-weight:600}.app .who .p{font-size:13px;color:var(--muted)}
+.app .main{position:absolute;left:214px;right:0;top:0;bottom:0;padding:26px 30px}
+.app .top{display:flex;justify-content:space-between;align-items:center}
+.app .top .h{font-family:var(--serif);font-size:38px;line-height:1}
+.app .top .crumb{font-size:14px;color:var(--muted);margin-bottom:6px;letter-spacing:.02em}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);border:1px solid rgba(18,26,51,.14);border-radius:99px;padding:7px 13px;background:#fff}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.card{background:#fff;border:1px solid rgba(18,26,51,.09);border-radius:14px;padding:20px 22px;position:absolute}
+.card .ct{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:10px;font-size:16px;font-weight:600;border-radius:10px;padding:12px 18px;background:var(--paper-hi);color:var(--blue-deep)}
+.btn.solid{background:var(--blue);color:#fff}
+.btn.ghost{background:transparent;border:1px solid rgba(18,26,51,.18);color:var(--ink)}
+.chip{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:6px}
+.chip.high{background:var(--warn-soft);color:var(--warn)}
+.legend{font-size:14.5px;white-space:nowrap}
+.legend > div{display:grid;grid-template-columns:14px 54px 1fr 42px;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(18,26,51,.06)}
+.legend i{width:11px;height:11px;border-radius:3px}
+.legend .s{font-weight:600}.legend .q{color:var(--muted)}.legend .p{text-align:right;font-variant-numeric:tabular-nums}
+
+/* ======================= S1 COVER ======================= */
+.s1 .title{left:88px;top:118px;font-size:212px}
+.s1 .sub{left:98px;top:340px;font-family:var(--serif);font-style:italic;font-size:46px;color:var(--blue);line-height:1.05}
+.s1 .desc{left:98px;top:426px;width:680px;font-size:25px;line-height:1.48;color:var(--ink-2)}
+.s1 .hl.t{left:96px;top:612px;width:690px}
+.s1 .team{left:96px;top:640px;width:690px;display:grid;grid-template-columns:1fr 1fr}
+.s1 .team > div{padding:18px 0 18px;border-bottom:1px solid var(--rule)}
+.s1 .team > div:nth-child(odd){padding-right:24px;border-right:1px solid var(--rule)}
+.s1 .team > div:nth-child(even){padding-left:28px}
+.s1 .team .nm{font-family:var(--serif);font-size:33px;line-height:1.05;color:var(--ink)}
+.s1 .team .rl{margin-top:7px}
+.s1 .course{left:98px;top:906px;width:690px;font-family:var(--mono);font-size:14px;letter-spacing:.08em;line-height:1.9;color:var(--muted)}
+.s1 .course b{font-weight:500;color:var(--ink-2)}
+
+.s1 .app{left:900px;top:72px;width:930px;height:850px}
+.s1 .app .side{width:176px;padding:24px 14px}
+.s1 .app .side .brand span{font-size:24px}
+.s1 .app .nav a{font-size:16px;padding:10px 11px}
+.s1 .app .main{left:176px;padding:24px 26px}
+.s1 .app .top .h{font-size:36px}
+.s1 .app .grid{position:relative;margin-top:20px}
+.s1 .v-val{left:0;top:0;width:300px;height:236px}
+.s1 .v-alloc{left:316px;top:0;width:410px;height:236px}
+.s1 .v-exp{left:0;top:252px;width:726px;height:232px}
+.s1 .v-ins{left:0;top:500px;width:726px;height:184px;background:var(--blue-deep);border-color:var(--blue-deep);color:var(--paper-hi)}
+.s1 .val{font-family:var(--serif);font-size:56px;line-height:1;margin-top:14px}
+.s1 .val small{font-size:26px;color:var(--muted)}
+.s1 .kv{display:grid;grid-template-columns:1fr 1fr;margin-top:20px;border-top:1px solid rgba(18,26,51,.08)}
+.s1 .kv > div{padding-top:12px}
+.s1 .kv > div:nth-child(n+3){padding-top:10px}
+.s1 .kv .k{font-size:13px;color:var(--muted)}
+.s1 .kv .v{font-size:20px;font-weight:600;margin-top:3px}
+.s1 .v-alloc .donut{position:absolute;left:18px;top:52px;width:150px;height:150px}
+.s1 .v-alloc .legend{position:absolute;left:184px;top:44px;right:16px;font-size:14px}
+.s1 .v-alloc .legend > div{grid-template-columns:12px 50px 1fr 36px;gap:6px;padding:5px 0}
+.s1 .v-exp .bars{margin-top:16px}
+.s1 .xr{display:grid;grid-template-columns:200px 1fr 64px;align-items:center;gap:16px;padding:10px 0;border-bottom:1px solid rgba(18,26,51,.06)}
+.s1 .xr .xn{font-size:16px;color:var(--ink-2)}
+.s1 .xr .xn small{display:block;font-size:12.5px;color:var(--muted);margin-top:1px}
+.s1 .xr .tr{height:12px;background:#EEF0F6;border-radius:99px;position:relative}
+.s1 .xr .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--blue)}
+.s1 .xr .tr i.w{background:var(--warn)}
+.s1 .xr .tr u{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
+.s1 .xr .tr u::after{content:attr(data-l);position:absolute;top:-16px;left:-30px;width:60px;text-align:center;font-size:11px;color:var(--muted);text-decoration:none}
+.s1 .xr .pv{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;font-size:17px}
+.s1 .xr .pv.w{color:var(--warn)}
+.s1 .v-ins .ct{color:#AEB9E6}
+.s1 .v-ins .rh{display:flex;align-items:center;gap:14px;margin-top:8px}
+.s1 .v-ins .rt{font-family:var(--serif);font-size:36px;line-height:1}
+.s1 .v-ins .rd{font-size:17px;line-height:1.45;color:#D6DCF2;margin-top:10px;width:420px}
+.s1 .v-ins .btn{position:absolute;right:22px;bottom:22px;font-size:15px}
+.s1 .float{left:716px;top:846px;width:440px;background:#fff;border:1px solid rgba(18,26,51,.12);border-radius:16px;padding:18px 20px 20px;
+  box-shadow:0 30px 60px -20px rgba(14,26,82,.4),0 10px 24px -12px rgba(14,26,82,.3)}
+.s1 .float .fh{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.s1 .float .fh svg{width:22px;height:22px;color:var(--blue)}
+.s1 .float .u{margin:14px 0 0 auto;width:max-content;background:var(--blue);color:#fff;font-size:16px;padding:9px 14px;border-radius:14px 14px 4px 14px}
+.s1 .float .a{margin-top:10px;background:var(--paper-hi);border:1px solid rgba(18,26,51,.08);border-radius:4px 14px 14px 14px;padding:11px 14px;font-size:15.5px;line-height:1.45;color:var(--ink)}
+.s1 .illus{left:1580px;top:938px;width:250px;text-align:right;font-size:15px}
+
+/* ======================= S2 PROBLEM ======================= */
+.s2 .art-storm{left:0;top:790px;width:1920px;height:290px;object-fit:cover;object-position:50% 62%;opacity:.8;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 40%,#000 100%)}
+.s2 .head{top:110px;font-size:168px}
+.s2 .lede{left:98px;top:470px;width:760px}
+.s2 .plate{left:1130px;top:96px;width:694px;background:rgba(250,247,239,.9);border:1px solid var(--rule);padding:32px 40px 28px}
+.s2 .plate .ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px}
+.s2 .plate .ph .t{font-family:var(--serif);font-size:38px}
+.hold{display:grid;grid-template-columns:96px 1fr 70px;align-items:center;gap:16px;padding:7px 0;border-top:1px solid var(--rule)}
+.hold .sym{font-family:var(--mono);font-size:19px;font-weight:500;color:var(--ink)}
+.hold .nm{font-size:19px;color:var(--ink-2)}
+.hold .pc{font-family:var(--mono);font-size:19px;text-align:right}
+.hold .bar{grid-column:2/3;height:10px;background:var(--blue-soft);margin-top:6px;position:relative}
+.hold .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--blue)}
+.hold.broad .bar i{background:transparent;border:1.5px solid var(--blue)}
+.s2 .plate .sum{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:14px;border-top:1.5px solid var(--blue)}
+.s2 .plate .sum .big{font-family:var(--serif);font-size:62px;line-height:1;color:var(--blue)}
+.s2 .plate .sum .txt{font-size:20px;color:var(--ink-2);width:360px;text-align:right;line-height:1.35}
+.s2 .plate .sx{margin-top:10px;font-size:16px;color:var(--muted);font-style:italic}
+.s2 .probs{left:96px;top:640px;width:1728px;display:grid;grid-template-columns:repeat(3,1fr)}
+.s2 .probs > div{padding:0 40px 0 0}
+.s2 .probs > div + div{padding-left:40px;border-left:1px solid var(--rule)}
+.s2 .probs .n{font-family:var(--mono);font-size:15px;letter-spacing:.14em;color:var(--blue)}
+.s2 .probs .t{font-family:var(--serif);font-size:44px;margin:6px 0 6px;line-height:1.02}
+.s2 .probs .d{font-size:22px;color:var(--ink-2);line-height:1.38}
+
+/* ======================= S3 WHAT WE DEVELOPED ======================= */
+.s3 .head{top:110px;width:880px;font-size:120px}
+.s3 .lede{left:98px;top:270px;width:800px}
+.s3 .vl.a{left:1010px;top:0;bottom:0}
+.s3 .list{left:1080px;top:130px;width:744px}
+.s3 .row{display:grid;grid-template-columns:92px 1fr;padding:52px 0 52px;border-top:1px solid var(--rule)}
+.s3 .row:last-child{border-bottom:1px solid var(--rule)}
+.s3 .row .num{font-family:var(--serif);font-size:56px;line-height:.9;color:var(--blue)}
+.s3 .row .t{font-family:var(--serif);font-size:48px;line-height:1}
+.s3 .row .d{font-size:22px;color:var(--ink-2);margin-top:12px}
+
+/* ======================= S4 HOW INVESTORS USE IT ======================= */
+.s4 .head{top:110px;width:540px;font-size:92px}
+.s4 .steps{left:96px;top:400px;width:500px}
+.s4 .steps > div{display:grid;grid-template-columns:62px 1fr;padding:38px 0;border-top:1px solid var(--rule);font-size:30px;line-height:1.3;color:var(--ink)}
+.s4 .steps > div:last-child{border-bottom:1px solid var(--rule)}
+.s4 .steps b{font-family:var(--serif);font-weight:400;font-size:40px;line-height:.8;color:var(--blue)}
+.s4 .illus{left:96px;top:930px}
+.s4 .app{left:660px;top:96px;width:1180px;height:884px}
+.s4 .c-val{left:0;top:24px;width:430px;height:240px}
+.s4 .c-alloc{left:448px;top:24px;width:458px;height:240px}
+.s4 .c-risk{left:0;top:282px;width:906px;height:172px}
+.s4 .c-rec{left:0;top:472px;width:906px;height:262px;background:var(--blue-deep);border-color:var(--blue-deep);color:var(--paper-hi)}
+.s4 .val{font-family:var(--serif);font-size:62px;line-height:1;margin-top:14px}
+.s4 .val small{font-size:30px;color:var(--muted)}
+.s4 .kv{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:26px;border-top:1px solid rgba(18,26,51,.08)}
+.s4 .kv > div{padding-top:14px}
+.s4 .kv .k{font-size:13px;color:var(--muted)}
+.s4 .kv .v{font-size:22px;font-weight:600;margin-top:4px}
+.s4 .kv .v.w{color:var(--warn)}
+.s4 .donut{position:absolute;left:20px;top:54px;width:166px;height:166px}
+.s4 .c-alloc .legend{position:absolute;left:204px;top:50px;right:18px}
+.s4 .c-risk .rh{display:flex;align-items:center;gap:14px;margin-top:2px}
+.s4 .c-risk .rt{font-family:var(--serif);font-size:34px}
+.s4 .c-risk .rd{font-size:19px;color:var(--ink-2);margin-top:10px;line-height:1.4;width:640px}
+.s4 .c-risk .meter{position:absolute;right:24px;top:30px;width:200px}
+.s4 .meter .mt{font-size:13px;color:var(--muted);margin-bottom:8px}
+.s4 .meter .track{height:10px;background:#EEF0F6;border-radius:99px;position:relative}
+.s4 .meter .track i{position:absolute;left:0;top:0;bottom:0;width:80%;background:var(--warn);border-radius:99px}
+.s4 .meter .track u{position:absolute;left:35%;top:-6px;bottom:-6px;width:2px;background:var(--ink)}
+.s4 .meter .ml{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px}
+.s4 .c-rec .ct{color:#AEB9E6}
+.s4 .c-rec .rt{font-family:var(--serif);font-size:40px;margin-top:8px;width:520px;line-height:1.05}
+.s4 .c-rec .rd{font-size:19px;line-height:1.45;color:#D6DCF2;margin-top:10px;width:520px}
+.s4 .c-rec .acts{position:absolute;left:22px;bottom:22px;display:flex;gap:12px;align-items:center}
+.s4 .c-rec .acts .nb{font-size:14px;color:#AEB9E6;margin-left:8px}
+.s4 .mini{position:absolute;right:26px;top:24px;width:300px}
+.s4 .mini .mr{display:grid;grid-template-columns:1fr 46px 22px 46px;gap:6px;align-items:center;font-size:15px;padding:7px 0;border-bottom:1px solid rgba(220,226,243,.16)}
+.s4 .mini .mr span:nth-child(2),.s4 .mini .mr span:nth-child(4){text-align:right;font-variant-numeric:tabular-nums}
+.s4 .mini .mr span:nth-child(3){text-align:center;color:#8E9CD6}
+.s4 .mini .mr span:nth-child(4){font-weight:700;color:#fff}
+.s4 .mini .mh{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8E9CD6;padding-bottom:6px}
+
+/* ======================= S5 HYBRID AGENTIC IDSS ======================= */
+.s5 .head{top:96px;font-size:104px}
+.s5 .lede{left:98px;top:214px;width:1200px}
+.s5 .agentic{left:96px;top:300px;width:1728px;height:150px;background:var(--blue-deep);color:var(--paper-hi);display:grid;grid-template-columns:520px 1fr;align-items:center;padding:0 40px}
+.s5 .agentic .tg{font-family:var(--mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-mist)}
+.s5 .agentic .t{font-family:var(--serif);font-size:52px;line-height:1;margin-top:8px}
+.s5 .agentic .d{font-size:23px;line-height:1.42;color:#DCE2F3;border-left:1px solid rgba(197,207,236,.3);padding-left:36px}
+.s5 .ticks{left:96px;top:450px;width:1728px;height:40px;display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr 44px 300px}
+.s5 .ticks > i{display:block;width:1px;height:40px;background:var(--rule-strong);justify-self:center}
+.s5 .ticks > b{display:block}
+.s5 .row{left:96px;top:490px;width:1728px;height:350px;display:grid;grid-template-columns:1fr 44px 1fr 44px 1fr 44px 300px;align-items:stretch}
+.s5 .dss{border:1px solid var(--rule);background:rgba(250,247,239,.85);padding:28px 30px;position:relative}
+.s5 .dss .n{font-family:var(--serif);font-size:30px;color:var(--blue);line-height:1}
+.s5 .dss .t{font-family:var(--serif);font-size:44px;line-height:1;margin-top:14px}
+.s5 .dss .d{font-size:22px;line-height:1.42;color:var(--ink-2);margin-top:16px}
+.s5 .arw{display:grid;place-items:center;color:var(--blue)}
+.s5 .human{background:var(--paper-hi);border:1.5px solid var(--blue);padding:28px 28px;display:flex;flex-direction:column}
+.s5 .human .tg{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-hi);background:var(--blue);padding:7px 11px;align-self:flex-start}
+.s5 .human .t{font-family:var(--serif);font-size:44px;line-height:1;margin-top:18px}
+.s5 .human .d{font-size:21px;line-height:1.42;color:var(--ink-2);margin-top:14px}
+.s5 .gov{left:96px;top:884px;width:1728px;height:110px;border:1px solid var(--blue);display:grid;grid-template-columns:520px 1fr;align-items:center;padding:0 40px}
+.s5 .gov .tg{font-family:var(--mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.s5 .gov .t{font-family:var(--serif);font-size:38px;line-height:1;margin-top:6px}
+.s5 .gov .d{display:flex;gap:14px;flex-wrap:wrap}
+.s5 .gov .d span{font-size:19px;padding:8px 16px;border:1px solid var(--rule-strong);color:var(--blue-deep);border-radius:99px}
+.s5 .gov .d span.h{background:var(--blue);color:var(--paper-hi);border-color:var(--blue)}
+
+/* ======================= S6 DATA & KNOWLEDGE ======================= */
+.s6 .art-map{left:-40px;top:330px;width:1000px;opacity:.16;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 50%,#000 40%,transparent 75%)}
+.s6 .head{top:96px;width:1700px;font-size:96px}
+.s6 .lede{left:98px;top:206px;width:1500px}
+.s6 .vl.m{left:960px;top:340px;height:640px}
+.s6 .colL{left:96px;top:340px;width:800px}
+.s6 .colR{left:1024px;top:340px;width:800px}
+.s6 .ch{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:14px;border-bottom:1.5px solid var(--blue)}
+.s6 .ch .t{font-family:var(--serif);font-size:48px}
+.s6 .sh{font-family:var(--mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:44px}
+.s6 .prov{display:grid;grid-template-columns:1fr;margin-top:8px}
+.s6 .prov > div{display:grid;grid-template-columns:200px 1fr;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--rule)}
+.s6 .prov .pn{font-family:var(--serif);font-size:50px;line-height:1}
+.s6 .prov .pd{font-size:26px;color:var(--ink-2)}
+.s6 .assets{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+.s6 .assets span{font-size:24px;padding:12px 20px;background:var(--paper-hi);border:1px solid var(--rule)}
+.s6 .know{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+.s6 .know span{font-size:26px;padding:14px 26px;border:1px solid var(--blue);color:var(--blue-deep);border-radius:99px;background:rgba(250,247,239,.7)}
+.s6 .flow{display:grid;grid-template-columns:1fr 40px 1fr 40px 1fr;align-items:stretch;margin-top:26px}
+.s6 .flow .st{background:var(--paper-hi);border:1px solid var(--rule);padding:26px 22px 22px;min-height:236px}
+.s6 .flow .st.kb{background:var(--blue-deep);color:var(--paper-hi);border-color:var(--blue-deep)}
+.s6 .flow .st .r{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.s6 .flow .st.kb .r{color:var(--blue-mist)}
+.s6 .flow .st .w{font-family:var(--serif);font-size:48px;line-height:1.02;margin-top:10px}
+.s6 .flow .st .x{font-size:19px;color:var(--muted);margin-top:8px;line-height:1.35}
+.s6 .flow .st.kb .x{color:#C7D0EE}
+.s6 .flow .ar{display:grid;place-items:center;color:var(--blue)}
+.s6 .kcap{margin-top:44px;padding-top:22px;border-top:1px solid var(--rule);font-size:24px;line-height:1.42;color:var(--ink-2)}
+
+/* ======================= S7 AGENTS ======================= */
+.s7 .head{top:96px;font-size:96px}
+.s7 .lede{left:98px;top:206px;width:1200px}
+.s7 .loop{left:40px;top:320px;width:640px;height:587px}
+.s7 .agents{left:720px;top:330px;width:1104px}
+.s7 .ag{display:grid;grid-template-columns:330px 1fr 300px;align-items:center;padding:30px 0;border-top:1px solid var(--rule)}
+.s7 .ag:last-child{border-bottom:1px solid var(--rule)}
+.s7 .ag .n{font-family:var(--serif);font-size:32px;line-height:1}
+.s7 .ag .d{font-size:21px;color:var(--ink-2)}
+.s7 .ag .ty{justify-self:end;font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);border:1px solid var(--blue);padding:7px 10px;white-space:nowrap}
+.s7 .ag.hl-r{background:linear-gradient(90deg,rgba(36,64,168,.08),rgba(36,64,168,0))}
+.s7 .ag.hl-r .ty{background:var(--blue);color:var(--paper-hi)}
+.s7 .peas{left:720px;top:836px;width:1104px;display:grid;grid-template-columns:150px repeat(4,1fr);border:1px solid var(--blue)}
+.s7 .peas > div{padding:16px 16px 18px;border-left:1px solid var(--rule)}
+.s7 .peas > div:first-child{border-left:none;background:var(--blue);color:var(--paper-hi);display:flex;flex-direction:column;justify-content:center}
+.s7 .peas .pt{font-family:var(--serif);font-size:30px;line-height:1}
+.s7 .peas .ps{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue-mist);margin-top:6px}
+.s7 .peas .k{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.s7 .peas .v{font-size:18px;color:var(--ink-2);margin-top:6px;line-height:1.3}
+
+/* ======================= S8 KR ======================= */
+.s8 .head{top:96px;font-size:92px}
+.s8 .chain{left:96px;top:230px;width:1728px;display:grid;grid-template-columns:1fr 54px 1fr 54px 1fr 54px 1fr;align-items:stretch}
+.s8 .pl{border:1px solid var(--rule);background:rgba(250,247,239,.85);padding:22px 24px 20px;min-height:340px;position:relative}
+.s8 .pl .k{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.s8 .pl .t{font-family:var(--serif);font-size:36px;line-height:1;margin-top:8px;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.s8 .pl .b{font-size:21px;line-height:1.4;color:var(--ink);margin-top:16px}
+.s8 .pl .sm{display:block;font-size:16px;color:var(--muted);margin-top:12px;line-height:1.35}
+.s8 .pl .fact{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--rule);font-size:20px}
+.s8 .pl .fact span:last-child{font-family:var(--mono);color:var(--blue);font-weight:500}
+.s8 .pl.eng{background:var(--blue-deep);border-color:var(--blue-deep);color:var(--paper-hi)}
+.s8 .pl.eng .k{color:var(--blue-mist)}.s8 .pl.eng .t{border-color:rgba(197,207,236,.3)}
+.s8 .pl.eng .b{color:#E4E8F6}
+.s8 .pl .cmp{font-family:var(--serif);font-size:64px;line-height:1;margin:16px 0 10px;color:#fff}
+.s8 .pl.out{border:1.5px solid var(--blue);background:var(--paper-hi)}
+.s8 .pl.out .q{font-family:var(--serif);font-style:italic;font-size:32px;line-height:1.15;color:var(--blue-deep);margin-top:18px}
+.s8 .pl .rule{font-size:21px;line-height:1.45;margin-top:14px}
+.s8 .pl .rule b{display:inline-block;font-family:var(--mono);font-size:14px;font-weight:500;letter-spacing:.1em;color:var(--paper-hi);background:var(--blue);padding:2px 7px;margin-right:8px}
+.s8 .op{display:grid;place-items:center;font-family:var(--serif);font-size:44px;color:var(--blue)}
+.s8 .lower{left:96px;top:620px;width:1728px;display:grid;grid-template-columns:1fr;border-top:1.5px solid var(--blue)}
+.s8 .lower > div{padding:40px 30px 0;border-left:1px solid var(--rule);height:390px;position:relative}
+.s8 .lower > div:first-child{border-left:none;padding-left:0}
+.s8 .lower .lk{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.s8 .lower .lt{font-family:var(--serif);font-size:40px;line-height:1;margin-top:8px}
+.s8 .lower .ld{font-size:20px;color:var(--ink-2);margin-top:10px;line-height:1.4;width:520px}
+.s8 .net{position:absolute;left:700px;top:26px;width:930px;height:341px}
+
+/* ======================= S9 RISK ======================= */
+.s9 .head{top:96px;font-size:104px}
+.s9 .pf{top:280px;width:470px}
+.s9 .pf.a{left:96px}.s9 .pf.b{left:650px}
+.s9 .pf .pt{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:14px;margin-bottom:20px;border-bottom:1.5px solid var(--blue)}
+.s9 .pf .pt .t{font-family:var(--serif);font-size:40px}
+.waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;width:400px}
+.waffle i{aspect-ratio:1;display:block}
+.waffle i.tech{background:var(--blue-deep)}
+.waffle i.broad{background:var(--blue-mist)}
+.waffle i.bond{background:repeating-linear-gradient(135deg,var(--blue) 0 2px,transparent 2px 6px);box-shadow:inset 0 0 0 1.5px var(--blue)}
+.waffle i.gold{background:radial-gradient(circle,var(--blue) 1.6px,transparent 2px) 0 0/8px 8px;box-shadow:inset 0 0 0 1.5px var(--blue)}
+.s9 .pf .fx{display:grid;grid-template-columns:1fr 1fr;margin-top:22px;border-top:1px solid var(--rule)}
+.s9 .pf .fx > div{padding-top:14px}
+.s9 .pf .fx .v{font-family:var(--serif);font-size:48px;line-height:1}
+.s9 .pf.a .fx .v{color:var(--warn)}
+.s9 .pf.b .fx .v{color:var(--blue)}
+.s9 .pf .fx .k{font-size:18px;color:var(--ink-2);margin-top:4px}
+.s9 .lg{left:96px;top:966px;display:flex;gap:30px;font-size:18px;color:var(--ink-2);align-items:center}
+.s9 .lg span{display:flex;align-items:center;gap:10px}
+.s9 .lg i{width:18px;height:18px;display:inline-block}
+.s9 .vl.m{left:1210px;top:110px;height:880px}
+.s9 .concepts{left:1270px;top:120px;width:554px}
+.s9 .cp{padding:32px 0 34px;border-top:1px solid var(--rule)}
+.s9 .cp .t{font-family:var(--serif);font-size:42px;line-height:1;display:flex;align-items:center;gap:16px}
+.s9 .cp .t svg{width:40px;height:40px;stroke:var(--blue);fill:none;stroke-width:1.4;flex:none}
+.s9 .cp .d{font-size:23px;color:var(--ink-2);margin-top:10px;line-height:1.4}
+.s9 .split{left:1270px;top:780px;width:554px;padding:28px 30px;background:var(--blue-deep);color:var(--paper-hi)}
+.s9 .split .t{font-family:var(--serif);font-size:34px;line-height:1.15}
+.s9 .split .t em{font-style:italic;color:var(--blue-mist)}
+
+/* ======================= S10 OPT + CSP ======================= */
+.s10 .head{top:96px;font-size:92px;width:1700px}
+.s10 .sec{font-family:var(--serif);font-size:42px;line-height:1}
+.s10 .sd{font-size:22px;color:var(--ink-2);margin-top:8px;line-height:1.35}
+.s10 .optL{left:96px;top:232px;width:800px}
+.s10 .chart{left:84px;top:356px;width:820px;height:620px}
+.s10 .vl.m{left:960px;top:232px;height:760px}
+.s10 .csp{left:1010px;top:232px;width:814px}
+.s10 .csp .xdc{display:grid;grid-template-columns:150px 1fr;border-top:1.5px solid var(--blue);margin-top:22px}
+.s10 .csp .xdc > div{padding:11px 0;border-bottom:1px solid var(--rule);font-size:20px;line-height:1.35}
+.s10 .csp .xdc .k{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);padding-top:15px}
+.s10 .csp .xdc .vars span{display:inline-block;padding:2px 10px;border:1px solid var(--rule);margin:0 6px 0 0;background:var(--paper-hi);font-size:18px}
+.s10 .algs{margin-top:20px}
+.s10 .algs > div{display:grid;grid-template-columns:210px 1fr;padding:11px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.s10 .algs > div:first-child{border-top:1px solid var(--rule)}
+.s10 .algs .h{font-family:var(--serif);font-size:28px;line-height:1.05;color:var(--blue-deep)}
+.s10 .algs .b{font-size:20px;line-height:1.35;color:var(--ink)}
+.s10 .algs .b small{display:block;font-size:16.5px;color:var(--muted);margin-top:2px}
+.s10 .result{margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--blue-deep);color:var(--paper-hi)}
+.s10 .result > div{padding:13px 16px;border-left:1px solid rgba(197,207,236,.25)}
+.s10 .result > div:first-child{border-left:none}
+.s10 .result .v{font-family:var(--serif);font-size:42px;line-height:1}
+.s10 .result .k{font-size:15px;color:#C5CFEC;margin-top:2px}
+.s10 .rnote{margin-top:12px;font-size:18px;color:var(--ink-2)}
+
+/* ======================= S11 ADVISOR (dark) ======================= */
+.s11 .app{left:96px;top:96px;width:1010px;height:888px}
+.s11 .chat .main{left:0;padding:0}
+.s11 .chathead{position:absolute;left:0;right:0;top:0;height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 28px;border-bottom:1px solid rgba(18,26,51,.08);background:#F1ECDF}
+.s11 .chathead .brand span{font-size:26px}.s11 .chathead .brand svg{width:28px;height:28px}
+.s11 .msgs{position:absolute;left:0;right:0;top:78px;bottom:96px;padding:28px 34px;display:flex;flex-direction:column;gap:18px}
+.s11 .u{align-self:flex-end;background:var(--blue);color:#fff;font-size:20px;padding:14px 20px;border-radius:18px 18px 4px 18px;max-width:70%}
+.s11 .u small{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#C5CFEC;margin-bottom:4px}
+.s11 .q{align-self:flex-start;display:grid;grid-template-columns:40px 1fr;gap:14px;max-width:92%}
+.s11 .q .av{width:40px;height:40px;border-radius:50%;background:var(--blue-deep);display:grid;place-items:center;color:var(--paper-hi)}
+.s11 .q .av svg{width:22px;height:22px}
+.s11 .q .bub{background:#fff;border:1px solid rgba(18,26,51,.09);border-radius:4px 18px 18px 18px;padding:16px 20px;font-size:20px;line-height:1.48;color:var(--ink)}
+.s11 .ev{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.s11 .ev span{font-size:13.5px;color:var(--blue-deep);background:var(--blue-soft);padding:5px 10px;border-radius:6px}
+.s11 .alloc{margin-top:12px;border-top:1px solid rgba(18,26,51,.08)}
+.s11 .alloc .r{display:grid;grid-template-columns:150px 1fr 54px 26px 54px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(18,26,51,.06);font-size:17px}
+.s11 .alloc .bar{height:8px;background:#EEF0F6;border-radius:99px;position:relative}
+.s11 .alloc .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--blue);border-radius:99px}
+.s11 .alloc .bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--warn)}
+.s11 .alloc .o{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.s11 .alloc .x{text-align:center;color:var(--muted)}
+.s11 .alloc .n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.s11 .acts{display:flex;gap:10px;margin-top:14px;align-items:center}
+.s11 .acts .btn{font-size:15px;padding:10px 15px}
+.s11 .acts .nb{font-size:14px;color:var(--muted);margin-left:6px}
+.s11 .input{position:absolute;left:26px;right:26px;bottom:24px;height:56px;border:1px solid rgba(18,26,51,.14);border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 10px 0 20px;font-size:17px;color:var(--muted)}
+.s11 .input b{width:38px;height:38px;border-radius:10px;background:var(--blue);display:grid;place-items:center;color:#fff}
+.s11 .head{left:1176px;top:96px;width:660px;font-size:86px}
+.s11 .wl{left:1180px;top:480px}
+.s11 .wf{left:1180px;top:516px;width:644px}
+.s11 .wf .st{display:grid;grid-template-columns:52px 1fr;align-items:center;padding:24px 0;border-top:1px solid rgba(197,207,236,.25);font-size:27px;color:#E4E8F6}
+.s11 .wf .st:last-child{border-bottom:1px solid rgba(197,207,236,.25)}
+.s11 .wf .st b{font-family:var(--mono);font-weight:500;font-size:14px;letter-spacing:.12em;color:var(--blue-mist)}
+.s11 .wf .st.eng{color:#fff;font-weight:600}
+.s11 .wf .st small{display:block;font-size:17px;color:#AEB8DD;font-weight:400;margin-top:3px}
+.s11 .dark-label{color:var(--blue-mist)}
+
+/* ======================= S12 GOVERNANCE ======================= */
+.s12 .head{top:96px;font-size:96px;width:1728px}
+.s12 .lede{left:98px;top:212px;width:1400px}
+.s12 .grid{left:96px;top:300px;width:1728px;height:500px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;border-top:1px solid var(--blue);border-left:1px solid var(--rule)}
+.s12 .grid > div{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:28px 34px;position:relative}
+.s12 .grid .n{font-family:var(--mono);font-size:14px;letter-spacing:.12em;color:var(--blue)}
+.s12 .grid .t{font-family:var(--serif);font-size:46px;line-height:1;margin-top:12px}
+.s12 .grid .d{position:absolute;left:34px;right:34px;bottom:28px;font-size:22px;line-height:1.4;color:var(--ink-2)}
+.s12 .grid .on{background:var(--blue-deep);color:var(--paper-hi)}
+.s12 .grid .on .n{color:var(--blue-mist)}.s12 .grid .on .d{color:#D8DEF4}
+.s12 .corner{position:absolute;width:11px;height:11px;background:var(--blue);z-index:3}
+.s12 .pl{left:96px;top:852px}
+.s12 .proc{left:96px;top:890px;width:1728px;display:grid;grid-template-columns:repeat(3,1fr) auto;align-items:center}
+.s12 .proc .p{display:flex;align-items:center;gap:16px;font-family:var(--serif);font-size:38px;padding:0 16px 0 0}
+.s12 .proc .p b{font-family:var(--mono);font-weight:500;font-size:14px;letter-spacing:.1em;color:var(--blue);border:1px solid var(--blue);border-radius:50%;width:42px;height:42px;display:grid;place-items:center;flex:none}
+.s12 .proc .p:not(.human)::after{content:"";flex:1;height:1px;background:var(--rule-strong);margin-left:10px}
+.s12 .proc .p.human{background:var(--blue-deep);color:var(--paper-hi);padding:14px 30px 14px 18px}
+.s12 .proc .p.human b{background:var(--paper-hi);color:var(--blue-deep);border-color:var(--paper-hi)}
+
+/* ======================= S13 EVALUATION ======================= */
+.s13 .head{top:96px;font-size:104px}
+.s13 .lede{left:98px;top:220px;width:1400px}
+.s13 .areas{left:96px;top:310px;width:1728px;display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--blue)}
+.s13 .ar{padding:28px 34px 0;border-left:1px solid var(--rule);height:560px;position:relative}
+.s13 .ar:first-child{border-left:none;padding-left:0}
+.s13 .ar .n{font-family:var(--mono);font-size:14px;letter-spacing:.12em;color:var(--blue)}
+.s13 .ar .t{font-family:var(--serif);font-size:44px;line-height:1.02;margin-top:12px}
+.s13 .ar .d{font-size:21px;line-height:1.4;color:var(--ink-2);margin-top:12px;min-height:60px}
+.s13 .ar .vk{font-family:var(--mono);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-top:22px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.s13 .ar ul{list-style:none}
+.s13 .ar li{position:relative;padding:16px 0 16px 32px;border-bottom:1px solid var(--rule);font-size:22px;line-height:1.38;color:var(--ink)}
+.s13 .ar li::before{content:"";position:absolute;left:2px;top:25px;width:12px;height:7px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
+.s13 .tests{left:96px;top:930px;width:1728px;display:flex;justify-content:space-between;align-items:baseline;padding-top:18px;border-top:1px solid var(--rule)}
+.s13 .tests .tl{font-family:var(--mono);font-size:15px;letter-spacing:.08em;color:var(--ink-2)}
+.s13 .tests .tl b{font-weight:500;color:var(--blue)}
+.s13 .tests .tr{font-family:var(--serif);font-style:italic;font-size:28px;color:var(--blue-deep)}
+
+/* ======================= S14 CONCLUSION ======================= */
+.s14 .art-forum{left:-20px;top:430px;width:1960px;opacity:.95;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%)}
+.s14 .head{left:90px;top:120px;font-size:136px;width:1600px}
+.s14 .contrib{left:96px;top:460px;width:1728px;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(244,239,227,.88);border-top:1.5px solid var(--blue);border-bottom:1px solid var(--rule)}
+.s14 .contrib > div{padding:24px 30px 28px;border-left:1px solid var(--rule);font-family:var(--serif);font-size:36px;line-height:1.12;color:var(--ink)}
+.s14 .contrib > div:first-child{border-left:none;padding-left:0}
+.s14 .contrib b{display:block;font-family:var(--mono);font-weight:500;font-size:13px;letter-spacing:.14em;color:var(--blue);margin-bottom:10px}
+
+/* ---------- HUD ---------- */
+.hud{position:fixed;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.06);z-index:10}
+.hud i{display:block;height:100%;background:#5B78E0;width:0;transition:width .3s}
+.hint{position:fixed;right:18px;bottom:14px;font:12px var(--mono);letter-spacing:.08em;color:#8FA0DA;opacity:.8;transition:opacity 1s;z-index:10}
+.hint.off{opacity:0}
+
+/* ---------- print / PDF ---------- */
+@page{size:1920px 1080px;margin:0}
+@media print{
+  html,body{background:none;overflow:visible;height:auto}
+  .stage{position:static;transform:none!important;width:1920px;height:auto}
+  .slide{position:relative;display:block!important;page-break-after:always;break-after:page}
+  .slide:last-child{page-break-after:auto;break-after:auto}
+  .hud,.hint{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="mark" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      <circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width=".6" opacity=".6"/>
+      <path d="M24 3.5 L26.6 21.4 L44.5 24 L26.6 26.6 L24 44.5 L21.4 26.6 L3.5 24 L21.4 21.4 Z" fill="currentColor"/>
+      <path d="M24 24 L33.5 14.5 M24 24 L14.5 14.5 M24 24 L33.5 33.5 M24 24 L14.5 33.5" stroke="currentColor" stroke-width=".9"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-mkt" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+    <symbol id="i-pf" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l7 5"/></symbol>
+    <symbol id="i-adv" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/></symbol>
+    <symbol id="i-prof" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 26 14"><path d="M0 7h24M18 1l6 6-6 6" stroke="currentColor" fill="none" stroke-width="1.4"/></symbol>
+  </defs>
+</svg>
+
+<div class="stage" id="stage">
+
+<!-- ============ 1 COVER ============ -->
+<section class="slide s1" data-title="Quantara">
+  <h1 class="display title">Quantara</h1>
+  <div class="sub">Intelligent Investment Decision Support</div>
+  <p class="desc">An AI-powered investment decision support system that helps ordinary investors build portfolios, understand financial risks, and make better-informed investment decisions.</p>
+  <div class="hl t"></div>
+  <div class="team">
+    <div><div class="nm">Ziyad Alsaedi</div><div class="rl label">Project Manager</div></div>
+    <div><div class="nm">Osama Alghamdi</div><div class="rl label">Programmer</div></div>
+    <div><div class="nm">Omar Alharbi</div><div class="rl label">Domain Expert</div></div>
+    <div><div class="nm">Jamal Alfayez</div><div class="rl label">Knowledge Engineer</div></div>
+  </div>
+  <div class="course"><b>ICS 487 · Intelligent Decision Support Systems</b><br>King Fahd University of Petroleum and Minerals · Team 1<br>Instructor: Prof. Dr. Tarek Helmy El-Basuny</div>
+
+  <div class="app">
+    <aside class="side">
+      <div class="brand"><svg><use href="#mark"/></svg><span>Quantara</span></div>
+      <nav class="nav">
+        <a class="on"><svg><use href="#i-home"/></svg>Home</a>
+        <a><svg><use href="#i-mkt"/></svg>Markets</a>
+        <a><svg><use href="#i-pf"/></svg>Portfolios</a>
+        <a><svg><use href="#i-adv"/></svg>Advisor</a>
+        <a><svg><use href="#i-prof"/></svg>Profile</a>
+      </nav>
+    </aside>
+    <div class="main">
+      <div class="top">
+        <div><div class="crumb">Home</div><div class="h">Good morning, Tarek</div></div>
+        <span class="pill"><i></i>Prices as of market close</span>
+      </div>
+      <div class="grid">
+        <div class="card v-val">
+          <div class="ct">Core Growth portfolio</div>
+          <div class="val">$25,000<small>.00</small></div>
+          <div class="kv">
+            <div><div class="k">Holdings</div><div class="v">5</div></div>
+            <div><div class="k">Asset classes</div><div class="v">1</div></div>
+            <div><div class="k">Risk profile</div><div class="v">Growth</div></div>
+            <div><div class="k">Open insights</div><div class="v" style="color:var(--warn)">1</div></div>
+          </div>
+        </div>
+        <div class="card v-alloc">
+          <div class="ct">Allocation</div>
+          <svg class="donut" viewBox="0 0 42 42">
+            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#EEF0F6" stroke-width="6"/>
+            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#172A80" stroke-width="6" stroke-dasharray="24.6 75.4" stroke-dashoffset="25"/>
+            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#2440A8" stroke-width="6" stroke-dasharray="19.6 80.4" stroke-dashoffset="-0.4"/>
+            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#4E66C2" stroke-width="6" stroke-dasharray="19.6 80.4" stroke-dashoffset="-20.4"/>
+            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#7F92D6" stroke-width="6" stroke-dasharray="14.6 85.4" stroke-dashoffset="-40.4"/>
+            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#C9C1A8" stroke-width="6" stroke-dasharray="19.6 80.4" stroke-dashoffset="-55.4"/>
+            <text x="21" y="20.2" text-anchor="middle" font-family="Instrument Serif" font-size="7" fill="#121A33">80%</text>
+            <text x="21" y="25.6" text-anchor="middle" font-family="Instrument Sans" font-size="2.6" fill="#6B6F7D">technology</text>
+          </svg>
+          <div class="legend">
+            <div><i style="background:#172A80"></i><span class="s">NVDA</span><span class="q">NVIDIA</span><span class="p">25%</span></div>
+            <div><i style="background:#2440A8"></i><span class="s">MSFT</span><span class="q">Microsoft</span><span class="p">20%</span></div>
+            <div><i style="background:#4E66C2"></i><span class="s">AAPL</span><span class="q">Apple</span><span class="p">20%</span></div>
+            <div><i style="background:#7F92D6"></i><span class="s">XLK</span><span class="q">Tech fund</span><span class="p">15%</span></div>
+            <div><i style="background:#C9C1A8"></i><span class="s">SPY</span><span class="q">S&amp;P 500</span><span class="p">20%</span></div>
+          </div>
+        </div>
+        <div class="card v-exp">
+          <div class="ct">Exposure against your limits</div>
+          <div class="bars">
+            <div class="xr"><span class="xn">Technology<small>stocks and tech fund</small></span><span class="tr"><i class="w" style="width:80%"></i><u style="left:35%" data-l="limit 35%"></u></span><span class="pv w">80%</span></div>
+            <div class="xr"><span class="xn">Largest single company<small>NVIDIA</small></span><span class="tr"><i class="w" style="width:25%"></i><u style="left:15%" data-l="limit 15%"></u></span><span class="pv w">25%</span></div>
+            <div class="xr"><span class="xn">Crypto<small>Bitcoin, Ethereum</small></span><span class="tr"><i style="width:0%"></i><u style="left:10%" data-l="limit 10%"></u></span><span class="pv">0%</span></div>
+          </div>
+        </div>
+        <div class="card v-ins">
+          <div class="ct">Risk insight</div>
+          <div class="rh"><span class="rt">One industry dominates</span><span class="chip high">High</span></div>
+          <div class="rd">Most of your money depends on technology. If that sector falls, much of your portfolio falls with it.</div>
+          <span class="btn">Review a diversified alternative  →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="float">
+    <div class="fh"><svg><use href="#mark"/></svg>Quantara Advisor</div>
+    <div class="u">Why is my portfolio risky?</div>
+    <div class="a">Most of your investments are concentrated in technology. Here is what that means for you.</div>
+  </div>
+  <div class="note illus">Illustrative interface</div>
+</section>
+
+<!-- ============ 2 PROBLEM ============ -->
+<section class="slide s2" data-title="The problem">
+  <img class="art art-storm" src="assets/img/storm.webp" alt="Engraving of ships in a storm by Wenceslaus Hollar">
+  <h2 class="display head">Different stocks.<br><em>Same risk.</em></h2>
+  <p class="lede">Tarek owns five investments and feels diversified. Yet most of the portfolio depends on one industry.</p>
+  <div class="plate">
+    <div class="ph"><span class="t">Tarek's portfolio</span><span class="label">Illustrative</span></div>
+    <div class="hold"><span class="sym">NVDA</span><span class="nm">NVIDIA<div class="bar"><i style="width:100%"></i></div></span><span class="pc">25%</span></div>
+    <div class="hold"><span class="sym">MSFT</span><span class="nm">Microsoft<div class="bar"><i style="width:80%"></i></div></span><span class="pc">20%</span></div>
+    <div class="hold"><span class="sym">AAPL</span><span class="nm">Apple<div class="bar"><i style="width:80%"></i></div></span><span class="pc">20%</span></div>
+    <div class="hold"><span class="sym">XLK</span><span class="nm">Technology ETF<div class="bar"><i style="width:60%"></i></div></span><span class="pc">15%</span></div>
+    <div class="hold broad"><span class="sym">SPY</span><span class="nm">S&amp;P 500 ETF<div class="bar"><i style="width:80%"></i></div></span><span class="pc">20%</span></div>
+    <div class="sum"><span class="big">80%</span><span class="txt">directly in technology stocks and a technology fund</span></div>
+    <div class="sx">The S&amp;P 500 fund adds some indirect technology exposure.</div>
+  </div>
+  <div class="probs">
+    <div><div class="n">01</div><div class="t">Too many investment choices</div><div class="d">Thousands of stocks, funds and other assets.</div></div>
+    <div><div class="n">02</div><div class="t">Risk is hard to understand</div><div class="d">Terms like volatility mean little to most people.</div></div>
+    <div><div class="n">03</div><div class="t">Poor diversification</div><div class="d">Owning many names is not the same as spreading risk.</div></div>
+  </div>
+</section>
+
+<!-- ============ 3 WHAT WE DEVELOPED ============ -->
+<section class="slide s3" data-title="What we developed">
+  <h2 class="display head">What we <em>developed.</em></h2>
+  <p class="lede">We developed Quantara, an intelligent decision support system for ordinary investors. It combines financial analysis, intelligent reasoning and conversational AI.</p>
+  <div class="vl a"></div>
+  <div class="node" style="left:1010px;top:130px"></div>
+  <div class="node" style="left:1010px;top:950px"></div>
+  <div class="list">
+    <div class="row"><div class="num">I</div><div><div class="t">Explore investments</div><div class="d">Stocks, funds, bonds, gold and crypto, in plain language.</div></div></div>
+    <div class="row"><div class="num">II</div><div><div class="t">Build a portfolio</div><div class="d">Combine assets that match the investor's goals.</div></div></div>
+    <div class="row"><div class="num">III</div><div><div class="t">Understand and improve risk</div><div class="d">See hidden risks and a suitable way to reduce them.</div></div></div>
+    <div class="row"><div class="num">IV</div><div><div class="t">Ask an AI investment advisor</div><div class="d">Plain-language answers based on Quantara's own analysis.</div></div></div>
+  </div>
+</section>
+
+<!-- ============ 4 HOW INVESTORS USE IT ============ -->
+<section class="slide s4" data-title="How investors use Quantara">
+  <h2 class="display head">How investors <em>use Quantara.</em></h2>
+  <div class="steps">
+    <div><b>1</b><span>Build and review a portfolio</span></div>
+    <div><b>2</b><span>Understand its risks</span></div>
+    <div><b>3</b><span>Review a suitable alternative</span></div>
+  </div>
+  <div class="note illus">Illustrative interface</div>
+
+  <div class="app">
+    <aside class="side">
+      <div class="brand"><svg><use href="#mark"/></svg><span>Quantara</span></div>
+      <nav class="nav">
+        <a><svg><use href="#i-home"/></svg>Home</a>
+        <a><svg><use href="#i-mkt"/></svg>Markets</a>
+        <a class="on"><svg><use href="#i-pf"/></svg>Portfolios</a>
+        <a><svg><use href="#i-adv"/></svg>Advisor</a>
+        <a><svg><use href="#i-prof"/></svg>Profile</a>
+      </nav>
+      <div class="who"><div class="av">T</div><div><div class="n">Tarek</div><div class="p">Growth profile</div></div></div>
+    </aside>
+    <div class="main">
+      <div class="top">
+        <div><div class="crumb">Portfolios / Core Growth</div><div class="h">Tarek's Core Growth</div></div>
+        <span class="pill"><i></i>Prices as of market close</span>
+      </div>
+      <div style="position:relative">
+        <div class="card c-val">
+          <div class="ct">Portfolio value</div>
+          <div class="val">$25,000<small>.00</small></div>
+          <div class="kv">
+            <div><div class="k">Holdings</div><div class="v">5</div></div>
+            <div><div class="k">Asset classes</div><div class="v">1</div></div>
+            <div><div class="k">Technology</div><div class="v w">80%</div></div>
+          </div>
+        </div>
+        <div class="card c-alloc">
+          <div class="ct">Allocation</div>
+          <svg class="donut" viewBox="0 0 42 42">
+            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#EEF0F6" stroke-width="6"/>
+            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#172A80" stroke-width="6" stroke-dasharray="24.6 75.4" stroke-dashoffset="25"/>
+            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#2440A8" stroke-width="6" stroke-dasharray="19.6 80.4" stroke-dashoffset="-0.4"/>
+            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#4E66C2" stroke-width="6" stroke-dasharray="19.6 80.4" stroke-dashoffset="-20.4"/>
+            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#7F92D6" stroke-width="6" stroke-dasharray="14.6 85.4" stroke-dashoffset="-40.4"/>
+            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#C9C1A8" stroke-width="6" stroke-dasharray="19.6 80.4" stroke-dashoffset="-55.4"/>
+            <text x="21" y="20.2" text-anchor="middle" font-family="Instrument Serif" font-size="7" fill="#121A33">80%</text>
+            <text x="21" y="25.6" text-anchor="middle" font-family="Instrument Sans" font-size="2.6" fill="#6B6F7D">technology</text>
+          </svg>
+          <div class="legend">
+            <div><i style="background:#172A80"></i><span class="s">NVDA</span><span class="q">NVIDIA</span><span class="p">25%</span></div>
+            <div><i style="background:#2440A8"></i><span class="s">MSFT</span><span class="q">Microsoft</span><span class="p">20%</span></div>
+            <div><i style="background:#4E66C2"></i><span class="s">AAPL</span><span class="q">Apple</span><span class="p">20%</span></div>
+            <div><i style="background:#7F92D6"></i><span class="s">XLK</span><span class="q">Tech fund</span><span class="p">15%</span></div>
+            <div><i style="background:#C9C1A8"></i><span class="s">SPY</span><span class="q">S&amp;P 500</span><span class="p">20%</span></div>
+          </div>
+        </div>
+        <div class="card c-risk">
+          <div class="ct">Risk insight</div>
+          <div class="rh"><span class="rt">One industry dominates</span><span class="chip high">High</span></div>
+          <div class="rd">80% of your money is directly in technology. Your Growth profile allows up to 35% in one industry.</div>
+          <div class="meter"><div class="mt">Technology share</div><div class="track"><i></i><u></u></div><div class="ml"><span>0%</span><span>limit 35%</span><span>100%</span></div></div>
+        </div>
+        <div class="card c-rec">
+          <div class="ct">Suggested alternative</div>
+          <div class="rt">Review a diversified alternative</div>
+          <div class="rd">Moving part of the technology holdings into a broad market fund, bonds and gold brings technology down to 30%.</div>
+          <div class="mini">
+            <div class="mr mh"><span>Group</span><span>Now</span><span></span><span>After</span></div>
+            <div class="mr"><span>Technology</span><span>80%</span><span>→</span><span>30%</span></div>
+            <div class="mr"><span>Broad market</span><span>20%</span><span>→</span><span>40%</span></div>
+            <div class="mr"><span>Bonds</span><span>0%</span><span>→</span><span>20%</span></div>
+            <div class="mr"><span>Gold</span><span>0%</span><span>→</span><span>10%</span></div>
+          </div>
+          <div class="acts"><span class="btn">Review alternative  →</span><span class="nb">Nothing changes until you approve.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 HYBRID AGENTIC IDSS ============ -->
+<section class="slide s5" data-title="Hybrid Agentic IDSS">
+  <h2 class="display head">Quantara is a <em>Hybrid Agentic IDSS.</em></h2>
+  <p class="lede">Four IDSS approaches work together in one system.</p>
+  <div class="agentic">
+    <div><div class="tg">IV · Agentic IDSS</div><div class="t">Intelligent agents</div></div>
+    <div class="d">Agents coordinate data acquisition, investor profiling, risk analysis, optimization, monitoring and explanation.</div>
+  </div>
+  <div class="ticks"><i></i><b></b><i></i><b></b><i></i><b></b><i></i></div>
+  <div class="row">
+    <div class="dss"><div class="n">I</div><div class="t">Data-driven DSS</div><div class="d">Market data, historical prices and interest rates.</div></div>
+    <div class="arw"><svg width="26" height="14"><use href="#arrow"/></svg></div>
+    <div class="dss"><div class="n">II</div><div class="t">Model-driven DSS</div><div class="d">Mathematical models estimate risk and return and compute optimized allocations.</div></div>
+    <div class="arw"><svg width="26" height="14"><use href="#arrow"/></svg></div>
+    <div class="dss"><div class="n">III</div><div class="t">Knowledge-driven DSS</div><div class="d">A Knowledge Base of rules and an Inference Engine identify and explain risks.</div></div>
+    <div class="arw"><svg width="26" height="14"><use href="#arrow"/></svg></div>
+    <div class="human"><span class="tg">Human decision</span><div class="t">The investor decides</div><div class="d">Reviews the explanation, then approves or rejects.</div></div>
+  </div>
+  <div class="gov">
+    <div><div class="tg">Governance</div><div class="t">Responsible by design</div></div>
+    <div class="d"><span>Validation</span><span>Explanation</span><span>Privacy</span><span class="h">Investor approval</span><span>Decision records</span></div>
+  </div>
+</section>
+
+<!-- ============ 6 DATA & KNOWLEDGE ============ -->
+<section class="slide s6" data-title="Data and knowledge acquisition">
+  <img class="art art-map" src="assets/img/map.webp" alt="Sixteenth-century engraved map">
+  <h2 class="display head">Data and knowledge <em>acquisition.</em></h2>
+  <p class="lede">Market data tells us what is happening. Investment knowledge tells us what it means.</p>
+  <div class="vl m"></div>
+  <div class="colL">
+    <div class="ch"><span class="t">Market data</span><span class="label">Data acquisition</span></div>
+    <div class="prov">
+      <div><span class="pn">Alpaca</span><span class="pd">Market and cryptocurrency data</span></div>
+      <div><span class="pn">Tiingo</span><span class="pd">Historical financial data</span></div>
+      <div><span class="pn">FRED</span><span class="pd">Interest rates and economic data</span></div>
+    </div>
+    <div class="sh">Coverage</div>
+    <div class="assets"><span>US stocks and ETFs</span><span>Gold</span><span>Bonds</span><span>Bitcoin</span><span>Ethereum</span></div>
+  </div>
+  <div class="colR">
+    <div class="ch"><span class="t">Investment knowledge</span><span class="label">Knowledge acquisition</span></div>
+    <div class="flow">
+      <div class="st"><div class="r">Domain Expert</div><div class="w">Omar</div><div class="x">Provides finance and investment knowledge</div></div>
+      <div class="ar"><svg width="26" height="14"><use href="#arrow"/></svg></div>
+      <div class="st"><div class="r">Knowledge Engineer</div><div class="w">Jamal</div><div class="x">Turns it into a form the system can use</div></div>
+      <div class="ar"><svg width="26" height="14"><use href="#arrow"/></svg></div>
+      <div class="st kb"><div class="r">Knowledge Base</div><div class="w">Quantara</div><div class="x">Used by the Inference Engine</div></div>
+    </div>
+    <div class="sh">Knowledge is held as</div>
+    <div class="know"><span>Rules</span><span>Investor preferences</span><span>Investment constraints</span></div>
+    <div class="kcap">The Knowledge Engineer turns the expert's knowledge into rules that the Inference Engine can apply and explain.</div>
+  </div>
+</section>
+
+<!-- ============ 7 AGENTS ============ -->
+<section class="slide s7" data-title="Intelligent agents">
+  <h2 class="display head">Intelligent <em>agents.</em></h2>
+  <p class="lede">Five agents share the work. Each has one job.</p>
+  <svg class="loop" id="loop" viewBox="0 0 720 660"></svg>
+  <div class="agents">
+    <div class="ag"><span class="n">Market Data Agent</span><span class="d">Collects and checks financial data</span></div>
+    <div class="ag"><span class="n">Investor Profiling Agent</span><span class="d">Learns goals and risk profile</span></div>
+    <div class="ag hl-r"><span class="n">Risk Agent</span><span class="d">Identifies portfolio problems</span><span class="ty">Knowledge-based Agent</span></div>
+    <div class="ag"><span class="n">Optimization Agent</span><span class="d">Finds suitable alternatives</span><span class="ty">Utility-based Agent</span></div>
+    <div class="ag"><span class="n">AI Advisor</span><span class="d">Answers the investor's questions</span><span class="ty">LLM Tool-use Agent</span></div>
+  </div>
+  <div class="peas">
+    <div><span class="pt">PEAS</span><span class="ps">Risk Agent</span></div>
+    <div><div class="k">Performance</div><div class="v">Correct findings with evidence</div></div>
+    <div><div class="k">Environment</div><div class="v">Portfolio, market data, profile</div></div>
+    <div><div class="k">Actuators</div><div class="v">Risk findings and explanations</div></div>
+    <div><div class="k">Sensors</div><div class="v">Facts from analysis and profiling</div></div>
+  </div>
+</section>
+
+<!-- ============ 8 KNOWLEDGE REPRESENTATION ============ -->
+<section class="slide s8" data-title="Knowledge representation">
+  <h2 class="display head">Knowledge representation <em>and inference.</em></h2>
+  <div class="chain">
+    <div class="pl"><div class="k">Fact base</div><div class="t">Tarek's portfolio</div>
+      <div class="b"><div class="fact"><span>Technology (direct)</span><span>80%</span></div><div class="fact"><span>Risk profile</span><span>Growth</span></div></div></div>
+    <div class="op">+</div>
+    <div class="pl"><div class="k">Knowledge base</div><div class="t">Production rule</div>
+      <div class="b"><div class="fact"><span>Technology limit</span><span>35%</span></div>
+      <div class="rule"><b>IF</b>technology allocation exceeds the permitted limit<br><b>THEN</b>identify concentration risk</div>
+      <span class="sm">Illustrative limit for the Growth profile.</span></div></div>
+    <div class="op">→</div>
+    <div class="pl eng"><div class="k">Inference engine</div><div class="t">Forward chaining</div>
+      <div class="b"><div class="cmp">80% &gt; 35%</div>The facts match the condition, so the rule fires.</div></div>
+    <div class="op">→</div>
+    <div class="pl out"><div class="k">Explanation</div><div class="t">What Tarek reads</div>
+      <div class="q">“Tarek's portfolio is heavily concentrated in technology.”</div></div>
+  </div>
+  <div class="lower">
+    <div>
+      <div class="lk">Relations</div>
+      <div class="lt">Semantic networks</div>
+      <div class="ld">Link assets, sectors and asset classes.</div>
+      <svg class="net" id="net" viewBox="0 0 600 220"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9 RISK ============ -->
+<section class="slide s9" data-title="Portfolio risk analysis">
+  <h2 class="display head">Portfolio risk <em>analysis.</em></h2>
+  <div class="pf a"><div class="pt"><span class="t">Tarek's portfolio</span><span class="label">Concentrated</span></div><div class="waffle" data-mix="tech:80,broad:20"></div>
+    <div class="fx"><div><div class="v">80%</div><div class="k">directly in technology</div></div><div><div class="v">1</div><div class="k">asset class</div></div></div></div>
+  <div class="pf b"><div class="pt"><span class="t">Diversified alternative</span></div><div class="waffle" data-mix="tech:30,broad:40,bond:20,gold:10"></div>
+    <div class="fx"><div><div class="v">30%</div><div class="k">in technology</div></div><div><div class="v">3</div><div class="k">asset classes</div></div></div></div>
+  <div class="lg"><span><i style="background:var(--blue-deep)"></i>Technology</span><span><i style="background:var(--blue-mist)"></i>Broad market</span><span><i style="background:repeating-linear-gradient(135deg,var(--blue) 0 2px,transparent 2px 6px);box-shadow:inset 0 0 0 1.5px var(--blue)"></i>Bonds</span><span><i style="background:radial-gradient(circle,var(--blue) 1.6px,transparent 2px) 0 0/8px 8px;box-shadow:inset 0 0 0 1.5px var(--blue)"></i>Gold</span><span class="note" style="margin-left:14px">Illustrative allocations. Each square is 1%.</span></div>
+  <div class="vl m"></div>
+  <div class="concepts">
+    <div class="cp"><div class="t"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><path d="M20 20 L20 3 A17 17 0 1 1 5.3 28.5 Z" fill="rgba(36,64,168,.18)"/></svg>Concentration</div><div class="d">Quantara measures how much money sits in one asset or one industry.</div></div>
+    <div class="cp"><div class="t"><svg viewBox="0 0 40 40"><path d="M3 28 L12 18 L20 22 L29 10 L37 14"/><path d="M3 32 L12 23 L20 27 L29 15 L37 19" opacity=".55"/></svg>Correlation</div><div class="d">Quantara checks which investments tend to move together.</div></div>
+    <div class="cp"><div class="t"><svg viewBox="0 0 40 40"><path d="M3 20 C7 4 11 4 14 20 S21 36 25 20 S32 6 37 20"/></svg>Volatility</div><div class="d">Quantara calculates how much the portfolio's value goes up and down.</div></div>
+  </div>
+  <div class="split"><div class="t">The financial engine <em>calculates risk.</em><br>The knowledge system <em>interprets it.</em></div></div>
+</section>
+
+<!-- ============ 10 OPTIMIZATION + CSP ============ -->
+<section class="slide s10" data-title="Optimization and CSP">
+  <h2 class="display head">Portfolio optimization <em>and CSP.</em></h2>
+  <div class="optL"><div class="sec">Portfolio optimization</div><div class="sd">Finds a suitable balance between expected return and risk.</div></div>
+  <svg class="chart" id="frontier" viewBox="0 0 820 620"></svg>
+  <div class="vl m"></div>
+  <div class="csp">
+    <div class="sec">Constraint satisfaction problem</div>
+    <div class="sd">Ensures the portfolio satisfies the investor's requirements.</div>
+    <div class="xdc">
+      <div class="k">Variables</div><div class="vars"><span>Technology</span><span>Broad market</span><span>Bonds</span><span>Gold</span></div>
+      <div class="k">Domains</div><div>0% to 60% in steps of 10%</div>
+      <div class="k">Constraints</div><div>Total = 100% · Technology ≤ 35% · Gold = 10%</div>
+    </div>
+    <div class="algs">
+      <div><span class="h">Backtracking</span><span class="b">Tries alternatives when a choice fails.</span></div>
+      <div><span class="h">MRV</span><span class="b">Picks the variable with the fewest remaining values.<small>Gold first: only 10% is allowed.</small></span></div>
+      <div><span class="h">LCV</span><span class="b">Picks the value that leaves the most flexibility.<small>Technology 30% keeps the most options open.</small></span></div>
+      <div><span class="h">Forward checking</span><span class="b">Removes choices that would violate constraints.<small>Broad market and bonds must now add up to 60%.</small></span></div>
+    </div>
+    <div class="result">
+      <div><div class="v">30%</div><div class="k">Technology</div></div>
+      <div><div class="v">40%</div><div class="k">Broad market</div></div>
+      <div><div class="v">20%</div><div class="k">Bonds</div></div>
+      <div><div class="v">10%</div><div class="k">Gold</div></div>
+    </div>
+    <div class="rnote">The CSP keeps the portfolio within the rules. Optimization finds the best balance inside them.</div>
+  </div>
+</section>
+
+<!-- ============ 11 ADVISOR (dark) ============ -->
+<section class="slide s11 dark" data-title="AI investment advisor">
+  <div class="app chat">
+    <div class="chathead"><div class="brand"><svg><use href="#mark"/></svg><span>Advisor</span></div><span class="pill"><i></i>Illustrative conversation</span></div>
+    <div class="msgs">
+      <div class="u"><small>Tarek</small>Why is my portfolio risky?</div>
+      <div class="q"><div class="av"><svg><use href="#mark"/></svg></div><div class="bub">Most of your investments are concentrated in technology. If that sector performs poorly, a large part of your portfolio could be affected.
+        <div class="ev"><span>Technology: 80% of portfolio</span><span>Your limit: 35% (Growth profile)</span><span>Source: Quantara risk analysis</span></div></div></div>
+      <div class="u"><small>Tarek</small>How can I improve it?</div>
+      <div class="q"><div class="av"><svg><use href="#mark"/></svg></div><div class="bub">You could reduce your technology exposure and diversify into other asset classes. Here is an allocation to review.
+        <div class="alloc">
+          <div class="r"><span>Technology</span><span class="bar"><i style="width:30%"></i><u style="left:35%"></u></span><span class="o">80%</span><span class="x">→</span><span class="n">30%</span></div>
+          <div class="r"><span>Broad market</span><span class="bar"><i style="width:40%"></i></span><span class="o">20%</span><span class="x">→</span><span class="n">40%</span></div>
+          <div class="r"><span>Bonds</span><span class="bar"><i style="width:20%"></i></span><span class="o">0%</span><span class="x">→</span><span class="n">20%</span></div>
+          <div class="r"><span>Gold</span><span class="bar"><i style="width:10%"></i></span><span class="o">0%</span><span class="x">→</span><span class="n">10%</span></div>
+        </div>
+        <div class="acts"><span class="btn solid">Review allocation</span><span class="nb">Nothing changes until you approve.</span></div></div></div>
+    </div>
+    <div class="input"><span>Ask about your portfolio…</span><b>↑</b></div>
+  </div>
+  <h2 class="display head">The financial engine calculates. <em>The AI explains.</em></h2>
+  <div class="label wl dark-label">How the advisor answers</div>
+  <div class="wf">
+    <div class="st"><b>01</b><span>Tarek asks a question</span></div>
+    <div class="st"><b>02</b><span>OpenRouter LLM<small>understands the question and calls tools</small></span></div>
+    <div class="st eng"><b>03</b><span>Quantara tools<small>financial analysis and knowledge-based reasoning</small></span></div>
+    <div class="st"><b>04</b><span>Natural-language explanation<small>every number comes from the financial engine</small></span></div>
+  </div>
+</section>
+
+<!-- ============ 12 GOVERNANCE ============ -->
+<section class="slide s12" data-title="Ethics, governance and responsible AI">
+  <h2 class="display head">Ethics, Governance <em>and Responsible AI.</em></h2>
+  <p class="lede">This is our team's course topic. Here is how we applied it in Quantara.</p>
+  <div class="grid">
+    <div><div class="n">01</div><div class="t">Explainability</div><div class="d">Every recommendation comes with the reasons behind it.</div></div>
+    <div><div class="n">02</div><div class="t">Privacy</div><div class="d">Limits the personal information shared with the AI.</div></div>
+    <div><div class="n">03</div><div class="t">Fairness</div><div class="d">Applies the same criteria to every investor.</div></div>
+    <div><div class="n">04</div><div class="t">Security</div><div class="d">Controlled access to accounts and data.</div></div>
+    <div class="on"><div class="n">05</div><div class="t">Human-in-the-loop</div><div class="d">The investor approves every change to the portfolio.</div></div>
+    <div><div class="n">06</div><div class="t">Accountability</div><div class="d">Recommendations and decisions are recorded for review.</div></div>
+  </div>
+  <span class="corner" style="left:91px;top:295px"></span><span class="corner" style="left:1819px;top:295px"></span><span class="corner" style="left:667px;top:545px"></span><span class="corner" style="left:1243px;top:545px"></span><span class="corner" style="left:91px;top:795px"></span><span class="corner" style="left:1819px;top:795px"></span>
+  <div class="label pl">Every recommendation follows four steps</div>
+  <div class="proc">
+    <div class="p"><b>1</b>Recommendation</div>
+    <div class="p"><b>2</b>Validation</div>
+    <div class="p"><b>3</b>Explanation</div>
+    <div class="p human"><b>4</b>Investor approval</div>
+  </div>
+</section>
+
+<!-- ============ 13 EVALUATION ============ -->
+<section class="slide s13" data-title="Evaluation">
+  <h2 class="display head">How we evaluated <em>Quantara.</em></h2>
+  <p class="lede">We tested each part of the system against known answers and expected behaviour.</p>
+  <div class="areas">
+    <div class="ar"><div class="n">01</div><div class="t">Financial correctness</div><div class="d">Calculations and risk identification.</div>
+      <div class="vk">Verified</div>
+      <ul>
+        <li>Return, volatility, Sharpe ratio and drawdown match known answers.</li>
+        <li>The optimizer matches the exact minimum-risk and maximum-Sharpe solutions.</li>
+        <li>Risk insights follow the investor's profile limits.</li>
+      </ul></div>
+    <div class="ar"><div class="n">02</div><div class="t">Intelligent decision-making</div><div class="d">Knowledge representation, CSP and optimization.</div>
+      <div class="vk">Verified</div>
+      <ul>
+        <li>Forward and backward chaining reach the expected conclusions and explain them.</li>
+        <li>The CSP solver reproduces the lecture examples, such as map colouring and N-queens.</li>
+        <li>MRV, LCV and forward checking reduce the search on 8-queens.</li>
+      </ul></div>
+    <div class="ar"><div class="n">03</div><div class="t">Reliability and responsible AI</div><div class="d">Governance and user control.</div>
+      <div class="vk">Verified</div>
+      <ul>
+        <li>No portfolio changes without the investor's approval.</li>
+        <li>Each investor sees only their own portfolios.</li>
+        <li>Any change to the decision records is detected.</li>
+      </ul></div>
+  </div>
+  <div class="tests"><span class="tl"><b>Automated tests, 30 Nov 2026</b> · 185 backend · 23 frontend · 29 end-to-end, including accessibility scans</span><span class="tr">Results are reported as measured.</span></div>
+</section>
+
+<!-- ============ 14 CONCLUSION ============ -->
+<section class="slide s14" data-title="Conclusion">
+  <img class="art art-forum" src="assets/img/forum.webp" alt="Engraving of the Roman Forum by Piranesi">
+  <h2 class="display head">Better decisions begin <em>with understanding.</em></h2>
+  <div class="contrib">
+    <div><b>01</b>A hybrid intelligent decision support system</div>
+    <div><b>02</b>Financial risk analysis and portfolio optimization</div>
+    <div><b>03</b>Explainable investment recommendations</div>
+    <div><b>04</b>Responsible AI with human oversight</div>
+  </div>
+</section>
+
+</div>
+
+<div class="hud"><i id="bar"></i></div>
+<div class="hint" id="hint">← → navigate · F fullscreen</div>
+
+<script>
+(function(){
+  const NS="http://www.w3.org/2000/svg";
+  const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+  const C={blue:"#2440A8",deep:"#172A80",ink:"#121A33",muted:"#6B6F7D",rule:"rgba(36,64,168,.30)",warn:"#A8442A",paper:"#F4EFE3"};
+
+  /* ---- waffle charts ---- */
+  document.querySelectorAll(".waffle").forEach(w=>{
+    const parts=w.dataset.mix.split(",").map(s=>s.split(":"));
+    parts.forEach(([cls,n])=>{for(let i=0;i<+n;i++){const c=document.createElement("i");c.className=cls;w.appendChild(c)}});
+  });
+
+  /* ---- efficient frontier (sigma^2 = a + b (mu - m)^2) ---- */
+  (function(){
+    const s=document.getElementById("frontier"); if(!s) return;
+    const a=0.01,b=4,m=0.06,rf=0.02;
+    const X0=86,X1=790,Y0=40,Y1=540,SX=0.30,SY=0.20;
+    const sx=v=>X0+v/SX*(X1-X0), sy=v=>Y1-v/SY*(Y1-Y0);
+    const sig=mu=>Math.sqrt(a+b*(mu-m)*(mu-m));
+    const t=(x,y,txt,o={})=>{const e=el("text",Object.assign({x,y,"font-family":"Instrument Sans","font-size":18,fill:C.ink},o),s);e.textContent=txt;return e};
+    el("line",{x1:X0,y1:Y1,x2:X1,y2:Y1,stroke:C.ink,"stroke-width":1.2},s);
+    el("line",{x1:X0,y1:Y1,x2:X0,y2:Y0-10,stroke:C.ink,"stroke-width":1.2},s);
+    el("path",{d:`M${X1-8} ${Y1-5} L${X1} ${Y1} L${X1-8} ${Y1+5}`,fill:"none",stroke:C.ink},s);
+    el("path",{d:`M${X0-5} ${Y0-2} L${X0} ${Y0-10} L${X0+5} ${Y0-2}`,fill:"none",stroke:C.ink},s);
+    t(X1,Y1+34,"Risk",{"text-anchor":"end",fill:C.muted});
+    t(X0-18,Y0+150,"Expected return",{transform:`rotate(-90 ${X0-18} ${Y0+150})`,"text-anchor":"middle",fill:C.muted});
+    for(let i=1;i<6;i++){el("line",{x1:sx(i*0.05),y1:Y0,x2:sx(i*0.05),y2:Y1,stroke:C.rule,"stroke-width":.6},s)}
+    for(let i=1;i<5;i++){el("line",{x1:X0,y1:sy(i*0.04),x2:X1,y2:sy(i*0.04),stroke:C.rule,"stroke-width":.6},s)}
+    let reg=`M${sx(sig(0.175))} ${sy(0.175)}`;
+    for(let mu=0.175;mu>=0.0;mu-=0.0025) reg+=` L${sx(sig(mu))} ${sy(mu)}`;
+    reg+=` L${sx(0.30)} ${sy(0.0)} L${sx(0.30)} ${sy(0.175)} Z`;
+    el("path",{d:reg,fill:"rgba(36,64,168,.06)"},s);
+    let low=""; for(let mu=m;mu>=0.005;mu-=0.0025) low+=(low?" L":"M")+sx(sig(mu))+" "+sy(mu);
+    el("path",{d:low,fill:"none",stroke:C.blue,"stroke-width":2,"stroke-dasharray":"6 6",opacity:.6},s);
+    let up=""; for(let mu=m;mu<=0.175;mu+=0.0025) up+=(up?" L":"M")+sx(sig(mu))+" "+sy(mu);
+    el("path",{d:up,fill:"none",stroke:C.blue,"stroke-width":4},s);
+    const muT=m+a/(b*(m-rf)), sT=sig(muT), slope=(muT-rf)/sT;
+    const sEnd=0.27;
+    el("line",{x1:sx(0),y1:sy(rf),x2:sx(sEnd),y2:sy(rf+slope*sEnd),stroke:C.warn,"stroke-width":2},s);
+    const dot=(x,y,r,f,st)=>el("circle",{cx:x,cy:y,r,fill:f,stroke:st||"none","stroke-width":2},s);
+    dot(sx(0),sy(rf),7,C.warn);
+    t(sx(0)+14,sy(rf)+6,"Risk-free rate",{fill:C.warn,"font-weight":600});
+    dot(sx(sT),sy(muT),8,C.warn);
+    t(sx(sT)-14,sy(muT)-16,"Best return per unit of risk",{fill:C.warn,"font-weight":600,"text-anchor":"end"});
+    const cur=[0.265,0.118], muI=0.095, imp=[sig(muI),muI];
+    const defs=el("defs",{},s), mk=el("marker",{id:"ah",viewBox:"0 0 10 10",refX:8,refY:5,markerWidth:8,markerHeight:8,orient:"auto-start-reverse"},defs);
+    el("path",{d:"M0 0 L10 5 L0 10 z",fill:C.ink},mk);
+    el("path",{d:`M${sx(cur[0])-12} ${sy(cur[1])} L${sx(imp[0])+16} ${sy(imp[1])}`,stroke:C.ink,"stroke-width":1.6,"stroke-dasharray":"5 5",fill:"none","marker-end":"url(#ah)"},s);
+    dot(sx(cur[0]),sy(cur[1]),10,C.ink);
+    t(sx(cur[0]),sy(cur[1])+36,"Tarek's portfolio",{"text-anchor":"middle","font-weight":700});
+    dot(sx(imp[0]),sy(imp[1]),10,C.paper,C.blue);
+    t(sx(imp[0])+20,sy(imp[1])+34,"Diversified alternative",{fill:C.blue,"font-weight":700});
+    const L=el("g",{transform:`translate(${X0+24},${Y0+6})`},s);
+    el("line",{x1:0,y1:0,x2:34,y2:0,stroke:C.blue,"stroke-width":4},L);
+    const l1=el("text",{x:46,y:6,"font-family":"Instrument Sans","font-size":18,fill:C.ink},L);l1.textContent="Efficient frontier";
+    el("line",{x1:0,y1:30,x2:34,y2:30,stroke:C.warn,"stroke-width":2},L);
+    const l2=el("text",{x:46,y:36,"font-family":"Instrument Sans","font-size":18,fill:C.ink},L);l2.textContent="Capital Market Line";
+    t(X1,Y1+64,"Illustrative sketch",{"text-anchor":"end","font-style":"italic","font-size":16,fill:C.muted});
+  })();
+
+  /* ---- agent decision loop ---- */
+  (function(){
+    const s=document.getElementById("loop"); if(!s) return;
+    const cx=360,cy=330,R=200, st=["Perceive","Reason","Plan","Decide","Act","Monitor","Learn"];
+    el("circle",{cx,cy,r:R,fill:"none",stroke:C.blue,"stroke-width":1.4},s);
+    el("circle",{cx,cy,r:R-48,fill:"none",stroke:C.rule,"stroke-width":1},s);
+    el("circle",{cx,cy,r:R+42,fill:"none",stroke:C.rule,"stroke-width":1,"stroke-dasharray":"2 6"},s);
+    const defs=el("defs",{},s), mk=el("marker",{id:"la",viewBox:"0 0 10 10",refX:5,refY:5,markerWidth:9,markerHeight:9,orient:"auto"},defs);
+    el("path",{d:"M0 1 L9 5 L0 9 z",fill:C.blue},mk);
+    st.forEach((name,i)=>{
+      const ang=-Math.PI/2+i*2*Math.PI/st.length, a2=ang+Math.PI/st.length;
+      const x=cx+R*Math.cos(ang), y=cy+R*Math.sin(ang);
+      const mx=cx+R*Math.cos(a2), my=cy+R*Math.sin(a2);
+      el("path",{d:`M${mx} ${my} l0.01 0`,"marker-end":"url(#la)",transform:`rotate(${a2*180/Math.PI+90} ${mx} ${my})`,stroke:"none"},s);
+      el("circle",{cx:x,cy:y,r:13,fill:i===0?C.blue:C.paper,stroke:C.blue,"stroke-width":1.6},s);
+      const n=el("text",{x,y:y+4.5,"text-anchor":"middle","font-family":"Plex Mono","font-size":12,fill:i===0?"#fff":C.blue},s);n.textContent=String(i+1).padStart(2,"0");
+      const lx=cx+(R+54)*Math.cos(ang), ly=cy+(R+54)*Math.sin(ang);
+      const anchor=Math.abs(Math.cos(ang))<0.2?"middle":(Math.cos(ang)>0?"start":"end");
+      const tx=el("text",{x:lx+(anchor==="start"?-14:anchor==="end"?14:0),y:ly+8,"text-anchor":anchor,"font-family":"Instrument Serif","font-size":32,fill:C.ink},s);tx.textContent=name;
+    });
+    const c2=el("text",{x:cx,y:cy-2,"text-anchor":"middle","font-family":"Instrument Serif","font-size":42,fill:C.ink},s);c2.textContent="Human";
+    const c3=el("text",{x:cx,y:cy+38,"text-anchor":"middle","font-family":"Instrument Serif","font-style":"italic","font-size":42,fill:C.blue},s);c3.textContent="oversight";
+  })();
+
+  /* ---- semantic network ---- */
+  (function(){
+    const s=document.getElementById("net"); if(!s) return;
+    const defs=el("defs",{},s), mk=el("marker",{id:"na",viewBox:"0 0 10 10",refX:9,refY:5,markerWidth:7,markerHeight:7,orient:"auto"},defs);
+    el("path",{d:"M0 0 L10 5 L0 10 z",fill:C.blue},mk);
+    // node: [cx, cy, w, kind]
+    const N={NVDA:[52,40,100,"t"],XLK:[52,180,100,"t"],TEC:[278,110,160,"c"],EQ:[524,110,148,"o"]};
+    const lbl={NVDA:"NVDA",XLK:"XLK",TEC:"Technology",EQ:"Equities"};
+    const edge=(a,b,txt,dy)=>{const[x1,y1,w1]=N[a],[x2,y2,w2]=N[b];
+      const sx1=x1+w1/2, sx2=x2-w2/2-4;
+      el("line",{x1:sx1,y1:y1,x2:sx2,y2:y2,stroke:C.blue,"stroke-width":1.5,"marker-end":"url(#na)"},s);
+      const tt=el("text",{x:(sx1+sx2)/2,y:(y1+y2)/2+dy,"text-anchor":"middle","font-family":"Plex Mono","font-size":15,fill:C.muted,stroke:"#F4EFE3","stroke-width":7,"paint-order":"stroke"},s);tt.textContent=txt};
+    edge("NVDA","TEC","sector",-12); edge("XLK","TEC","holds",24); edge("TEC","EQ","part of",-12);
+    Object.entries(N).forEach(([k,[x,y,w,kind]])=>{
+      el("rect",{x:x-w/2,y:y-24,width:w,height:48,fill:kind==="c"?C.deep:"#FAF7EF",stroke:C.blue,"stroke-width":1.4,rx:kind==="t"?24:0},s);
+      const tx=el("text",{x,y:y+8,"text-anchor":"middle","font-family":kind==="t"?"Plex Mono":"Instrument Serif","font-size":kind==="t"?19:27,fill:kind==="c"?"#fff":C.ink},s);tx.textContent=lbl[k]});
+  })();
+
+  /* ---- navigation ---- */
+  const stage=document.getElementById("stage"), slides=[...document.querySelectorAll(".slide")], bar=document.getElementById("bar"), hint=document.getElementById("hint");
+  let cur=0;
+  function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(-50%,-50%) scale(${k})`}
+  function show(i){cur=Math.max(0,Math.min(slides.length-1,i));slides.forEach((s,j)=>s.classList.toggle("active",j===cur));
+    bar.style.width=((cur+1)/slides.length*100)+"%";history.replaceState(null,"","#"+(cur+1));document.title="Quantara · "+(slides[cur].dataset.title||"")}
+  addEventListener("resize",fit);
+  addEventListener("keydown",e=>{
+    if(["ArrowRight","ArrowDown","PageDown"," ","Enter"].includes(e.key)){e.preventDefault();show(cur+1)}
+    else if(["ArrowLeft","ArrowUp","PageUp","Backspace"].includes(e.key)){e.preventDefault();show(cur-1)}
+    else if(e.key==="Home")show(0); else if(e.key==="End")show(slides.length-1);
+    else if(e.key==="f"||e.key==="F"){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen()}
+  });
+  addEventListener("click",e=>{if(e.clientX<innerWidth*0.25)show(cur-1);else show(cur+1)});
+  let tx0=null;addEventListener("touchstart",e=>tx0=e.touches[0].clientX,{passive:true});
+  addEventListener("touchend",e=>{if(tx0===null)return;const d=e.changedTouches[0].clientX-tx0;if(Math.abs(d)>40)show(cur+(d<0?1:-1));tx0=null});
+  setTimeout(()=>hint.classList.add("off"),3500);
+  fit(); show((parseInt(location.hash.slice(1))||1)-1);
+})();
+</script>
+</body>
+</html>

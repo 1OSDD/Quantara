@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: quantara
+          POSTGRES_PASSWORD: quantara_ci
+          POSTGRES_DB: quantara_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U quantara" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      QUANTARA_TEST_DATABASE_URL: postgresql+psycopg://quantara:quantara_ci@127.0.0.1:5432/quantara_test
+      QUANTARA_DATABASE_URL: postgresql+psycopg://quantara:quantara_ci@127.0.0.1:5432/quantara_test
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --frozen
+      - name: Lint
+        run: uv run ruff check src tests migrations ../scripts ../experiments && uv run ruff format --check src tests migrations ../experiments
+      - name: Types (mypy strict)
+        run: uv run mypy
+      - name: Import boundaries
+        run: uv run lint-imports
+      - name: Migrations round-trip
+        run: uv run alembic upgrade head && uv run alembic downgrade base && uv run alembic upgrade head
+      - name: Tests
+        run: uv run pytest -q --cov --cov-report=term
+      - name: Dependency audit
+        run: uv run pip-audit --skip-editable
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec tsc -b --noEmit
+      - run: pnpm lint
+      - run: pnpm test
+      - run: pnpm exec vite build
+      - run: pnpm audit --prod
+
+  docs-and-secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Documentation consistency
+        run: python3 scripts/check_docs.py
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  image:
+    runs-on: ubuntu-latest
+    needs: [backend, frontend]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build container image (ADR-001 single image)
+        run: docker build -t quantara:ci .

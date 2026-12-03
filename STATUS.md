@@ -1,0 +1,128 @@
+# Quantara status
+
+Concise, current state (2026-12-03). Details live in code and tests. Final report: `docs/FINAL_REPORT.md`.
+
+## Done
+- **P0 foundations:** auth/RBAC/CSRF, audit, hash-chained decision records, singleton guard, design tokens, CI workflow.
+- **M1 Data platform:**
+  - catalogue of 541 instruments: the full S&P 500 (501 constituents; reference data in `backend/knowledge/reference/sp500.json`), plus curated ETFs, bonds, gold and commodities, REITs, crypto and CASH
+  - provider adapters: Alpaca (stocks, ETFs and crypto), Tiingo, FRED (keyless CSV path)
+  - validation, freshness states and persistent rate budgets
+  - hourly ingestion plus a run at start-up (ADR-032), `quantara ingest`, admin trigger
+  - **Real data loaded (2026-12-01):**
+    - all 540 investable instruments have prices, current to the 2026-11-30 session (851k daily bars)
+    - Tiingo total-return closes since 2016-01-04 for the original core
+    - Alpaca `adjustment=all` total-return closes since 2021-01-04 for the S&P 500 expansion
+    - daily updates through Alpaca batches, chained at the overlap day (ADR-032)
+    - Alpaca crypto (BTC, ETH) since 2021
+    - FRED DGS3MO, DGS2 and DGS10
+  - **Stale-price fix:** the scheduled job had never run, Tiingo's 50 requests an hour could not keep the universe current, and incremental appends were not re-anchored. All three are fixed (ADR-032).
+- **M1 Analytics engine (pure):** returns, CAGR, volatility, Sharpe, Sortino, drawdown, beta, VaR/CVaR, covariance, Ledoit–Wolf, risk contributions, HHI, diversification ratio.
+  - Crypto beta is measured on the benchmark's trading calendar. There is a regression test.
+- **M2 Portfolios:** every change is a proposal the owner approves (immutable versions, hash-chained records, stale-proposal 409, per-user isolation); no trade execution exists.
+- **M3 Knowledge system:**
+  - forward chaining with conflict resolution, meta-rules and why/why-not explanations
+  - backward-chaining profiling that asks only what the proof needs
+  - versioned YAML rule bases and policies, labelled "Quantara policy assumption"
+- **M4 Optimisation and CSP:**
+  - CSP algorithms A0–A8 with traces, QuickXplain conflicts and relaxations (never applied automatically)
+  - CVXPY/Clarabel optimisation O1–O9 (incl. risk parity and HRP), James–Stein means, Ledoit–Wolf covariance
+  - the investor "Improve" page and the CSP Explorer
+- **M5 Agents and monitoring:**
+  - six agents (Orchestrator/BDI, Market Data, Profiling, Risk, Optimization, Monitoring) on a blackboard, plus the Advisor
+  - monitoring learning agent with a critic and bounded, logged threshold learning
+- **M6 AI advisor (OpenRouter, verified with the real model `anthropic/claude-sonnet-4.6`):**
+  - 11 read/compute tools plus `propose_change` (drafts only)
+  - grounding check on every number; the repair turn is sent as a user-role automated check
+  - numbers the investor typed are not flagged
+  - guided mode works with the LLM disabled
+  - **Audit (2026-12-02): `docs/ADVISOR_AUDIT.md`.** It records:
+    - the exact system prompt, injected prompts and tool schemas
+    - the sanitised OpenRouter request
+    - model settings
+    - history, follow-ups, grounding and guided fallback
+    - rendering and block contracts
+    - limitations
+    - a real captured turn (2 model calls, $0.023)
+  - **Chat refinement (2026-12-02):**
+    - a safe Markdown renderer: React elements only, http(s) links only, HTML shown literally, unverified figures highlighted
+    - portfolio-aware suggestions, about four in a wrapping grid, hidden once the chat starts
+    - follow-ups chosen from the last answer
+    - charts drawn from existing tool blocks (holdings donut, scenario contributions, crisis bars, backtest lines, comparison bars, before/after mix)
+    - the system prompt, tool loop and grounding are unchanged, pending review of the audit
+  - **Root cause of "AI unavailable" (2026-12-02, audit §17): insufficient OpenRouter credit.** The account balance is −$0.17 of $5.00. OpenRouter answers the advisor's requests with 402 before any model runs. Configuration, model, tool calling and validation were each verified to work. No credit was bought.
+    - **Fixed in code:**
+      - reason-specific fallback notices, plus an "AI paused" status that gives the reason
+      - only the status code and kind recorded on failure
+      - `temperature` sent only to models that accept it (Claude 5 models had been failing with 404)
+      - `COPILOT_MAX_TOKENS` and `COPILOT_REASONING_EFFORT` settings
+      - usage and cost per answer stored in the decision record
+      - a "cut short" notice when an answer hits the token limit
+      - `backend/.env` also read
+    - **Real AI conversation demonstrated** through the running app with `anthropic/claude-haiku-5.5` (a process override only; `.env` still names Sonnet 4.6): 4 turns, all 31 figures verified, about $0.001 per answer.
+    - **Your decision:** add credit (Sonnet 4.6, about $0.02–0.03 per answer) or switch the model in `.env`.
+  - **Optimisation review (audit §19):** the gold-heavy "fit" result satisfies every coded limit. It comes from an equal-Sharpe return prior applied at full shrinkage, plus policy gaps: no commodity cap, no ETF look-through, no growth-asset floor. The fixes are proposed and await a decision.
+- **M7 Scenarios and backtests:** shock propagation, crisis replays, walk-forward backtests with a point-in-time guard.
+- **M8 Investor UI redesign:** classical editorial direction from `presentation/redesign/Quantara_Final.html`.
+  - Home, Markets, Asset detail, Builder (numbered steps, example mixes, live allocation), Portfolio, Improve (before → after summary), Scenarios, conversational Profile, Advisor, Settings
+  - the technical Lab is role-gated, with Agents, Evaluation, CSP, Knowledge, Inspector, Governance, Data and System
+  - investor pages are checked automatically for technical jargon
+- **M10 Markets and product refinement (2026-12-01):**
+  - Markets opens on an overview:
+    - major markets via clearly labelled ETF proxies (SPY, QQQ, DIA, IWM, GLD), plus Bitcoin and the 10- and 2-year Treasury yields, each with value, change and a one-month sparkline
+    - rising and falling S&P 500 companies; most traded (value traded); largest (S&P 500 weight, not market cap)
+    - sector medians
+  - Category tabs: Stocks, ETFs, Bonds, Gold & commodities, Crypto, Real estate, Watchlist. Each has sector filter, sort, pagination, watchlist star and sparkline. Name first, then "TICKER · Sector".
+  - Logos (updated 2026-12-02):
+    - 383 company and crypto logos are cached locally from Wikimedia Commons via Wikidata (`scripts/build_logo_cache.py`). Only free licences are used (public domain, CC0, CC BY, CC BY-SA, and similar); each licence is recorded.
+    - They are credited on the Logo credits page (Settings → About this build).
+    - Everything else falls back to sector-coloured monograms and asset-class icons.
+  - Investor coverage banner removed. Coverage diagnostics are now in Lab → Data Sources (priced vs listed per category, freshness breakdown, recent ingestion runs).
+  - Typography: serif only for page and editorial headings; sans with tabular figures for functional headings, labels and numbers.
+  - Semantic tokens: positive, negative and warning with weak backgrounds; distinct asset-class colours (contrast-tested). Changes always carry sign and arrow, and a change that rounds to zero is neutral.
+  - Markets snapshot cache fixed. A float checksum made the cache miss on every request (about 10 s each); requests now take tens of milliseconds and the snapshot is warmed hourly.
+- **Advisor 2.0** (ADR-036; full audit `docs/ADVISOR_AUDIT.md` Part B):
+  - prompt `advisor-prompt-2.0.0` (1.0.0 kept), 22 tools, server-side evidence memory (user-isolated, expiring, deletable, invalidated on portfolio change)
+  - typed visual blocks drawn from evidence, structured grounding with repair then removal, SSE streaming with progress, cancel and retry
+  - live evaluation with Claude Sonnet 4.6 (`artifacts/advisor_eval/`): 14/15 checks passed on the full set, no unverified figure shown, mean $0.064 and 13 s per answer
+- **Optimiser 2.0** (ADR-034, ADR-035): asset-class priors with a Bayesian blend, commodity cap, growth minimum, cash cap, S&P 500 look-through, sensitivity table, exact LP reach, conflict explanation for optimiser-only limits. Growth regression case: gold 47.8% → 0%. EXP-11 added.
+- **M9 Experiments:** see `artifacts/experiments/RESULTS.md`.
+  - EXP-01/03 (walk-forward), EXP-04 (CSP), EXP-05 (risk expert system, 42 labelled synthetic cases), EXP-05b (backward chaining, 288 answer sets), EXP-06 (LLM-only vs grounded vs template, real model), EXP-07 (monitoring), EXP-08 (advisor tool calling and safety, real model, $0.41), EXP-10 (look-ahead).
+- **Classroom release (2026-12-03; ADR-037/038/039; `docs/DEPLOYMENT.md`):**
+  - public welcome page; investor-only self-registration with optional class code; password change and single-use reset links (SMTP optional, else `quantara reset-link`);
+  - conversational onboarding reusing the backward-chaining profiler, saved on the server and resumable; three first-portfolio paths (build, labelled example, Advisor);
+  - per-user settings and advisor chats stored on the server (browser chats migrated once); theme follows the account;
+  - advisor usage protection (per-user rate and concurrency, site concurrency, daily per-user answers and a site daily budget → guided mode);
+  - "Ledger and Portico" design system documented in `docs/UI_UX_SPEC.md` §2.0; mobile bottom tabs; custom navigation icons; motion tokens;
+  - installable app (manifest, icons, static-only service worker, offline page, update prompt);
+  - deployment plan: one VM with Docker Compose, Caddy HTTPS (`deploy/Caddyfile`), nightly `scripts/backup-db.sh`;
+  - fix: database sessions now commit before the response is sent (a client could see a 401 immediately after registering).
+- **Demo:**
+  - accounts `demo@quantara.test` (investor) and `presenter@quantara.test` (investor, knowledge engineer, auditor)
+  - passwords in the gitignored `credentials.demo.json`
+  - seeded by `scripts/seed_demo.py`: Balanced profile, "Family savings" portfolio, watchlist
+
+## Not done / limitations
+- **S&P 500 history depth.** Constituents added on 2026-12-01 have history from 2021-01-04 only, because Alpaca's adjusted bars are wrong in March 2020 (ADR-032). Alpaca adjusted closes are rounded to the cent, and spin-offs are not adjusted as Tiingo does.
+- **S&P 500 membership** is today's list (SPY holdings, 2026-11-27). Stock-level history is survivorship-biased; headline experiments use the core ETF universe.
+- **No market capitalisation.** "Largest" ranks by S&P 500 weight, labelled as such.
+- **Logos cover 383 symbols, not every holding.** Some Commons files are wordmarks that read small at icon size. Logos remain their owners' trademarks and are used only to identify companies.
+- **Advisor:** conversation memory is held in server memory (lost on restart); the model sometimes answers a policy question without the rule base; grounding is pattern-based. See `docs/ADVISOR_AUDIT.md` §B12.
+- **Optimiser:** look-through covers S&P 500 trackers only (QQQ, VTI, VEA are unknown indirect exposure); no effective-holdings constraint; bond priors ignore credit spreads.
+- **Prices are daily closes.** There are no intraday quotes on the Markets page.
+- **FRED API key not configured.** The rate comes from the public keyless series.
+- **EXP-05 labels** were written by the implementing agent; the planned two-person review was not done.
+- **EXP-06 human ratings** were not collected.
+- **EXP-08** used a single model; there is no multi-model comparison.
+- **EXP-09** is covered by unit tests only.
+- **Not built:** CBR, frames and semantic networks, Black–Litterman.
+- **Unverified / not run:** Docker Compose was never verified (Docker not installed); remote CI has never run (nothing pushed).
+- **Licensing F-04 (blocker for any deployment other people sign in to):** Tiingo's free plan says the data may not be displayed or shared with another person; Alpaca's display terms were not found. Resolve before the class uses a hosted copy (`docs/DEPLOYMENT.md` §10).
+- **Classroom release limits:** no email verification; no SMTP configured; advisor usage counters are in memory (reset on restart); tested in browser emulation only, never on a physical phone; nothing has been deployed or purchased. E2E runs create `e2e-new-<time>-<project>@example.test` investor accounts in the development database.
+
+## Tests (last run 2026-12-03)
+- **Backend:** 291 passed. ruff, ruff format, mypy (102 files) and import-linter (5 contracts) are clean.
+- **Frontend:** tsc, oxlint and the production build are clean. Vitest: 47 passed (includes the service-worker cache policy).
+- **E2E** (Playwright with Chrome, desktop and mobile emulation, axe WCAG 2.2 AA scans, guided mode): 43 passed, 9 skipped (visual review runs only on request; one keyboard shortcut on mobile), 0 failed.
+- **Visual review:** `frontend/e2e/visual.spec.ts` passed with no horizontal overflow at 360–1920 px in light and dark; 102 screenshots in `artifacts/ui_review/screenshots/`.
+- **Docs:** `scripts/check_docs.py` reports 0 problems.

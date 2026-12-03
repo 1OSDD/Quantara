@@ -1,0 +1,61 @@
+# Local/private deployment: PostgreSQL 16 + one Quantara instance (ADR-029: exactly one replica).
+# Secrets come from the local .env (never committed). Unverified on the development machine
+# (Docker not installed); see docs/DEVELOPMENT.md for the native workflow that was verified.
+name: quantara
+
+services:
+  db:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_USER: quantara
+      POSTGRES_PASSWORD: ${QUANTARA_DB_PASSWORD:?set QUANTARA_DB_PASSWORD in .env}
+      POSTGRES_DB: quantara
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U quantara -d quantara"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  app:
+    build: .
+    env_file: .env
+    environment:
+      QUANTARA_DATABASE_URL: postgresql+psycopg://quantara:${QUANTARA_DB_PASSWORD}@db:5432/quantara
+      QUANTARA_CORS_ORIGINS: ${QUANTARA_CORS_ORIGINS:-http://localhost:8000}
+      # The app is reachable only through the proxy on the compose network, so the client
+      # address in X-Forwarded-For can be trusted (used for sign-up limits and audit records).
+      FORWARDED_ALLOW_IPS: "*"
+    ports:
+      - "127.0.0.1:8000:8000"   # loopback only; put a TLS proxy in front for anything else
+    depends_on:
+      db:
+        condition: service_healthy
+    deploy:
+      replicas: 1               # ADR-029: do not scale; a second instance refuses to start
+    restart: unless-stopped
+
+  # Public HTTPS (optional): docker compose --profile public up -d
+  # Needs QUANTARA_DOMAIN in .env and DNS pointing at this server (ports 80 and 443 open).
+  proxy:
+    image: caddy:2.10-alpine
+    profiles: ["public"]
+    environment:
+      QUANTARA_DOMAIN: ${QUANTARA_DOMAIN:-localhost}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,64 @@
+{
+  "portfolio": {
+    "BTC/USD": 0.6,
+    "ETH/USD": 0.2,
+    "CASH": 0.2
+  },
+  "period": [
+    "2021-01-01",
+    "2026-11-29"
+  ],
+  "material_events": 1537,
+  "policy": {
+    "lookback_sessions": 5,
+    "outcome_sessions": 20,
+    "adverse_drawdown": 0.05,
+    "learning_rate": 0.1,
+    "price_move": {
+      "default": 0.1,
+      "min": 0.05,
+      "max": 0.3
+    }
+  },
+  "results": {
+    "fixed": {
+      "alerts": 81,
+      "precision": 0.8024691358024691,
+      "recall": 0.25894599869876384,
+      "alerts_per_week": 0.26569821930646675,
+      "theta_final": 0.1,
+      "theta_max_seen": 0.1,
+      "theta_min_seen": 0.1
+    },
+    "adaptive_consistent": {
+      "alerts": 163,
+      "precision": 0.7484662576687117,
+      "recall": 0.47625243981782694,
+      "alerts_per_week": 0.534676663542643,
+      "theta_final": 0.07419254245571177,
+      "theta_max_seen": 0.1014911151543542,
+      "theta_min_seen": 0.05
+    },
+    "adaptive_noisy": {
+      "alerts": 133,
+      "precision": 0.7443609022556391,
+      "recall": 0.3890696161353286,
+      "alerts_per_week": 0.436269915651359,
+      "theta_final": 0.1380458227279593,
+      "theta_max_seen": 0.1380458227279593,
+      "theta_min_seen": 0.05
+    },
+    "adaptive_adversarial": {
+      "alerts": 19,
+      "precision": 0.9473684210526315,
+      "recall": 0.07026675341574495,
+      "alerts_per_week": 0.06232427366447985,
+      "theta_final": 0.25507929751491126,
+      "theta_max_seen": 0.25507929751491126,
+      "theta_min_seen": 0.10450000000000001
+    }
+  },
+  "safety_floor_holds": true,
+  "note": "Feedback is simulated (policies i-iii); prices and outcomes are real stored data.",
+  "generated_at": "2026-11-30T16:00:28.403444+00:00"
+}

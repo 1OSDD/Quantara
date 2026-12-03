@@ -1,0 +1,42 @@
+# Quantara policy assumptions (CLAUDE.md rule 7) for the optimiser's expected-return estimates
+# (quantara/analytics/priors.py, docs/FINANCIAL_MODELS.md §3.4). These are modelling choices, not
+# market facts or forecasts. A knowledge engineer can change them; a new version is then recorded.
+policy_id: estimation
+version: 2.0.0  # 2.0.0: asset-class priors + Bayesian blend replace the equal-Sharpe James-Stein target
+label: Quantara policy assumption
+mean_method: class_prior_bayes
+
+# Equity risk premium over cash used in prior = r_f + beta * ERP. 5% is an assumption chosen as a
+# round, middle-of-the-road figure for long-run planning; it is not a measured current value.
+equity_risk_premium: 0.05
+# Conservative: no expected premium over cash is assumed for gold/commodities or crypto.
+commodity_premium: 0.0
+crypto_premium: 0.0
+
+# Standard deviation of the prior (how far the true long-run mean may plausibly be from it).
+# Smaller tau = more trust in the prior, less in the recent past.
+tau:
+  equity: 0.04
+  real_estate: 0.04
+  bond: 0.01
+  commodity: 0.03
+  crypto: 0.10
+tau_default: 0.04
+
+market_proxy: SPY
+
+# Yield-informed bond priors: the Treasury series of a roughly matching maturity (FRED H.15).
+# Credit spreads (LQD, HYG) and inflation compensation (TIP) are not added: stated as a limitation.
+bond_yield_series:
+  SGOV: DGS3MO
+  BIL: DGS3MO
+  SHY: DGS2
+  IEF: DGS10
+  TLT: DGS10
+  AGG: DGS10
+  BND: DGS10
+  TIP: DGS10
+  LQD: DGS10
+  HYG: DGS10
+# A yield older than this (calendar days before the window end) is not used.
+max_yield_age_days: 10

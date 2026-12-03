@@ -1,0 +1,14 @@
+# Quantara policy assumptions (CLAUDE.md rule 7). These thresholds are NOT industry standards;
+# they translate statistics into plain-language labels for non-expert investors.
+policy_id: market_labels
+version: 1.0.0
+label: Quantara policy assumption
+volatility_bands:   # annualised volatility of daily returns over the last year
+  - {max: 0.10, level: low, text: "Usually moves gently"}
+  - {max: 0.20, level: moderate, text: "Moves up and down a fair amount"}
+  - {max: 0.35, level: high, text: "Can swing sharply"}
+  - {max: null, level: very_high, text: "Extremely volatile; large daily swings are common"}
+min_history_sessions:
+  volatility: 252     # FINANCIAL_MODELS §1.4: one year before showing volatility
+  beta: 252
+  var: 252

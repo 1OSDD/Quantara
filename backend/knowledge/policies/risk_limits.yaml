@@ -1,0 +1,107 @@
+# Quantara policy assumptions (CLAUDE.md rule 7). These limits are NOT industry standards or
+# regulatory requirements. They turn portfolio statistics into plain-language risk insights and
+# can be changed by a knowledge engineer (a new version is then recorded).
+policy_id: risk_limits
+version: 1.3.0  # 1.3.0: commodity_max, growth_min, cash_max, look-through; 1.2.0: spread_min_risky_weight; 1.1.0: risk_aversion per profile
+label: Quantara policy assumption
+default_profile: balanced
+
+profiles:
+  # single_stock_max: one company; single_fund_max: one narrow (non-broad) fund;
+  # sector_max: one industry; crypto_max / equity_max: share in that asset class;
+  # cash_min: minimum cash cushion; vol_max: annualised volatility that fits the profile;
+  # risk_aversion: lambda in the mean-variance utility (docs/FINANCIAL_MODELS.md §8).
+  # commodity_max: gold and other commodities together; cash_max: largest cash share;
+  # growth_min: least share in growth assets (stocks, real estate, crypto) for the "best fit"
+  # and "best return for the risk" suggestions. Not applied to "lowest risk", which states the
+  # trade-off instead (1.3.0).
+  conservative:
+    label: Careful
+    text: Protecting what you have matters more than growth.
+    single_stock_max: 0.05
+    single_fund_max: 0.30
+    sector_max: 0.20
+    crypto_max: 0.0
+    equity_max: 0.35
+    cash_min: 0.10
+    vol_max: 0.08
+    risk_aversion: 10
+    commodity_max: 0.1
+    growth_min: 0.0
+    cash_max: 0.5
+  cautious:
+    label: Cautious
+    text: Some growth, with limited ups and downs.
+    single_stock_max: 0.08
+    single_fund_max: 0.40
+    sector_max: 0.25
+    crypto_max: 0.02
+    equity_max: 0.50
+    cash_min: 0.05
+    vol_max: 0.11
+    risk_aversion: 6
+    commodity_max: 0.1
+    growth_min: 0.2
+    cash_max: 0.4
+  balanced:
+    label: Balanced
+    text: A mix of growth and stability.
+    single_stock_max: 0.10
+    single_fund_max: 0.50
+    sector_max: 0.30
+    crypto_max: 0.05
+    equity_max: 0.70
+    cash_min: 0.03
+    vol_max: 0.15
+    risk_aversion: 4
+    commodity_max: 0.15
+    growth_min: 0.4
+    cash_max: 0.3
+  growth:
+    label: Growth
+    text: Growth first; you accept bigger swings along the way.
+    single_stock_max: 0.15
+    single_fund_max: 0.60
+    sector_max: 0.35
+    crypto_max: 0.10
+    equity_max: 0.90
+    cash_min: 0.0
+    vol_max: 0.20
+    risk_aversion: 2.5
+    commodity_max: 0.15
+    growth_min: 0.6
+    cash_max: 0.2
+  aggressive:
+    label: Adventurous
+    text: Maximum growth; you can live with large drops.
+    single_stock_max: 0.20
+    single_fund_max: 0.70
+    sector_max: 0.40
+    crypto_max: 0.20
+    equity_max: 1.0
+    cash_min: 0.0
+    vol_max: 0.30
+    risk_aversion: 1.5
+    commodity_max: 0.2
+    growth_min: 0.7
+    cash_max: 0.15
+
+general:
+  corr_pair_max: 0.85          # two holdings that move almost in lockstep
+  corr_pair_min_weight: 0.10   # ...and each is at least this big
+  effective_holdings_min: 5    # money effectively spread over fewer than 5 holdings
+  broad_weight_exempt: 0.5     # unless at least half is in broad-market funds
+  spread_min_risky_weight: 0.5 # ...and only when at least half is outside cash
+  diversification_ratio_min: 1.15
+  meta_min_weight: 0.05        # MR-DQ-01: data problems matter for holdings above 5%
+
+# Quantara classification of funds that already spread money across a whole market.
+broad_market_funds: [SPY, IVV, VOO, VTI, DIA, IWM, VEA, VWO, SCHD, AGG, BND]
+
+# Look-through (1.3.0): funds whose holdings Quantara has from a recorded source. S&P 500 trackers
+# use knowledge/reference/sp500.json (SPY daily holdings). Other equity funds (QQQ, VTI, VEA, ...)
+# have unknown contents here, so company and industry limits are checked on known exposure only
+# and the unknown share is reported, never assumed to be zero.
+look_through:
+  SP500: [SPY, IVV, VOO]
+  min_indirect_report: 0.005  # indirect exposure below 0.5% is not listed

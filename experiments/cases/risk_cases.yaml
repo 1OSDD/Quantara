@@ -1,0 +1,102 @@
+# EXP-05 labelled risk cases — SYNTHETIC evaluation set.
+#
+# What is synthetic: the portfolios are hypothetical and were written for this experiment.
+# What is real: every analytic the rules see (volatility, correlation, diversification) is computed
+# from the stored daily prices (Tiingo/Alpaca), 3-year lookback ending at the latest stored session.
+#
+# How the labels were made: written by hand BEFORE running the rule base, from the written criteria
+# below (the profile limits in knowledge/policies/risk_limits.yaml, "Quantara policy assumption") plus
+# ordinary financial judgement for the data-dependent criteria (e.g. "SPY and VOO move together",
+# "a 40% NVDA position is far too volatile for a careful investor"). The labeller was the
+# implementing agent; EVALUATION_PLAN.md asks for review by two team members — that review has NOT
+# happened (disclosed deviation). Labels near a threshold were avoided where possible; where a
+# data-dependent label is a judgement call it is marked `uncertain`.
+#
+# Label vocabulary (written criteria):
+#   conc    one company above the profile's single-stock limit, or one narrow (non broad-market)
+#           fund above the single-fund limit
+#   sector  one industry (stocks + sector funds) above the profile's sector limit
+#   corr    two holdings of at least 10% each that move almost in lockstep (daily correlation > 0.85)
+#   vol     annualised volatility above what suits the profile
+#   crypto  crypto share above the profile's crypto limit
+#   equity  stock share above the profile's stock limit
+#   cash    cash below the profile's minimum cushion
+#   div     money effectively spread over fewer than five holdings (unless at least half is in
+#           broad-market funds or less than half is invested), or holdings that barely diversify
+#           each other
+version: 1
+cases:
+  # ── Healthy portfolios (no finding expected) ─────────────────────────────────────────────
+  - {id: H1, profile: balanced, holdings: {SPY: 0.40, AGG: 0.30, VEA: 0.09, GLD: 0.10, CASH: 0.11}, expect: []}
+  - {id: H2, profile: conservative, holdings: {AGG: 0.25, SHY: 0.20, BIL: 0.15, IEF: 0.10, SPY: 0.10, TIP: 0.05, GLD: 0.05, CASH: 0.10}, expect: []}
+  - {id: H4, profile: cautious, holdings: {VTI: 0.30, VEA: 0.08, AGG: 0.30, SHY: 0.12, GLD: 0.10, CASH: 0.10}, expect: []}
+  - {id: H5, profile: aggressive, holdings: {VTI: 0.45, VEA: 0.09, QQQ: 0.09, IWM: 0.09, BTC/USD: 0.10, GLD: 0.10, AGG: 0.08}, expect: []}
+  - {id: H6, profile: growth, holdings: {VOO: 0.40, VEA: 0.09, VWO: 0.09, AGG: 0.20, GLD: 0.10, XLV: 0.07, CASH: 0.05}, expect: []}
+  - {id: H7, profile: balanced, holdings: {AAPL: 0.08, MSFT: 0.08, BRK.B: 0.08, VTI: 0.40, AGG: 0.26, GLD: 0.05, CASH: 0.05}, expect: []}
+  - {id: X4, profile: aggressive, holdings: {BTC/USD: 0.15, ETH/USD: 0.05, VTI: 0.50, QQQ: 0.10, VEA: 0.10, CASH: 0.10}, expect: []}
+
+  # ── Single-position concentration ────────────────────────────────────────────────────────
+  - {id: C1, profile: balanced, holdings: {NVDA: 0.15, SPY: 0.40, AGG: 0.35, CASH: 0.10}, expect: [conc]}
+  - {id: C2, profile: conservative, holdings: {AAPL: 0.10, AGG: 0.25, SHY: 0.20, BIL: 0.15, TIP: 0.10, GLD: 0.10, CASH: 0.10}, expect: [conc]}
+  - {id: C3, profile: growth, holdings: {TSLA: 0.20, VTI: 0.50, AGG: 0.20, CASH: 0.10}, expect: [conc]}
+  - {id: C4, profile: aggressive, holdings: {META: 0.25, VOO: 0.55, IEF: 0.10, CASH: 0.10}, expect: [conc]}
+  - {id: C5, profile: balanced, holdings: {AAPL: 0.15, MSFT: 0.12, SPY: 0.40, AGG: 0.28, CASH: 0.05}, expect: [conc]}
+  - {id: F1, profile: balanced, holdings: {QQQ: 0.60, AGG: 0.30, CASH: 0.10}, expect: [conc, div]}
+  - {id: F2, profile: conservative, holdings: {TLT: 0.35, SHY: 0.30, BIL: 0.25, CASH: 0.10}, expect: [conc, div]}
+  - {id: F4, profile: balanced, holdings: {GLD: 0.55, SPY: 0.35, CASH: 0.10}, expect: [conc, div]}
+
+  # ── Industry (sector) concentration, including look-through of sector funds ──────────────
+  - {id: S1, profile: balanced, holdings: {AAPL: 0.10, MSFT: 0.10, NVDA: 0.08, XLK: 0.09, SPY: 0.25, AGG: 0.30, CASH: 0.08}, expect: [sector]}
+  - {id: S2, profile: conservative, holdings: {XLV: 0.22, AGG: 0.25, SHY: 0.15, BIL: 0.10, TIP: 0.10, GLD: 0.08, CASH: 0.10}, expect: [sector]}
+  - {id: S3, profile: growth, holdings: {XLF: 0.25, BRK.B: 0.14, VTI: 0.40, AGG: 0.15, CASH: 0.06}, expect: [sector], uncertain: [corr]}
+  - {id: S4, profile: aggressive, holdings: {XLE: 0.45, VTI: 0.35, BTC/USD: 0.10, CASH: 0.10}, expect: [sector]}
+  - {id: F3, profile: growth, holdings: {XLK: 0.45, SPY: 0.35, AGG: 0.20}, expect: [sector, corr]}
+
+  # ── Holdings that move together ──────────────────────────────────────────────────────────
+  - {id: R1, profile: balanced, holdings: {SPY: 0.30, VOO: 0.30, AGG: 0.35, CASH: 0.05}, expect: [corr], uncertain: [div]}
+  - {id: R2, profile: growth, holdings: {QQQ: 0.35, XLK: 0.30, VTI: 0.25, CASH: 0.10}, expect: [corr, div]}
+  - {id: R3, profile: cautious, holdings: {IAU: 0.20, GLD: 0.20, AGG: 0.30, SHY: 0.20, CASH: 0.10}, expect: [corr, div]}
+  - {id: R4, profile: aggressive, holdings: {BTC/USD: 0.15, IBIT: 0.15, VTI: 0.70}, expect: [crypto], uncertain: [corr]}
+  - {id: F5, profile: aggressive, holdings: {IBIT: 0.30, QQQ: 0.40, VTI: 0.30}, expect: [crypto, corr]}
+
+  # ── Volatility above what suits the profile ──────────────────────────────────────────────
+  - {id: V1, profile: conservative, holdings: {SPY: 0.30, TLT: 0.30, GLD: 0.30, CASH: 0.10}, expect: [vol, div]}
+  - {id: V2, profile: balanced, holdings: {NVDA: 0.10, TSLA: 0.10, QQQ: 0.45, BTC/USD: 0.05, TLT: 0.30}, expect: [vol, div, cash]}
+  - {id: V3, profile: cautious, holdings: {QQQ: 0.40, IWM: 0.09, IBIT: 0.02, GLD: 0.39, CASH: 0.10}, expect: [vol, div]}
+
+  # ── Crypto above the profile limit ───────────────────────────────────────────────────────
+  - {id: X1, profile: balanced, holdings: {BTC/USD: 0.10, SPY: 0.50, AGG: 0.35, CASH: 0.05}, expect: [crypto]}
+  - {id: X2, profile: conservative, holdings: {ETH/USD: 0.02, AGG: 0.30, SHY: 0.20, TIP: 0.15, BIL: 0.13, GLD: 0.10, CASH: 0.10}, expect: [crypto]}
+  - {id: X3, profile: growth, holdings: {ETHA: 0.08, IBIT: 0.08, VTI: 0.50, VEA: 0.14, AGG: 0.10, CASH: 0.10}, expect: [crypto], uncertain: [corr]}
+
+  # ── Stock share above the profile limit ──────────────────────────────────────────────────
+  - {id: E1, profile: conservative, holdings: {SPY: 0.40, AGG: 0.40, CASH: 0.20}, expect: [equity]}
+  - {id: E2, profile: cautious, holdings: {VTI: 0.30, VEA: 0.15, VWO: 0.10, AGG: 0.35, CASH: 0.10}, expect: [equity], uncertain: [corr]}
+  - {id: E3, profile: balanced, holdings: {VTI: 0.60, VEA: 0.20, CASH: 0.20}, expect: [equity], uncertain: [corr]}
+
+  # ── Cash cushion below the profile minimum ───────────────────────────────────────────────
+  - {id: K1, profile: conservative, holdings: {AGG: 0.30, SHY: 0.20, TIP: 0.15, BIL: 0.15, IEF: 0.08, SPY: 0.07, CASH: 0.05}, expect: [cash]}
+  - {id: K2, profile: balanced, holdings: {SPY: 0.45, AGG: 0.35, VEA: 0.09, GLD: 0.10, CASH: 0.01}, expect: [cash]}
+  - {id: K3, profile: cautious, holdings: {VTI: 0.40, AGG: 0.40, GLD: 0.20}, expect: [cash]}
+
+  # ── Too few effective holdings ───────────────────────────────────────────────────────────
+  - {id: D1, profile: balanced, holdings: {GLD: 0.30, TLT: 0.30, XLU: 0.30, CASH: 0.10}, expect: [div]}
+  - {id: D2, profile: growth, holdings: {QQQ: 0.40, AMZN: 0.15, GOOGL: 0.15, AGG: 0.20, CASH: 0.10}, expect: [div]}
+
+  # ── Several problems at once ─────────────────────────────────────────────────────────────
+  - {id: M1, profile: balanced, holdings: {NVDA: 0.40, BTC/USD: 0.20, TSLA: 0.20, CASH: 0.20}, expect: [conc, crypto, vol, div, sector]}
+  - {id: M2, profile: conservative, holdings: {ETH/USD: 0.30, QQQ: 0.50, CASH: 0.20}, expect: [crypto, equity, conc, vol, div]}
+  - {id: M3, profile: cautious, holdings: {TSLA: 0.30, SPY: 0.30, AGG: 0.40}, expect: [conc, cash, vol, equity]}
+
+# ── Post-hoc review (written AFTER the first run, by the same labeller) ──────────────────────
+# The scores reported for EXP-05 use the labels above unchanged. This review explains each
+# disagreement; it does not alter the scores. Independence is weak (same person), so treat the
+# verdicts as the labeller's own error analysis, not as validation.
+post_hoc_review:
+  - {id: S4, extra: div, verdict: label_error, why: "XLE 45% + VTI 35% + two small holdings is under 3 effective holdings with only 35% in broad funds; the written criterion applies."}
+  - {id: F5, extra: div, verdict: label_error, why: "IBIT/QQQ/VTI is under 3 effective holdings with 30% in broad funds; the written criterion applies."}
+  - {id: F3, extra: div, verdict: label_error, why: "XLK and SPY overlap heavily, so the holdings barely diversify each other (diversification ratio below the policy minimum)."}
+  - {id: E3, extra: div, verdict: label_error_borderline, why: "US and developed-market stock funds diversify little day to day; the rule's ratio test is consistent with the written criterion, the labeller judged otherwise."}
+  - {id: X2, extra: corr, verdict: label_error_policy_question, why: "Two investment-grade bond funds (AGG with SHY/TIP) exceed 0.85 daily correlation. Correct by the criterion; whether lockstep bond funds should be flagged is a policy question for review."}
+  - {id: K1, extra: corr, verdict: label_error_policy_question, why: "Same pattern as X2."}
+  - {id: M3, extra: sector, verdict: label_error, why: "TSLA 30% is also 30% in Consumer Discretionary, above the cautious 25% industry limit."}

@@ -1,0 +1,252 @@
+{
+  "universe": [
+    "SPY",
+    "IWM",
+    "VEA",
+    "VWO",
+    "AGG",
+    "IEF",
+    "TLT",
+    "TIP",
+    "LQD",
+    "HYG",
+    "VNQ",
+    "GLD",
+    "DBC",
+    "CASH"
+  ],
+  "classes": {
+    "SPY": "equity",
+    "IWM": "equity",
+    "VEA": "equity",
+    "VWO": "equity",
+    "IEF": "bond",
+    "TLT": "bond",
+    "AGG": "bond",
+    "TIP": "bond",
+    "LQD": "bond",
+    "HYG": "bond",
+    "VNQ": "real_estate",
+    "GLD": "commodity",
+    "DBC": "commodity"
+  },
+  "period": [
+    "2019-01-04",
+    "2026-12-01"
+  ],
+  "estimation_window": 756,
+  "rebalance_rows": 21,
+  "cost_bps": 10.0,
+  "policy": {
+    "id": "estimation",
+    "version": "2.0.0"
+  },
+  "rate_series_coverage": {
+    "DGS3MO": [
+      "2015-01-02",
+      "2026-11-30"
+    ],
+    "DGS2": [
+      "2015-01-02",
+      "2026-11-30"
+    ],
+    "DGS10": [
+      "2015-01-02",
+      "2026-11-30"
+    ]
+  },
+  "results": {
+    "O2_H": {
+      "total_return": 0.6984383918291035,
+      "cagr": 0.0694880049809774,
+      "volatility": 0.12980564389435598,
+      "sharpe": 0.3609138967538609,
+      "sortino": 0.4955829070596134,
+      "max_drawdown": -0.23788195402882129,
+      "calmar": 0.2921112921939357,
+      "turnover": 11.071100984941571,
+      "costs": 0.022142201969883132,
+      "hit_rate": 0.5551082033215904,
+      "rebalances": 95,
+      "avg_max_weight": 0.5763564060887325,
+      "avg_commodity_weight": 0.4384962953029959,
+      "avg_cash_weight": 0.0,
+      "solver_fallbacks": 0
+    },
+    "O2_JS": {
+      "total_return": 0.6325608190600411,
+      "cagr": 0.06413571929913653,
+      "volatility": 0.09398615329534163,
+      "sharpe": 0.4022299493724112,
+      "sortino": 0.552467097998521,
+      "max_drawdown": -0.19449267975094764,
+      "calmar": 0.32975903967832515,
+      "turnover": 7.965195852474642,
+      "costs": 0.01593039170494928,
+      "hit_rate": 0.5445395067941621,
+      "rebalances": 95,
+      "avg_max_weight": 0.32313445760525117,
+      "avg_commodity_weight": 0.29740308647776637,
+      "avg_cash_weight": 0.017293233082706767,
+      "solver_fallbacks": 23
+    },
+    "O2_CP": {
+      "total_return": 1.2723492684850832,
+      "cagr": 0.10971057302141118,
+      "volatility": 0.12143604843739383,
+      "sharpe": 0.6811295790264328,
+      "sortino": 0.9823329917455876,
+      "max_drawdown": -0.21600737965143546,
+      "calmar": 0.5079019670459769,
+      "turnover": 7.7471630791015516,
+      "costs": 0.015494326158203094,
+      "hit_rate": 0.5530951182687468,
+      "rebalances": 95,
+      "avg_max_weight": 0.741814339774755,
+      "avg_commodity_weight": 0.03543369294082981,
+      "avg_cash_weight": 0.0,
+      "solver_fallbacks": 0
+    },
+    "O3_H": {
+      "total_return": 0.5189714841852022,
+      "cagr": 0.0544473851436329,
+      "volatility": 0.16995106600543217,
+      "sharpe": 0.22805816820267374,
+      "sortino": 0.3065562761048598,
+      "max_drawdown": -0.3060274770027097,
+      "calmar": 0.17791665531768833,
+      "turnover": 14.783155686115299,
+      "costs": 0.0295663113722306,
+      "hit_rate": 0.5500754906894816,
+      "rebalances": 95,
+      "avg_max_weight": 0.7138332133652083,
+      "avg_commodity_weight": 0.5116300230553754,
+      "avg_cash_weight": 0.026703012066625034,
+      "solver_fallbacks": 0
+    },
+    "O3_JS": {
+      "total_return": 0.47025154512938916,
+      "cagr": 0.050096806920392645,
+      "volatility": 0.0974607534381548,
+      "sharpe": 0.25523953810333644,
+      "sortino": 0.33694456144175666,
+      "max_drawdown": -0.2179760274237269,
+      "calmar": 0.22982713976619412,
+      "turnover": 9.475864413842375,
+      "costs": 0.01895172882768475,
+      "hit_rate": 0.6623049823855058,
+      "rebalances": 95,
+      "avg_max_weight": 0.5950536960175838,
+      "avg_commodity_weight": 0.1756552836654221,
+      "avg_cash_weight": 0.34116387715737,
+      "solver_fallbacks": 0
+    },
+    "O3_CP": {
+      "total_return": 0.8162882683167292,
+      "cagr": 0.07862614528266332,
+      "volatility": 0.10420640338013865,
+      "sharpe": 0.5025752892176055,
+      "sortino": 0.6844521489286141,
+      "max_drawdown": -0.24371404938099306,
+      "calmar": 0.32261638375943075,
+      "turnover": 6.520237098978001,
+      "costs": 0.013040474197955993,
+      "hit_rate": 0.5606441872169099,
+      "rebalances": 95,
+      "avg_max_weight": 0.6501344637834371,
+      "avg_commodity_weight": 0.0302478431722076,
+      "avg_cash_weight": 0.23948332491113905,
+      "solver_fallbacks": 0
+    }
+  },
+  "sharpe_diff_vs_historical_ci95": {
+    "O2_JS": [
+      -0.4073225627452507,
+      0.5122880294636447
+    ],
+    "O2_CP": [
+      -0.20401791236165434,
+      0.9590102155592657
+    ],
+    "O3_JS": [
+      -0.42729751337506244,
+      0.5362826552103855
+    ],
+    "O3_CP": [
+      -0.28868022703573865,
+      0.9596630637674955
+    ]
+  },
+  "forecast_accuracy_next_12m": {
+    "H": {
+      "decisions": 83,
+      "rmse": 0.1740532183304256,
+      "mean_error": -0.019553444486039198,
+      "rank_correlation_mean": 0.21104197007811462,
+      "rmse_by_asset": {
+        "SPY": 0.15589487330690432,
+        "IWM": 0.23636232732356785,
+        "VEA": 0.17970060992402914,
+        "VWO": 0.19074669016078408,
+        "AGG": 0.0876590373244487,
+        "IEF": 0.10631652160085721,
+        "TLT": 0.19857417505480351,
+        "TIP": 0.07781634533587023,
+        "LQD": 0.12155601236528434,
+        "HYG": 0.0839872398752776,
+        "VNQ": 0.1771086099329529,
+        "GLD": 0.20601284967725103,
+        "DBC": 0.2913227685766257
+      }
+    },
+    "JS": {
+      "decisions": 83,
+      "rmse": 0.16936173151334621,
+      "mean_error": -0.024505986153931174,
+      "rank_correlation_mean": 0.1435191314709387,
+      "rmse_by_asset": {
+        "SPY": 0.18621420960779833,
+        "IWM": 0.23545462160262587,
+        "VEA": 0.19271987102545798,
+        "VWO": 0.19848921132678576,
+        "AGG": 0.07369790937483552,
+        "IEF": 0.08814123334246275,
+        "TLT": 0.18821303270437453,
+        "TIP": 0.06364995017625329,
+        "LQD": 0.1122530009350602,
+        "HYG": 0.08511061428498072,
+        "VNQ": 0.17223827546524892,
+        "GLD": 0.2357325437322969,
+        "DBC": 0.2201692386081389
+      }
+    },
+    "CP": {
+      "decisions": 83,
+      "rmse": 0.1503119890952496,
+      "mean_error": -0.03030353965024549,
+      "rank_correlation_mean": 0.30451476234608765,
+      "rmse_by_asset": {
+        "SPY": 0.15067451792661612,
+        "IWM": 0.20590275838554792,
+        "VEA": 0.15835475616838043,
+        "VWO": 0.15715678886681433,
+        "AGG": 0.06142794776835246,
+        "IEF": 0.07632163864500917,
+        "TLT": 0.1528542050074513,
+        "TIP": 0.0576398541299981,
+        "LQD": 0.08564614514909251,
+        "HYG": 0.06562443686924914,
+        "VNQ": 0.1489335891683,
+        "GLD": 0.2121901232151784,
+        "DBC": 0.25241225044109117
+      }
+    }
+  },
+  "limitations": [
+    "The policy parameters (ERP 5%, tau, zero commodity premium) were set in November 2026, after the period tested; the test is out of sample for the estimates but not for the choice of those parameters.",
+    "Bond priors use the Treasury yield of a matching maturity; credit spreads (LQD, HYG) and inflation compensation (TIP) are not added.",
+    "One universe (13 ETFs + cash) and one window length; results may differ for single stocks or crypto.",
+    "Forecast accuracy compares with the next 12 months' realised mean, which is itself very noisy."
+  ],
+  "generated_at": "2026-12-02T18:19:29.515058+00:00"
+}

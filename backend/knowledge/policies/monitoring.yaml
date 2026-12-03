@@ -1,0 +1,22 @@
+# Quantara policy assumptions (CLAUDE.md rule 7) for the Monitoring Agent (INTELLIGENCE_DESIGN §2.3 MON).
+# Thresholds are NOT industry standards. The learning element may move each per-user threshold only
+# inside [min, max]: "not useful" feedback raises it (fewer alerts), "useful" lowers it. `max` is the
+# safety bound: learning can never make an alert less sensitive than that.
+policy_id: monitoring
+version: 1.0.0
+label: Quantara policy assumption
+lookback_sessions: 5          # "recent move" window for price alerts
+dedupe_days: 7                # an open alert of the same kind and subject is not raised again
+review_due_days: 90           # problem generator: suggest a what-if review after this long
+outcome_sessions: 20          # critic: outcome label computed this many sessions after an alert
+adverse_drawdown: 0.05        # critic: a later fall of at least 5% counts as a material adverse event
+learning_rate: 0.10           # alpha: relative step per evaluated feedback signal
+thresholds:
+  price_move:                 # absolute move of one holding over lookback_sessions
+    default: 0.10
+    min: 0.05
+    max: 0.30
+  risk_band:                  # portfolio volatility / profile vol_max that triggers an alert
+    default: 1.00
+    min: 1.00                 # alert as soon as the profile's swing limit is exceeded
+    max: 1.30

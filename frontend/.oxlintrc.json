@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "jsx-a11y", "import"],
+  "categories": { "correctness": "error", "suspicious": "warn" },
+  "rules": {
+    "react/only-export-components": "off",
+    "react/react-in-jsx-scope": "off",
+    "import/no-unassigned-import": "off",
+    "jsx-a11y/no-noninteractive-tabindex": "off"
+  },
+  "ignorePatterns": ["src/routeTree.gen.ts", "src/lib/api/schema.d.ts", "dist"]
+}

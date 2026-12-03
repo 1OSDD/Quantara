@@ -1,0 +1,178 @@
+[project]
+name = "quantara"
+version = "0.1.0"
+description = "Quantara: a hybrid agentic intelligent decision support system for investment research (ICS 487)."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"   # ADR-023 (pinned; 3.14 compatibility tracked separately)
+license = { text = "Proprietary (academic project)" }
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "pydantic>=2.9",
+  "pydantic-settings>=2.6",
+  "sqlalchemy>=2.0.36",
+  "alembic>=1.14",
+  "psycopg[binary]>=3.2",
+  "argon2-cffi>=23.1",
+  "structlog>=24.4",
+  "apscheduler>=3.10,<4",
+  "exchange-calendars>=4.5",
+  "pandas>=2.2",
+  "numpy>=2.1",
+  "httpx>=0.27",
+  "scipy>=1.14",
+  "cvxpy>=1.6",
+  "clarabel>=0.9",
+  "scikit-learn>=1.5",
+  "pyyaml>=6.0",
+]
+
+[project.scripts]
+quantara = "quantara.cli:main"
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3",
+  "pytest-cov>=6.0",
+  "hypothesis>=6.115",
+  "ruff>=0.8",
+  "mypy>=1.13",
+  "import-linter>=2.1",
+  "pip-audit>=2.7",
+  "types-pyyaml>=6.0.12.20261122",
+]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/quantara"]
+
+# ── Ruff ──────────────────────────────────────────────────────────────
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "SIM", "RUF", "PL", "N", "DTZ", "T20", "PT"]
+ignore = [
+  "PLR0913",  # many-argument functions are acceptable for explicit engine inputs
+  "PLR2004",  # magic values are fine in tests and policy checks with named context
+  "S101",     # assert is used in tests
+]
+
+# Mathematical notation in formulas and docstrings (minus sign, sigma, rho, en dash).
+allowed-confusables = ["−", "σ", "ρ", "–", "α"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "PLR2004", "S608", "PLC0415"]
+"src/quantara/cli.py" = ["PLC0415"]  # lazy imports keep the CLI fast
+"src/quantara/universe/catalog.py" = ["E501"]  # one catalogue entry per line reads best
+# Plain-language investor messages read best unbroken.
+"src/quantara/agents/review.py" = ["E501"]
+"src/quantara/copilot/service.py" = ["E501"]
+"src/quantara/copilot/tools.py" = ["E501"]
+"src/quantara/copilot/guided.py" = ["E501"]
+"src/quantara/copilot/prompts.py" = ["E501"]
+"src/quantara/copilot/blocks.py" = ["E501"]  # one renderer row per line
+"src/quantara/copilot/grounding.py" = ["E501"]  # long regular expressions
+"src/quantara/monitoring/service.py" = ["E501", "PLR0917"]
+"migrations/**" = ["E501"]
+
+# ── Mypy ──────────────────────────────────────────────────────────────
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
+packages = ["quantara"]
+warn_unreachable = true
+
+[[tool.mypy.overrides]]
+module = ["exchange_calendars.*", "apscheduler.*", "pandas.*", "scipy.*", "sklearn.*", "cvxpy.*"]
+ignore_missing_imports = true
+
+# ── Pytest ────────────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = [
+  "db: needs the PostgreSQL test database (QUANTARA_TEST_DATABASE_URL)",
+]
+filterwarnings = ["error::DeprecationWarning:quantara.*"]
+
+[tool.coverage.run]
+source = ["quantara"]
+branch = true
+
+# ── Import boundaries (docs/ARCHITECTURE.md §4) ───────────────────────
+[tool.importlinter]
+root_package = "quantara"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Pure engines do no I/O: no data/api/db/network imports (CLAUDE.md rule 4)"
+type = "forbidden"
+source_modules = [
+  "quantara.analytics",
+  "quantara.optimization",
+  "quantara.csp",
+  "quantara.scenarios",
+  "quantara.backtest",
+  "quantara.knowledge.engine",
+]
+forbidden_modules = [
+  "quantara.data",
+  "quantara.api",
+  "quantara.governance",
+  "quantara.core.db",
+  "quantara.core.runtime",
+  "sqlalchemy",
+  "psycopg",
+  "httpx",
+  "fastapi",
+]
+
+[[tool.importlinter.contracts]]
+name = "core depends on nothing else in quantara"
+type = "forbidden"
+source_modules = ["quantara.core"]
+forbidden_modules = [
+  "quantara.data", "quantara.universe", "quantara.analytics", "quantara.optimization",
+  "quantara.csp", "quantara.scenarios", "quantara.backtest", "quantara.knowledge",
+  "quantara.cbr", "quantara.agents", "quantara.copilot", "quantara.governance",
+  "quantara.portfolio", "quantara.monitoring", "quantara.api",
+]
+
+[[tool.importlinter.contracts]]
+name = "governance depends only on core"
+type = "forbidden"
+source_modules = ["quantara.governance"]
+forbidden_modules = [
+  "quantara.data", "quantara.universe", "quantara.analytics", "quantara.optimization",
+  "quantara.csp", "quantara.scenarios", "quantara.backtest", "quantara.knowledge",
+  "quantara.cbr", "quantara.agents", "quantara.copilot", "quantara.portfolio",
+  "quantara.monitoring", "quantara.api",
+]
+
+[[tool.importlinter.contracts]]
+name = "data depends only on core"
+type = "forbidden"
+source_modules = ["quantara.data"]
+forbidden_modules = [
+  "quantara.universe", "quantara.analytics", "quantara.optimization", "quantara.csp",
+  "quantara.scenarios", "quantara.backtest", "quantara.knowledge", "quantara.cbr",
+  "quantara.agents", "quantara.copilot", "quantara.governance", "quantara.portfolio",
+  "quantara.monitoring", "quantara.api",
+]
+
+[[tool.importlinter.contracts]]
+name = "Only the api layer may import FastAPI"
+type = "forbidden"
+source_modules = [
+  "quantara.core", "quantara.data", "quantara.governance", "quantara.universe",
+  "quantara.agents", "quantara.portfolio",
+]
+forbidden_modules = ["fastapi", "starlette"]

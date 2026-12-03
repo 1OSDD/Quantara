@@ -1,0 +1,54 @@
+[
+  {
+    "objectID": 361766,
+    "title": "A yacht and three warships in a storm",
+    "artistDisplayName": "Wenceslaus Hollar",
+    "objectDate": "1665",
+    "medium": "Etching; first state of two",
+    "creditLine": "Gift of Harry G. Friedman, 1962",
+    "objectURL": "https://www.metmuseum.org/art/collection/search/361766",
+    "isPublicDomain": true,
+    "file": "storm.jpg",
+    "used_as": "storm.webp",
+    "treatment": "cropped, resized, recoloured to blue ink with transparency"
+  },
+  {
+    "objectID": 397857,
+    "title": "Ionic Capital",
+    "artistDisplayName": "Monogrammist G.A. with the Caltrop",
+    "objectDate": "ca. 1530–40",
+    "medium": "Engraving",
+    "creditLine": "Bequest of Phyllis Massar, 2011",
+    "objectURL": "https://www.metmuseum.org/art/collection/search/397857",
+    "isPublicDomain": true,
+    "file": "ionic.jpg",
+    "used_as": "ionic.webp",
+    "treatment": "cropped, resized, recoloured to blue ink with transparency"
+  },
+  {
+    "objectID": 403169,
+    "title": "Map of Greece, from \"Speculum Romanae Magnificentiae\"",
+    "artistDisplayName": "Sebastiano di Re",
+    "objectDate": "mid-16th century",
+    "medium": "Engraving",
+    "creditLine": "Harris Brisbane Dick Fund, 1941",
+    "objectURL": "https://www.metmuseum.org/art/collection/search/403169",
+    "isPublicDomain": true,
+    "file": "map.jpg",
+    "used_as": "map.webp",
+    "treatment": "cropped, resized, recoloured to blue ink with transparency"
+  },
+  {
+    "objectID": 363420,
+    "title": "The Forum Romanum, or Campo Vaccino, from the Capitol, with the Arch of Septimius in the foreground left, Temple of Vespian right, and the Colosseum in the distance (Veduta di Campo Vaccino)",
+    "artistDisplayName": "Giovanni Battista Piranesi",
+    "objectDate": "ca. 1775",
+    "medium": "Etching",
+    "creditLine": "Gift of Edward W. Root, Elihu Root Jr. and Mrs. Ulysses S. Grant III, 1937",
+    "objectURL": "https://www.metmuseum.org/art/collection/search/363420",
+    "isPublicDomain": true,
+    "file": "forum.jpg",
+    "used_as": "forum.webp",
+    "treatment": "cropped, resized, recoloured to blue ink with transparency"
+  }
+]

@@ -1,0 +1,1657 @@
+{
+  "synthetic": true,
+  "labels_note": "Hand-labelled synthetic portfolios; labels written before running the rules by the implementing agent; two-member review not done (deviation).",
+  "lookback": "3Y",
+  "cases": 42,
+  "rules": {
+    "micro": {
+      "tp": 57,
+      "fp": 8,
+      "fn": 0,
+      "precision": 0.8769230769230769,
+      "recall": 1.0,
+      "f1": 0.9344262295081968
+    },
+    "per_label": {
+      "conc": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "sector": {
+        "tp": 6,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571428571428571
+      },
+      "corr": {
+        "tp": 5,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.7142857142857143,
+        "recall": 1.0,
+        "f1": 0.8333333333333333
+      },
+      "vol": {
+        "tp": 6,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "crypto": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "equity": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cash": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "div": {
+        "tp": 12,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571428571428571
+      }
+    },
+    "exact_case_match": 34,
+    "cases": 42
+  },
+  "naive": {
+    "micro": {
+      "tp": 25,
+      "fp": 2,
+      "fn": 32,
+      "precision": 0.9259259259259259,
+      "recall": 0.43859649122807015,
+      "f1": 0.5952380952380952
+    },
+    "per_label": {
+      "conc": {
+        "tp": 11,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.8461538461538461,
+        "recall": 1.0,
+        "f1": 0.9166666666666666
+      },
+      "sector": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+      },
+      "corr": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 5,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+      },
+      "vol": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 6,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+      },
+      "crypto": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "equity": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "cash": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.4,
+        "f1": 0.5714285714285715
+      },
+      "div": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 12,
+        "precision": null,
+        "recall": 0.0,
+        "f1": null
+      }
+    },
+    "exact_case_match": 19,
+    "cases": 42
+  },
+  "explanation_completeness": 1.0,
+  "hybrid": {
+    "cases_with_findings": 35,
+    "optimal": 35,
+    "not_solved": [],
+    "finding_resolution_rate": 0.7761194029850746,
+    "cases_fully_resolved": 6,
+    "cases_with_new_findings": 16,
+    "new_findings": {
+      "div": 16
+    },
+    "remaining_findings": {
+      "div": 29,
+      "corr": 2
+    }
+  },
+  "rule_disagreements": [
+    {
+      "id": "C5",
+      "missed": [],
+      "extra": [
+        "sector"
+      ]
+    },
+    {
+      "id": "S4",
+      "missed": [],
+      "extra": [
+        "div"
+      ]
+    },
+    {
+      "id": "F3",
+      "missed": [],
+      "extra": [
+        "div"
+      ]
+    },
+    {
+      "id": "F5",
+      "missed": [],
+      "extra": [
+        "div"
+      ]
+    },
+    {
+      "id": "X2",
+      "missed": [],
+      "extra": [
+        "corr"
+      ]
+    },
+    {
+      "id": "E3",
+      "missed": [],
+      "extra": [
+        "div"
+      ]
+    },
+    {
+      "id": "K1",
+      "missed": [],
+      "extra": [
+        "corr"
+      ]
+    },
+    {
+      "id": "M3",
+      "missed": [],
+      "extra": [
+        "sector"
+      ]
+    }
+  ],
+  "uncertain_labels": [
+    {
+      "id": "S3",
+      "label": "corr",
+      "fired": false
+    },
+    {
+      "id": "R1",
+      "label": "div",
+      "fired": true
+    },
+    {
+      "id": "R4",
+      "label": "corr",
+      "fired": true
+    },
+    {
+      "id": "X3",
+      "label": "corr",
+      "fired": false
+    },
+    {
+      "id": "E2",
+      "label": "corr",
+      "fired": false
+    },
+    {
+      "id": "E3",
+      "label": "corr",
+      "fired": false
+    }
+  ],
+  "rows": [
+    {
+      "id": "H1",
+      "profile": "balanced",
+      "expect": [],
+      "uncertain": [],
+      "rules": [],
+      "fired": [],
+      "naive": [],
+      "explanation_complete": null,
+      "volatility": 0.08929031650820832,
+      "data_notes": [
+        "RSK-DQ-005"
+      ]
+    },
+    {
+      "id": "H2",
+      "profile": "conservative",
+      "expect": [],
+      "uncertain": [],
+      "rules": [],
+      "fired": [],
+      "naive": [],
+      "explanation_complete": null,
+      "volatility": 0.034323622487491094,
+      "data_notes": []
+    },
+    {
+      "id": "H4",
+      "profile": "cautious",
+      "expect": [],
+      "uncertain": [],
+      "rules": [],
+      "fired": [],
+      "naive": [],
+      "explanation_complete": null,
+      "volatility": 0.07447581849042548,
+      "data_notes": [
+        "RSK-DQ-005"
+      ]
+    },
+    {
+      "id": "H5",
+      "profile": "aggressive",
+      "expect": [],
+      "uncertain": [],
+      "rules": [],
+      "fired": [],
+      "naive": [],
+      "explanation_complete": null,
+      "volatility": 0.1541994684179693,
+      "data_notes": [
+        "RSK-DQ-005"
+      ]
+    },
+    {
+      "id": "H6",
+      "profile": "growth",
+      "expect": [],
+      "uncertain": [],
+      "rules": [],
+      "fired": [],
+      "naive": [],
+      "explanation_complete": null,
+      "volatility": 0.10405257316869525,
+      "data_notes": [
+        "RSK-DQ-005"
+      ]
+    },
+    {
+      "id": "H7",
+      "profile": "balanced",
+      "expect": [],
+      "uncertain": [],
+      "rules": [],
+      "fired": [],
+      "naive": [],
+      "explanation_complete": null,
+      "volatility": 0.10345198610493696,
+      "data_notes": [
+        "RSK-DQ-005"
+      ]
+    },
+    {
+      "id": "X4",
+      "profile": "aggressive",
+      "expect": [],
+      "uncertain": [],
+      "rules": [],
+      "fired": [],
+      "naive": [],
+      "explanation_complete": null,
+      "volatility": 0.18183845175009386,
+      "data_notes": [
+        "RSK-DQ-005"
+      ]
+    },
+    {
+      "id": "C1",
+      "profile": "balanced",
+      "expect": [
+        "conc"
+      ],
+      "uncertain": [],
+      "rules": [
+        "conc"
+      ],
+      "fired": [
+        "RSK-CONC-001"
+      ],
+      "naive": [
+        "conc"
+      ],
+      "explanation_complete": 1.0,
+      "volatility": 0.13181364600000575,
+      "data_notes": [],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "conc"
+        ],
+        "new": [
+          "div"
+        ],
+        "turnover": 0.36357805537388094
+      }
+    },
+    {
+      "id": "C2",
+      "profile": "conservative",
+      "expect": [
+        "conc"
+      ],
+      "uncertain": [],
+      "rules": [
+        "conc"
+      ],
+      "fired": [
+        "RSK-CONC-001"
+      ],
+      "naive": [
+        "conc"
+      ],
+      "explanation_complete": 1.0,
+      "volatility": 0.04470793546473224,
+      "data_notes": [],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "conc"
+        ],
+        "new": [
+          "div"
+        ],
+        "turnover": 0.4095091537858734
+      }
+    },
+    {
+      "id": "C3",
+      "profile": "growth",
+      "expect": [
+        "conc"
+      ],
+      "uncertain": [],
+      "rules": [
+        "conc"
+      ],
+      "fired": [
+        "RSK-CONC-001"
+      ],
+      "naive": [
+        "conc"
+      ],
+      "explanation_complete": 1.0,
+      "volatility": 0.17938891442230184,
+      "data_notes": [
+        "RSK-DQ-005"
+      ],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "conc"
+        ],
+        "new": [
+          "div"
+        ],
+        "turnover": 0.39999994615717166
+      }
+    },
+    {
+      "id": "C4",
+      "profile": "aggressive",
+      "expect": [
+        "conc"
+      ],
+      "uncertain": [],
+      "rules": [
+        "conc"
+      ],
+      "fired": [
+        "RSK-CONC-001"
+      ],
+      "naive": [
+        "conc"
+      ],
+      "explanation_complete": 1.0,
+      "volatility": 0.16318939269034888,
+      "data_notes": [],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "conc"
+        ],
+        "new": [
+          "div"
+        ],
+        "turnover": 0.4490486709230124
+      }
+    },
+    {
+      "id": "C5",
+      "profile": "balanced",
+      "expect": [
+        "conc"
+      ],
+      "uncertain": [],
+      "rules": [
+        "conc",
+        "sector"
+      ],
+      "fired": [
+        "RSK-CONC-001",
+        "RSK-CONC-001",
+        "RSK-CONC-003"
+      ],
+      "naive": [
+        "conc"
+      ],
+      "explanation_complete": 1.0,
+      "volatility": 0.11688418915051071,
+      "data_notes": [],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "conc",
+          "sector"
+        ],
+        "new": [
+          "div"
+        ],
+        "turnover": 0.4158988608934112
+      }
+    },
+    {
+      "id": "F1",
+      "profile": "balanced",
+      "expect": [
+        "conc",
+        "div"
+      ],
+      "uncertain": [],
+      "rules": [
+        "conc",
+        "div"
+      ],
+      "fired": [
+        "RSK-CONC-002",
+        "RSK-CONC-004",
+        "RSK-DIV-001"
+      ],
+      "naive": [
+        "conc"
+      ],
+      "explanation_complete": 1.0,
+      "volatility": 0.13335404362367706,
+      "data_notes": [
+        "RSK-DQ-005"
+      ],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "conc"
+        ],
+        "new": [],
+        "turnover": 0.19999865497712682
+      }
+    },
+    {
+      "id": "F2",
+      "profile": "conservative",
+      "expect": [
+        "conc",
+        "div"
+      ],
+      "uncertain": [],
+      "rules": [
+        "conc",
+        "div"
+      ],
+      "fired": [
+        "RSK-CONC-002",
+        "RSK-CONC-004",
+        "RSK-DIV-001"
+      ],
+      "naive": [
+        "conc"
+      ],
+      "explanation_complete": 1.0,
+      "volatility": 0.046925011384369004,
+      "data_notes": [],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "conc"
+        ],
+        "new": [],
+        "turnover": 0.4499999995762691
+      }
+    },
+    {
+      "id": "F4",
+      "profile": "balanced",
+      "expect": [
+        "conc",
+        "div"
+      ],
+      "uncertain": [],
+      "rules": [
+        "conc",
+        "div"
+      ],
+      "fired": [
+        "RSK-AC-003",
+        "RSK-CONC-002",
+        "RSK-CONC-004",
+        "RSK-FIT-004"
+      ],
+      "naive": [
+        "conc"
+      ],
+      "explanation_complete": 1.0,
+      "volatility": 0.145766180111864,
+      "data_notes": [],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "conc"
+        ],
+        "new": [],
+        "turnover": 0.5496330882925473
+      }
+    },
+    {
+      "id": "S1",
+      "profile": "balanced",
+      "expect": [
+        "sector"
+      ],
+      "uncertain": [],
+      "rules": [
+        "sector"
+      ],
+      "fired": [
+        "RSK-CONC-005",
+        "RSK-CONC-005",
+        "RSK-CONC-003"
+      ],
+      "naive": [],
+      "explanation_complete": 1.0,
+      "volatility": 0.13142983538500944,
+      "data_notes": [
+        "RSK-DQ-005"
+      ],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "sector"
+        ],
+        "new": [
+          "div"
+        ],
+        "turnover": 0.5341442167450716
+      }
+    },
+    {
+      "id": "S2",
+      "profile": "conservative",
+      "expect": [
+        "sector"
+      ],
+      "uncertain": [],
+      "rules": [
+        "sector"
+      ],
+      "fired": [
+        "RSK-CONC-003"
+      ],
+      "naive": [],
+      "explanation_complete": 1.0,
+      "volatility": 0.04894819176486521,
+      "data_notes": [
+        "RSK-DQ-005"
+      ],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "sector"
+        ],
+        "new": [
+          "div"
+        ],
+        "turnover": 0.5370960953694672
+      }
+    },
+    {
+      "id": "S3",
+      "profile": "growth",
+      "expect": [
+        "sector"
+      ],
+      "uncertain": [
+        "corr"
+      ],
+      "rules": [
+        "sector"
+      ],
+      "fired": [
+        "RSK-CONC-003"
+      ],
+      "naive": [],
+      "explanation_complete": 1.0,
+      "volatility": 0.11294190744638852,
+      "data_notes": [
+        "RSK-DQ-005"
+      ],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "sector"
+        ],
+        "new": [
+          "div"
+        ],
+        "turnover": 0.3938375893746352
+      }
+    },
+    {
+      "id": "S4",
+      "profile": "aggressive",
+      "expect": [
+        "sector"
+      ],
+      "uncertain": [],
+      "rules": [
+        "div",
+        "sector"
+      ],
+      "fired": [
+        "RSK-CONC-003",
+        "RSK-CONC-004"
+      ],
+      "naive": [],
+      "explanation_complete": 1.0,
+      "volatility": 0.14746686922929936,
+      "data_notes": [
+        "RSK-DQ-005"
+      ],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [],
+        "resolved": [
+          "div",
+          "sector"
+        ],
+        "new": [],
+        "turnover": 0.6499998347399192
+      }
+    },
+    {
+      "id": "F3",
+      "profile": "growth",
+      "expect": [
+        "corr",
+        "sector"
+      ],
+      "uncertain": [],
+      "rules": [
+        "corr",
+        "div",
+        "sector"
+      ],
+      "fired": [
+        "RSK-CONC-003",
+        "RSK-CORR-001",
+        "RSK-DIV-001"
+      ],
+      "naive": [],
+      "explanation_complete": 1.0,
+      "volatility": 0.17516447607702465,
+      "data_notes": [
+        "RSK-DQ-005"
+      ],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "corr",
+          "sector"
+        ],
+        "new": [],
+        "turnover": 0.5500002079745243
+      }
+    },
+    {
+      "id": "R1",
+      "profile": "balanced",
+      "expect": [
+        "corr"
+      ],
+      "uncertain": [
+        "div"
+      ],
+      "rules": [
+        "corr",
+        "div"
+      ],
+      "fired": [
+        "RSK-CORR-001",
+        "RSK-DIV-001"
+      ],
+      "naive": [],
+      "explanation_complete": 1.0,
+      "volatility": 0.09857089604348475,
+      "data_notes": [],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "corr",
+          "div"
+        ],
+        "resolved": [],
+        "new": [],
+        "turnover": 0.3937484003733241
+      }
+    },
+    {
+      "id": "R2",
+      "profile": "growth",
+      "expect": [
+        "corr",
+        "div"
+      ],
+      "uncertain": [],
+      "rules": [
+        "corr",
+        "div"
+      ],
+      "fired": [
+        "RSK-CONC-004",
+        "RSK-CORR-001",
+        "RSK-CORR-001",
+        "RSK-DIV-001"
+      ],
+      "naive": [],
+      "explanation_complete": 1.0,
+      "volatility": 0.194231497788098,
+      "data_notes": [
+        "RSK-DQ-005"
+      ],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [],
+        "resolved": [
+          "corr",
+          "div"
+        ],
+        "new": [],
+        "turnover": 0.6499999999999999
+      }
+    },
+    {
+      "id": "R3",
+      "profile": "cautious",
+      "expect": [
+        "corr",
+        "div"
+      ],
+      "uncertain": [],
+      "rules": [
+        "corr",
+        "div"
+      ],
+      "fired": [
+        "RSK-AC-003",
+        "RSK-CONC-004",
+        "RSK-CORR-001",
+        "RSK-DIV-001",
+        "RSK-FIT-004"
+      ],
+      "naive": [],
+      "explanation_complete": 1.0,
+      "volatility": 0.09441304301626872,
+      "data_notes": [],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "corr"
+        ],
+        "new": [],
+        "turnover": 0.3843138248722916
+      }
+    },
+    {
+      "id": "R4",
+      "profile": "aggressive",
+      "expect": [
+        "crypto"
+      ],
+      "uncertain": [
+        "corr"
+      ],
+      "rules": [
+        "corr",
+        "crypto"
+      ],
+      "fired": [
+        "RSK-FIT-002",
+        "RSK-CORR-001"
+      ],
+      "naive": [
+        "crypto"
+      ],
+      "explanation_complete": 1.0,
+      "volatility": 0.21577056149685234,
+      "data_notes": [
+        "RSK-DQ-005"
+      ],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [],
+        "resolved": [
+          "corr",
+          "crypto"
+        ],
+        "new": [],
+        "turnover": 0.30000000000000004
+      }
+    },
+    {
+      "id": "F5",
+      "profile": "aggressive",
+      "expect": [
+        "corr",
+        "crypto"
+      ],
+      "uncertain": [],
+      "rules": [
+        "corr",
+        "crypto",
+        "div"
+      ],
+      "fired": [
+        "RSK-FIT-002",
+        "RSK-CONC-004",
+        "RSK-CORR-001"
+      ],
+      "naive": [
+        "crypto"
+      ],
+      "explanation_complete": 1.0,
+      "volatility": 0.2383857039123496,
+      "data_notes": [
+        "RSK-DQ-005"
+      ],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "corr",
+          "div"
+        ],
+        "resolved": [
+          "crypto"
+        ],
+        "new": [],
+        "turnover": 0.560542620125329
+      }
+    },
+    {
+      "id": "V1",
+      "profile": "conservative",
+      "expect": [
+        "div",
+        "vol"
+      ],
+      "uncertain": [],
+      "rules": [
+        "div",
+        "vol"
+      ],
+      "fired": [
+        "RSK-FIT-001",
+        "RSK-AC-003",
+        "RSK-CONC-004"
+      ],
+      "naive": [],
+      "explanation_complete": 1.0,
+      "volatility": 0.10290236976928296,
+      "data_notes": [],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "vol"
+        ],
+        "new": [],
+        "turnover": 0.43841153449954273
+      }
+    },
+    {
+      "id": "V2",
+      "profile": "balanced",
+      "expect": [
+        "cash",
+        "div",
+        "vol"
+      ],
+      "uncertain": [],
+      "rules": [
+        "cash",
+        "div",
+        "vol"
+      ],
+      "fired": [
+        "RSK-FIT-001",
+        "RSK-CONC-004",
+        "RSK-FIT-003"
+      ],
+      "naive": [],
+      "explanation_complete": 1.0,
+      "volatility": 0.19695347841405816,
+      "data_notes": [
+        "RSK-DQ-005"
+      ],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "cash",
+          "vol"
+        ],
+        "new": [],
+        "turnover": 0.30000003516303486
+      }
+    },
+    {
+      "id": "V3",
+      "profile": "cautious",
+      "expect": [
+        "div",
+        "vol"
+      ],
+      "uncertain": [],
+      "rules": [
+        "div",
+        "vol"
+      ],
+      "fired": [
+        "RSK-FIT-001",
+        "RSK-AC-003",
+        "RSK-CONC-004"
+      ],
+      "naive": [],
+      "explanation_complete": 1.0,
+      "volatility": 0.15546371243844576,
+      "data_notes": [
+        "RSK-DQ-005"
+      ],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "vol"
+        ],
+        "new": [],
+        "turnover": 0.41535237537412517
+      }
+    },
+    {
+      "id": "X1",
+      "profile": "balanced",
+      "expect": [
+        "crypto"
+      ],
+      "uncertain": [],
+      "rules": [
+        "crypto"
+      ],
+      "fired": [
+        "RSK-FIT-002"
+      ],
+      "naive": [
+        "crypto"
+      ],
+      "explanation_complete": 1.0,
+      "volatility": 0.1109331019193374,
+      "data_notes": [],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "crypto"
+        ],
+        "new": [
+          "div"
+        ],
+        "turnover": 0.3055748722130813
+      }
+    },
+    {
+      "id": "X2",
+      "profile": "conservative",
+      "expect": [
+        "crypto"
+      ],
+      "uncertain": [],
+      "rules": [
+        "corr",
+        "crypto"
+      ],
+      "fired": [
+        "RSK-FIT-002",
+        "RSK-CORR-001"
+      ],
+      "naive": [
+        "crypto"
+      ],
+      "explanation_complete": 1.0,
+      "volatility": 0.0400175918561671,
+      "data_notes": [],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "corr",
+          "crypto"
+        ],
+        "new": [
+          "div"
+        ],
+        "turnover": 0.4149596689976509
+      }
+    },
+    {
+      "id": "X3",
+      "profile": "growth",
+      "expect": [
+        "crypto"
+      ],
+      "uncertain": [
+        "corr"
+      ],
+      "rules": [
+        "crypto"
+      ],
+      "fired": [
+        "RSK-FIT-002"
+      ],
+      "naive": [
+        "crypto"
+      ],
+      "explanation_complete": 1.0,
+      "volatility": 0.17107220511144003,
+      "data_notes": [
+        "RSK-DQ-005"
+      ],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "crypto"
+        ],
+        "new": [
+          "div"
+        ],
+        "turnover": 0.2599991293977109
+      }
+    },
+    {
+      "id": "E1",
+      "profile": "conservative",
+      "expect": [
+        "equity"
+      ],
+      "uncertain": [],
+      "rules": [
+        "equity"
+      ],
+      "fired": [
+        "RSK-AC-002"
+      ],
+      "naive": [
+        "conc",
+        "equity"
+      ],
+      "explanation_complete": 1.0,
+      "volatility": 0.06966347278552426,
+      "data_notes": [],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [],
+        "resolved": [
+          "equity"
+        ],
+        "new": [],
+        "turnover": 0.2999998580382952
+      }
+    },
+    {
+      "id": "E2",
+      "profile": "cautious",
+      "expect": [
+        "equity"
+      ],
+      "uncertain": [
+        "corr"
+      ],
+      "rules": [
+        "equity"
+      ],
+      "fired": [
+        "RSK-AC-002"
+      ],
+      "naive": [
+        "equity"
+      ],
+      "explanation_complete": 1.0,
+      "volatility": 0.08921813642083866,
+      "data_notes": [
+        "RSK-DQ-005"
+      ],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "equity"
+        ],
+        "new": [
+          "div"
+        ],
+        "turnover": 0.4016977063074734
+      }
+    },
+    {
+      "id": "E3",
+      "profile": "balanced",
+      "expect": [
+        "equity"
+      ],
+      "uncertain": [
+        "corr"
+      ],
+      "rules": [
+        "div",
+        "equity"
+      ],
+      "fired": [
+        "RSK-AC-002",
+        "RSK-DIV-001"
+      ],
+      "naive": [
+        "conc",
+        "equity"
+      ],
+      "explanation_complete": 1.0,
+      "volatility": 0.1235135147406815,
+      "data_notes": [
+        "RSK-DQ-005"
+      ],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "equity"
+        ],
+        "new": [],
+        "turnover": 0.10499999761462028
+      }
+    },
+    {
+      "id": "K1",
+      "profile": "conservative",
+      "expect": [
+        "cash"
+      ],
+      "uncertain": [],
+      "rules": [
+        "cash",
+        "corr"
+      ],
+      "fired": [
+        "RSK-CORR-001",
+        "RSK-FIT-003"
+      ],
+      "naive": [
+        "cash"
+      ],
+      "explanation_complete": 1.0,
+      "volatility": 0.03158830073314847,
+      "data_notes": [],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "cash",
+          "corr"
+        ],
+        "new": [
+          "div"
+        ],
+        "turnover": 0.6687068714090582
+      }
+    },
+    {
+      "id": "K2",
+      "profile": "balanced",
+      "expect": [
+        "cash"
+      ],
+      "uncertain": [],
+      "rules": [
+        "cash"
+      ],
+      "fired": [
+        "RSK-FIT-003"
+      ],
+      "naive": [
+        "cash"
+      ],
+      "explanation_complete": 1.0,
+      "volatility": 0.09764752115210504,
+      "data_notes": [
+        "RSK-DQ-005"
+      ],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "cash"
+        ],
+        "new": [
+          "div"
+        ],
+        "turnover": 0.36297021517297606
+      }
+    },
+    {
+      "id": "K3",
+      "profile": "cautious",
+      "expect": [
+        "cash"
+      ],
+      "uncertain": [],
+      "rules": [
+        "cash"
+      ],
+      "fired": [
+        "RSK-AC-003",
+        "RSK-FIT-003"
+      ],
+      "naive": [],
+      "explanation_complete": 1.0,
+      "volatility": 0.09295901703277742,
+      "data_notes": [
+        "RSK-DQ-005"
+      ],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "cash"
+        ],
+        "new": [
+          "div"
+        ],
+        "turnover": 0.419377082200868
+      }
+    },
+    {
+      "id": "D1",
+      "profile": "balanced",
+      "expect": [
+        "div"
+      ],
+      "uncertain": [],
+      "rules": [
+        "div"
+      ],
+      "fired": [
+        "RSK-AC-003",
+        "RSK-CONC-004",
+        "RSK-FIT-004"
+      ],
+      "naive": [],
+      "explanation_complete": 1.0,
+      "volatility": 0.10483284265279245,
+      "data_notes": [
+        "RSK-DQ-005"
+      ],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [],
+        "new": [],
+        "turnover": 0.20076802029661106
+      }
+    },
+    {
+      "id": "D2",
+      "profile": "growth",
+      "expect": [
+        "div"
+      ],
+      "uncertain": [],
+      "rules": [
+        "div"
+      ],
+      "fired": [
+        "RSK-CONC-004"
+      ],
+      "naive": [],
+      "explanation_complete": 1.0,
+      "volatility": 0.1602127801787031,
+      "data_notes": [
+        "RSK-DQ-005"
+      ],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [],
+        "new": [],
+        "turnover": 0.3348829684470154
+      }
+    },
+    {
+      "id": "M1",
+      "profile": "balanced",
+      "expect": [
+        "conc",
+        "crypto",
+        "div",
+        "sector",
+        "vol"
+      ],
+      "uncertain": [],
+      "rules": [
+        "conc",
+        "crypto",
+        "div",
+        "sector",
+        "vol"
+      ],
+      "fired": [
+        "RSK-FIT-001",
+        "RSK-FIT-002",
+        "RSK-CONC-001",
+        "RSK-CONC-001",
+        "RSK-CONC-003",
+        "RSK-CONC-004"
+      ],
+      "naive": [
+        "conc",
+        "crypto"
+      ],
+      "explanation_complete": 1.0,
+      "volatility": 0.3214462492464621,
+      "data_notes": [],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [],
+        "resolved": [
+          "conc",
+          "crypto",
+          "div",
+          "sector",
+          "vol"
+        ],
+        "new": [],
+        "turnover": 0.5549999997805708
+      }
+    },
+    {
+      "id": "M2",
+      "profile": "conservative",
+      "expect": [
+        "conc",
+        "crypto",
+        "div",
+        "equity",
+        "vol"
+      ],
+      "uncertain": [],
+      "rules": [
+        "conc",
+        "crypto",
+        "div",
+        "equity",
+        "vol"
+      ],
+      "fired": [
+        "RSK-FIT-001",
+        "RSK-FIT-002",
+        "RSK-AC-002",
+        "RSK-CONC-002",
+        "RSK-CONC-004"
+      ],
+      "naive": [
+        "conc",
+        "crypto",
+        "equity"
+      ],
+      "explanation_complete": 1.0,
+      "volatility": 0.2646191905675255,
+      "data_notes": [
+        "RSK-DQ-005"
+      ],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [],
+        "resolved": [
+          "conc",
+          "crypto",
+          "div",
+          "equity",
+          "vol"
+        ],
+        "new": [],
+        "turnover": 0.5049999992272445
+      }
+    },
+    {
+      "id": "M3",
+      "profile": "cautious",
+      "expect": [
+        "cash",
+        "conc",
+        "equity",
+        "vol"
+      ],
+      "uncertain": [],
+      "rules": [
+        "cash",
+        "conc",
+        "equity",
+        "sector",
+        "vol"
+      ],
+      "fired": [
+        "RSK-FIT-001",
+        "RSK-CONC-001",
+        "RSK-AC-002",
+        "RSK-CONC-003",
+        "RSK-FIT-003"
+      ],
+      "naive": [
+        "conc",
+        "equity"
+      ],
+      "explanation_complete": 1.0,
+      "volatility": 0.21131967198981022,
+      "data_notes": [],
+      "hybrid": {
+        "status": "OPTIMAL",
+        "alternative": "fit",
+        "after": [
+          "div"
+        ],
+        "resolved": [
+          "cash",
+          "conc",
+          "equity",
+          "sector",
+          "vol"
+        ],
+        "new": [
+          "div"
+        ],
+        "turnover": 0.5028116081278737
+      }
+    }
+  ],
+  "generated_at": "2026-12-02T18:38:08.873875+00:00"
+}

@@ -1,0 +1,271 @@
+@import 'tailwindcss';
+
+/* Theme switching is attribute-driven ([data-theme]); "system" is resolved in theme.ts. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Serif'; src: url('/fonts/instrument-serif-latin-400-italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url('/fonts/instrument-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Instrument Sans'; src: url('/fonts/instrument-sans-latin-wght-italic.woff2') format('woff2'); font-weight: 400 700; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Plex Mono'; src: url('/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Plex Mono'; src: url('/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+
+/* ── Colour tokens: must match src/design-system/tokens.ts (enforced by tokens.test.ts) ── */
+:root,
+[data-theme='light'] {
+  --bg: #F4EFE3;
+  --surface: #FCFAF4;
+  --surface-2: #EEE8DA;
+  --border: #DDD6C6;
+  --border-strong: #7D8194;
+  --text: #121A33;
+  --text-muted: #3B4157;
+  --text-subtle: #5C6071;
+  --accent: #2440A8;
+  --accent-hover: #172A80;
+  --accent-fg: #FAF7EF;
+  --accent-weak: #DCE2F3;
+  --positive: #0E6E38;
+  --negative: #B42318;
+  --warning: #8F4E00;
+  --info: #2F5DA8;
+  --replay: #6B3FA0;
+  --navy: #172A80;
+  /* Categorical allocation palette: distinct hues, so neighbouring slices never blur together. */
+  --seg-1: #2440A8;
+  --seg-2: #0F766E;
+  --seg-3: #C2410C;
+  --seg-4: #7C3AED;
+  --seg-5: #A16207;
+  --seg-6: #BE185D;
+  --navy-fg: #FAF7EF;
+  --rule: rgb(36 64 168 / 0.3);
+  --negative-weak: #FBE1DC;
+  --paper-glow: rgb(255 252 244 / 0.55);
+  --shadow-overlay: 0 1px 2px rgb(14 26 82 / 0.06), 0 18px 40px -20px rgb(14 26 82 / 0.28);
+  --shadow-panel: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 1px 2px rgb(18 26 51 / 0.04);
+  --positive-weak: #DCEFE2;
+  --warning-weak: #FAEBCB;
+  --ac-equity: #2440A8;
+  --ac-bond: #0F766E;
+  --ac-commodity: #A16207;
+  --ac-real-estate: #7C3AED;
+  --ac-crypto: #C2410C;
+  --ac-cash: #6B665C;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #0D1533;
+  --surface: #131D42;
+  --surface-2: #1A2550;
+  --border: #2B3768;
+  --border-strong: #6F7CAD;
+  --text: #F4EFE3;
+  --text-muted: #C9D1EC;
+  --text-subtle: #A9B3D8;
+  --accent: #A3B5F2;
+  --accent-hover: #BECBF6;
+  --accent-fg: #0E1A52;
+  --accent-weak: #22306B;
+  --positive: #74D19C;
+  --negative: #FF9584;
+  --warning: #F5C451;
+  --info: #93B2F5;
+  --replay: #C6A8F5;
+  --navy: #0A1029;
+  --seg-1: #93A9F0;
+  --seg-2: #5EC8BE;
+  --seg-3: #F59A5B;
+  --seg-4: #B79CF5;
+  --seg-5: #E8B44C;
+  --seg-6: #F290BD;
+  --navy-fg: #F4EFE3;
+  --rule: rgb(197 207 236 / 0.24);
+  --negative-weak: #3D2330;
+  --paper-glow: rgb(60 90 200 / 0.18);
+  --shadow-overlay: 0 1px 2px rgb(0 0 0 / 0.4), 0 16px 40px -8px rgb(0 0 0 / 0.6);
+  --shadow-panel: none;
+  --positive-weak: #173A2E;
+  --warning-weak: #3A2F12;
+  --ac-equity: #93A9F0;
+  --ac-bond: #5EC8BE;
+  --ac-commodity: #E8B44C;
+  --ac-real-estate: #B79CF5;
+  --ac-crypto: #F59A5B;
+  --ac-cash: #B8B2A7;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-canvas: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-fg: var(--text);
+  --color-fg-muted: var(--text-muted);
+  --color-fg-subtle: var(--text-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-weak: var(--accent-weak);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-replay: var(--replay);
+
+  --font-sans: 'Instrument Sans', 'Calibri', 'Segoe UI', ui-sans-serif, sans-serif;
+  --font-serif: 'Instrument Serif', 'Cambria', Georgia, serif;
+  --font-mono: 'Plex Mono', 'Consolas', ui-monospace, monospace;
+  --color-navy: var(--navy);
+  --color-navy-fg: var(--navy-fg);
+  --color-rule: var(--rule);
+  --color-negative-weak: var(--negative-weak);
+  --color-positive-weak: var(--positive-weak);
+  --color-warning-weak: var(--warning-weak);
+  --color-ac-equity: var(--ac-equity);
+  --color-ac-bond: var(--ac-bond);
+  --color-ac-commodity: var(--ac-commodity);
+  --color-ac-real-estate: var(--ac-real-estate);
+  --color-ac-crypto: var(--ac-crypto);
+  --color-ac-cash: var(--ac-cash);
+
+  --radius-control: 8px;
+  --radius-panel: 14px;
+  --shadow-overlay: var(--shadow-overlay);
+
+  /* Type scale (UI_UX_SPEC §2.2) */
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-dense: 0.8125rem;
+  --text-dense--line-height: 1.25rem;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.375rem;
+  --text-section: 1.125rem;
+  --text-section--line-height: 1.5rem;
+  --text-page: 1.375rem;
+  --text-page--line-height: 1.75rem;
+  --text-hero: 1.75rem;
+  --text-hero--line-height: 2.125rem;
+
+  --animate-pulse-live: pulse-live 2s ease-out infinite;
+  @keyframes pulse-live {
+    0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--positive) 55%, transparent); }
+    70% { box-shadow: 0 0 0 6px transparent; }
+    100% { box-shadow: 0 0 0 0 transparent; }
+  }
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    min-height: 100dvh;
+    line-height: 1.5;
+    background-color: var(--bg);
+    background-image: radial-gradient(ellipse at 50% 30%, var(--paper-glow), transparent 70%), url('/art/paper.png');
+    background-size: 100% 100%, 320px 320px;
+    background-attachment: fixed;
+  }
+  [data-theme='dark'] body { background-image: radial-gradient(ellipse at 30% 20%, var(--paper-glow), transparent 70%); }
+  h1, h2, h3 { line-height: 1.2; font-weight: 600; letter-spacing: -0.005em; }
+  ::selection { background: color-mix(in oklab, var(--accent) 28%, transparent); }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  * { border-color: var(--border); }
+  button, [role='button'] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
+  body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; }
+  /* Touch screens: 16px fields never trigger iOS focus zoom (pinch zoom stays available). */
+  @media (pointer: coarse) {
+    input:not([type='checkbox']):not([type='radio']):not([type='range']), select, textarea { font-size: max(16px, 1em); }
+  }
+}
+
+/* Motion tokens (UI_UX_SPEC §8): short, calm, and off when reduced motion is requested. */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+}
+@keyframes q-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes q-sheet { from { transform: translateY(100%); } to { transform: none; } }
+@utility animate-rise { animation: q-rise var(--dur-slow) var(--ease-out) both; }
+@utility animate-sheet { animation: q-sheet var(--dur-slow) var(--ease-out) both; }
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+@utility hairline {
+  border: 1px solid var(--border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Editorial primitives (presentation/redesign/Quantara_Final.html) ── */
+@utility font-display {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  line-height: 1;
+}
+/* Functional section headings: sans, so data pages read as a modern financial product. */
+@utility section-title {
+  font-family: var(--font-sans);
+  font-size: 1.1875rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--text);
+}
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--text-subtle);
+}
+/* Figures: tabular sans numerals (aligned columns without a typewriter look). */
+@utility figure {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+  letter-spacing: -0.01em;
+}
+@utility rule-t {
+  border-top: 1px solid var(--rule);
+}
+@utility rule-b {
+  border-bottom: 1px solid var(--rule);
+}
+@utility engraving {
+  pointer-events: none;
+  user-select: none;
+  mix-blend-mode: multiply;
+}
+[data-theme='dark'] .engraving { mix-blend-mode: screen; filter: invert(1) hue-rotate(180deg) brightness(0.9); opacity: 0.55; }
+.display-em em, em.display-em { font-style: italic; color: var(--accent); }

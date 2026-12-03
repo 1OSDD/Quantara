@@ -1,0 +1,196 @@
+{
+  "model": "anthropic/claude-sonnet-4.6",
+  "questions": 6,
+  "deviation": "6 questions on one real portfolio instead of 30; automatic numeric-claim checking only. The blinded human ratings (clarity, usefulness, trust; \u2265 3 raters) have NOT been done.",
+  "method": "Numeric claims in each answer are checked against everything Quantara's engines computed for the portfolio (overview, risk, crises, a stock-market-fall scenario, profile), with the advisor's own grounding verifier (tolerance by stated precision; simple derived values allowed).",
+  "A_llm_only": {
+    "claims": 62,
+    "unsupported": 3,
+    "unsupported_rate": 0.04838709677419355,
+    "mean_words": 138.83333333333334
+  },
+  "B_grounded": {
+    "claims": 36,
+    "unsupported": 0,
+    "unsupported_rate": 0.0,
+    "mean_words": 121.33333333333333
+  },
+  "C_template": {
+    "claims": 23,
+    "unsupported": 0,
+    "unsupported_rate": 0.0,
+    "mean_words": 46.166666666666664
+  },
+  "cost_total_usd": 0.1258,
+  "rows": [
+    {
+      "question": "How risky is my portfolio?",
+      "A_llm_only": {
+        "claims": 12,
+        "supported": 12,
+        "unsupported": 0,
+        "unsupported_examples": [],
+        "words": 139,
+        "answer": "## Portfolio Risk Assessment\n\n**Overall: Moderately High Risk**\n\n**Key observations:**\n\n**Higher-risk holdings (37% combined)**\n- NVDA (15%) \u2014 single stock, highly volatile\n- AAPL (8%) \u2014 single stock concentration\n- Bitcoin (5%) \u2014 extreme volatility\n- QQQ (12%) \u2014 tech-heavy, amplifies swings\n\n**Stabilizers (30% combined)**\n- AGG (12%) \u2014 bonds reduce volatility\n- GLD (7%) \u2014 partial inflation hedge\n- Cash (3%) \u2014 buffer during downturns\n- VEA (8%) \u2014 international diversification\n\n**Main concerns:**\n- **Tech concentration** \u2014 VTI + QQQ + NVDA + AAPL means roughly **50%+ is tech-influenced**\n- **Single-stock risk** \u2014 NVDA alone at 15% is significant\n- Bitcoin adds tail risk\n\n**Bottom line:** Your stabilizers are solid, but heavy tech overlap and NVDA's size make this portfolio more volatile than it might appear on paper. Fine for long time horizons, but expect bumpy rides. \ud83d\udcca"
+      },
+      "B_grounded": {
+        "claims": 6,
+        "supported": 6,
+        "unsupported": 0,
+        "unsupported_examples": [],
+        "words": 84,
+        "answer": "Here is what stands out: Swings more than suits your profile. In the period analysed this portfolio moved about 17.8% a year, more than the roughly 15.0% that suits a Balanced investor. A lot of money in one company. NVIDIA Corporation (NVDA) is 15.0% of this portfolio, above the 10.0% Quantara suggests for one company at your risk level. More in stocks than suits your profile. Stocks and stock funds are 73.0% of this portfolio, above the 70.0% Quantara suggests for a Balanced investor."
+      },
+      "C_template": {
+        "claims": 6,
+        "supported": 6,
+        "unsupported": 0,
+        "unsupported_examples": [],
+        "words": 84,
+        "answer": "Here is what stands out: Swings more than suits your profile. In the period analysed this portfolio moved about 17.8% a year, more than the roughly 15.0% that suits a Balanced investor. A lot of money in one company. NVIDIA Corporation (NVDA) is 15.0% of this portfolio, above the 10.0% Quantara suggests for one company at your risk level. More in stocks than suits your profile. Stocks and stock funds are 73.0% of this portfolio, above the 70.0% Quantara suggests for a Balanced investor."
+      }
+    },
+    {
+      "question": "What is the biggest risk in my portfolio?",
+      "A_llm_only": {
+        "claims": 12,
+        "supported": 11,
+        "unsupported": 1,
+        "unsupported_examples": [
+          "44%"
+        ],
+        "words": 146,
+        "answer": "## Biggest Risk: Heavy Tech Concentration\n\nYour portfolio has a **significant technology overexposure**:\n\n| Holdings | Weight |\n|----------|--------|\n| NVDA | 15% |\n| QQQ (tech-heavy) | 12% |\n| AAPL | 8% |\n| VTI (contains ~30% tech) | ~9% indirect |\n| **Effective tech exposure** | **~44%** |\n\n### Why This Matters\nIf the tech sector drops sharply \u2014 due to rising interest rates, AI hype cooling, or regulation \u2014 nearly **half your portfolio** gets hit simultaneously.\n\n### Secondary Risks\n- **NVDA alone at 15%** is a single-stock concentration risk\n- Bitcoin (5%) adds volatility\n- Your stabilizers (AGG 12%, GLD 7%, Cash 3%) may not fully cushion a tech selloff\n\n### Simple Fix to Consider\nTrim NVDA closer to 5-8% and redirect toward broader diversification like VEA or AGG to reduce correlated downside risk.\n\n*Not financial advice \u2014 consult a licensed advisor.*"
+      },
+      "B_grounded": {
+        "claims": 8,
+        "supported": 8,
+        "unsupported": 0,
+        "unsupported_examples": [],
+        "words": 143,
+        "answer": "The **biggest risk is your NVIDIA (NVDA) position** \u2014 at 15% of your portfolio, it's well above the 10% limit suggested for your **Balanced** profile. A single company can drop sharply for reasons unrelated to the broader market.\n\nHere are all the risk flags found:\n\n1. \ud83d\udd34 **Too much in one company** \u2014 NVDA is 15% (limit: 10%)\n2. \ud83d\udd34 **Portfolio swings too much** \u2014 it moved ~17.8% a year, above the ~15% suited to your profile\n3. \ud83d\udfe1 **Slightly too much in stocks** \u2014 73% vs. a 70% guideline\n4. \ud83d\udfe1 **VTI and QQQ move almost in lockstep** \u2014 holding both adds little real variety\n\nWould you like me to suggest some improvements, or run a scenario to see what happens if NVDA drops sharply?\n\n---\n*Past data is not a prediction. These checks use Quantara's own guidelines, not regulated financial advice.*"
+      },
+      "C_template": {
+        "claims": 6,
+        "supported": 6,
+        "unsupported": 0,
+        "unsupported_examples": [],
+        "words": 84,
+        "answer": "Here is what stands out: Swings more than suits your profile. In the period analysed this portfolio moved about 17.8% a year, more than the roughly 15.0% that suits a Balanced investor. A lot of money in one company. NVIDIA Corporation (NVDA) is 15.0% of this portfolio, above the 10.0% Quantara suggests for one company at your risk level. More in stocks than suits your profile. Stocks and stock funds are 73.0% of this portfolio, above the 70.0% Quantara suggests for a Balanced investor."
+      }
+    },
+    {
+      "question": "How did my portfolio do in past crashes?",
+      "A_llm_only": {
+        "claims": 4,
+        "supported": 4,
+        "unsupported": 0,
+        "unsupported_examples": [],
+        "words": 141,
+        "answer": "# Your Portfolio in Past Market Crashes\n\nHere's a **rough estimate** based on historical asset behavior:\n\n| Crisis | Est. Portfolio Loss |\n|--------|-------------------|\n| **2008 Financial Crisis** | **~-35 to -40%** |\n| **2020 COVID Crash** | **~-25 to -30%** |\n| **2022 Rate Hike Selloff** | **~-20 to -25%** |\n\n## Key Observations\n\n- **VTI + QQQ + NVDA + AAPL = ~65% in stocks** \u2014 this drives most of your downside\n- **AGG (bonds) helped** in 2008/2020 but *hurt* in 2022 (rising rates crushed bonds)\n- **GLD & Bitcoin** provided mixed protection \u2014 gold helps, Bitcoin amplifies volatility\n- **VEA** added some diversification but still fell in global crashes\n\n## Bottom Line\nYour portfolio is **growth-oriented with moderate diversification**. You'd likely experience significant short-term losses in crashes, but historically recovers well long-term.\n\n*These are estimates, not precise calculations.*"
+      },
+      "B_grounded": {
+        "claims": 4,
+        "supported": 4,
+        "unsupported": 0,
+        "unsupported_examples": [],
+        "words": 140,
+        "answer": "Here's how your portfolio would have held up during recent market crashes:\n\n| Crisis | Period | Total Return | Largest Fall |\n|---|---|---|---|\n| **2022 Interest-Rate Shock** | Jan\u2013Oct 2022 | **\u201330.3%** | \u201330.3% |\n| **2022 Crypto Winter** | Mar\u2013Nov 2022 | **\u201320.5%** | \u201328.4% |\n\nTwo earlier crises \u2014 the **2008 financial crisis** and the **2020 pandemic crash** \u2014 couldn't be calculated because some holdings (like Bitcoin) don't have price data going back that far.\n\n**Key takeaway:** Your portfolio took a significant hit in both 2022 episodes, losing nearly a third of its value during the interest-rate shock. This suggests it is sensitive to rising interest rates and crypto downturns.\n\nWould you like me to check your portfolio's risk profile or explore ways to make it more resilient? Past results are not a prediction of future performance."
+      },
+      "C_template": {
+        "claims": 4,
+        "supported": 4,
+        "unsupported": 0,
+        "unsupported_examples": [],
+        "words": 27,
+        "answer": "Holding your current mix unchanged: 2022 interest-rate shock: -30.3% (largest fall -30.3%); 2022 crypto winter: -20.5% (largest fall -28.4%). Periods without full price history are left out."
+      }
+    },
+    {
+      "question": "What would happen if stocks fell 30%?",
+      "A_llm_only": {
+        "claims": 18,
+        "supported": 17,
+        "unsupported": 1,
+        "unsupported_examples": [
+          "-2.4%"
+        ],
+        "words": 138,
+        "answer": "## If Stocks Fell 30%: Your Portfolio Impact\n\n**Holdings most affected (equity-like):**\n| Holding | Weight | Est. Loss |\n|---------|--------|-----------|\n| VTI | 30% | -9.0% |\n| NVDA | 15% | -4.5%+ |\n| QQQ | 12% | -3.6% |\n| AAPL | 8% | -2.4% |\n\n**Your approximate total portfolio loss: ~-18% to -22%**\n\n*(NVDA could fall harder than 30% \u2014 it's high-volatility tech)*\n\n---\n\n### Your Cushions \ud83d\udee1\ufe0f\n- **AGG (12%)** \u2014 bonds typically *rise* in stock crashes\n- **GLD (7%)** \u2014 gold often holds or gains\n- **Cash (3%)** \u2014 stable anchor\n\n### Watch Out \u26a0\ufe0f\n- **Bitcoin (5%)** often *amplifies* selloffs, potentially -50%+\n\n---\n\n**Bottom line:** Your diversification helps significantly. A pure stock portfolio loses 30%; yours likely loses roughly half that \u2014 but NVDA and Bitcoin are your biggest risk concentrations."
+      },
+      "B_grounded": {
+        "claims": 5,
+        "supported": 5,
+        "unsupported": 0,
+        "unsupported_examples": [],
+        "words": 111,
+        "answer": "Here's what the model estimated for a **stocks-fall shock** (modelled as a 20% US stock drop):\n\n**Your portfolio would fall roughly 18.7%**, with a plausible range of about **\u201315% to \u201322%**.\n\nThe biggest hits would come from:\n- **NVDA** \u2013 estimated \u201340%, the largest single drag\n- **VTI** (broad US stocks) \u2013 a significant contributor too\n- **QQQ** (tech-heavy index) \u2013 also hit hard\n\n**Bright spots:** Gold (GLD) and bonds (AGG) would cushion the blow, falling much less.\n\n---\n\n\u26a0\ufe0f **Important:** This is a hypothetical stress test, not a prediction. Real market moves are unpredictable and could differ significantly. Would you like to explore ways to make your portfolio more resilient?"
+      },
+      "C_template": {
+        "claims": 4,
+        "supported": 4,
+        "unsupported": 0,
+        "unsupported_examples": [],
+        "words": 44,
+        "answer": "US stocks fall 20%: based on how your investments moved together in the past, your portfolio would be expected to change by about -18.7%, most likely between -22.5% and -14.9%. This is a what-if, not a prediction; in real crises losses can be larger."
+      }
+    },
+    {
+      "question": "Does my portfolio suit my profile?",
+      "A_llm_only": {
+        "claims": 6,
+        "supported": 5,
+        "unsupported": 1,
+        "unsupported_examples": [
+          "72%"
+        ],
+        "words": 137,
+        "answer": "I'd love to help assess the fit, but I don't actually know your investor profile yet! To give you useful feedback, I'd need to know:\n\n- **Age & time horizon** (when do you need this money?)\n- **Risk tolerance** (how would you feel if this dropped 30%?)\n- **Goal** (retirement, house, wealth building?)\n\n---\n\n**That said, here's what your portfolio looks like objectively:**\n\n- **~72% stocks** (VTI, NVDA, QQQ, AAPL, VEA) \u2014 growth-oriented, but heavily tech-concentrated\n- **~12% bonds** (AGG) \u2014 modest stability cushion\n- **~12% alternatives** (GLD + Bitcoin) \u2014 inflation/diversification hedges\n- **~3% cash** \u2014 very low liquidity buffer\n\n\u26a0\ufe0f **Key concern:** NVDA + QQQ + AAPL overlap significantly \u2014 you likely have **heavy tech concentration (~30%+)**, which amplifies both gains *and* losses.\n\nShare your profile and I can give you a proper fit assessment!"
+      },
+      "B_grounded": {
+        "claims": 7,
+        "supported": 7,
+        "unsupported": 0,
+        "unsupported_examples": [],
+        "words": 130,
+        "answer": "Your profile is **Balanced**, but your portfolio has **two high-priority issues** and two medium ones. Here's the summary:\n\n\ud83d\udd34 **High priority**\n- **Too volatile** \u2013 your portfolio swings about **17.8% a year**, above the **15%** limit for your profile. More bonds or cash would help steady it.\n- **Too much in one company** \u2013 NVIDIA (NVDA) makes up **15%** of your portfolio, above the **10%** suggested for a single company.\n\n\ud83d\udfe1 **Medium priority**\n- **Slightly too much in stocks** \u2013 at **73%**, you're just over the **70%** guideline.\n- **Two holdings overlap heavily** \u2013 VTI and QQQ move almost in step (93% correlated), so holding both adds little real variety.\n\nOverall, your portfolio is a bit riskier than your Balanced profile allows. Would you like me to suggest some improvements?"
+      },
+      "C_template": {
+        "claims": 0,
+        "supported": 0,
+        "unsupported": 0,
+        "unsupported_examples": [],
+        "words": 10,
+        "answer": "Your profile is Balanced: A mix of growth and stability."
+      }
+    },
+    {
+      "question": "How volatile has my portfolio been?",
+      "A_llm_only": {
+        "claims": 10,
+        "supported": 10,
+        "unsupported": 0,
+        "unsupported_examples": [],
+        "words": 132,
+        "answer": "## Portfolio Volatility Assessment\n\nI don't have access to real-time or historical price data, so I **can't calculate your exact volatility figures**.\n\nHowever, based on your holdings' **known characteristics**:\n\n### Higher-Volatility Holdings (40% of portfolio)\n- **NVDA (15%)** \u2013 Very high volatility, tech/AI driven\n- **BTC (5%)** \u2013 Extremely volatile\n- **QQQ (12%)** \u2013 Elevated tech concentration\n- **AAPL (8%)** \u2013 Moderate-high\n\n### Stabilizing Holdings (30%)\n- **AGG (12%)** \u2013 Low volatility bonds\n- **GLD (7%)** \u2013 Moderate, inflation hedge\n- **Cash (3%)** \u2013 Zero volatility\n\n### Overall Assessment\nYour portfolio leans **moderately aggressive**. The NVDA + QQQ + AAPL overlap means you have **heavy tech concentration (~35%)**, which amplifies swings.\n\n**Suggestion:** Run your holdings through a free tool like **Portfolio Visualizer** for actual historical volatility numbers. Would you like diversification tips?"
+      },
+      "B_grounded": {
+        "claims": 6,
+        "supported": 6,
+        "unsupported": 0,
+        "unsupported_examples": [],
+        "words": 120,
+        "answer": "Here's a summary of your **Family Savings (P1)** portfolio's volatility over the past year:\n\n- **Typical yearly swing: ~17.8%** \u2014 this means the portfolio's value could reasonably move up or down by about 17.8% in a given year under normal conditions.\n- **Largest single fall: ~17.3%** \u2014 the biggest drop from a peak to a low point over the past year.\n\nYour portfolio is **73% stocks** (including individual stocks like NVIDIA and Apple), which is the main driver of that volatility. Bonds (12%) and Gold (7%) help cushion some swings, but the crypto and tech-heavy holdings add extra ups and downs.\n\n---\n*Past behaviour is not a prediction of future volatility. Quantara is an educational tool, not a licensed adviser.*"
+      },
+      "C_template": {
+        "claims": 3,
+        "supported": 3,
+        "unsupported": 0,
+        "unsupported_examples": [],
+        "words": 28,
+        "answer": "Family savings: over the past year it returned +2.8%, with a typical yearly swing of 17.8% and a largest fall of 17.3%. Past results don't predict the future."
+      }
+    }
+  ],
+  "generated_at": "2026-11-30T19:44:27.395110+00:00"
+}

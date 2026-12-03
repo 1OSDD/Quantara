@@ -1,0 +1,53 @@
+# Investor profiling questionnaire (Quantara policy assumption, CLAUDE.md rule 7).
+# The questions and the "profile = the more careful of risk tolerance and risk capacity" rule
+# are Quantara design choices inspired by common suitability practice; they are not a regulated
+# suitability assessment and no regulatory compliance is claimed.
+policy_id: investor_profile
+version: 1.0.0
+label: Quantara policy assumption
+
+# Levels 1..5 map to the profile classes used by risk_limits.yaml.
+levels: [conservative, cautious, balanced, growth, aggressive]
+
+questions:
+  - id: drop_reaction
+    text: Imagine your investments fell by 20% over a few months. What would you most likely do?
+    help: Falls like this have happened several times in the last 20 years, even to broad stock funds.
+    why: Your reaction to a fall shows how much ups and downs you are comfortable with.
+    options:
+      - {value: sell, label: Sell everything to avoid further losses}
+      - {value: sell_some, label: Sell some to reduce the risk}
+      - {value: hold, label: Wait for prices to recover}
+      - {value: buy_more, label: Invest more while prices are lower}
+  - id: horizon
+    text: When will you need most of this money?
+    help: Money you need soon has little time to recover from a fall.
+    why: The time until you need the money decides how much risk you can afford.
+    options:
+      - {value: lt2, label: Within 2 years}
+      - {value: 2to5, label: In 2 to 5 years}
+      - {value: 5to10, label: In 5 to 10 years}
+      - {value: gt10, label: In more than 10 years}
+  - id: income_need
+    text: Will you need to take money out regularly in the next few years?
+    help: Regular withdrawals may force you to sell after a fall.
+    why: Planned withdrawals reduce how much risk you can afford.
+    options:
+      - {value: yes_soon, label: "Yes, starting within 2 years"}
+      - {value: maybe, label: "Maybe, later on"}
+      - {value: "no", label: "No"}
+  - id: emergency_fund
+    text: Do you have savings set aside for emergencies, about 3 to 6 months of expenses?
+    help: An emergency cushion means you won't have to sell investments at a bad moment.
+    why: A cushion lets you keep investing through a fall.
+    options:
+      - {value: "yes", label: "Yes"}
+      - {value: "no", label: Not yet}
+  - id: experience
+    text: How familiar are you with investing?
+    help: There are no wrong answers; this only changes how cautious Quantara is.
+    why: Experience with past falls helps decide whether the most adventurous profile fits.
+    options:
+      - {value: none, label: I'm new to it}
+      - {value: some, label: I have some experience}
+      - {value: experienced, label: I have invested through market falls before}

@@ -1,0 +1,19 @@
+{
+  "name": "Quantara — Investment Decision Support",
+  "short_name": "Quantara",
+  "description": "Build a portfolio, understand its risks and make better-informed decisions. An academic decision-support system; not investment advice.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4EFE3",
+  "theme_color": "#172A80",
+  "lang": "en",
+  "categories": ["finance", "education"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

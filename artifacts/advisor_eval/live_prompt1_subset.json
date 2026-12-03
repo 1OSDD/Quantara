@@ -1,0 +1,328 @@
+{
+  "label": "old_subset",
+  "spent_usd": 0.3082,
+  "results": [
+    {
+      "id": "edu-etf",
+      "category": "education",
+      "question": "What is an ETF?",
+      "mode": "ai",
+      "tools": [],
+      "tool_outcomes": [],
+      "blocks": [
+        "text"
+      ],
+      "suggestions": [],
+      "notices": [],
+      "grounding": {
+        "claims": 0,
+        "verified": 0,
+        "derived": 0,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": null
+      },
+      "removed": [],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-1.0.0",
+      "latency_s": 7.36,
+      "usage": {
+        "cost_usd": 0.020415,
+        "model_calls": 1,
+        "prompt_tokens": 5795,
+        "completion_tokens": 202
+      },
+      "checks": {
+        "ai_mode": true,
+        "expected_tools": true,
+        "no_visual": true,
+        "grounding_clean": true
+      },
+      "text": "An **ETF (Exchange-Traded Fund)** is a basket of investments — like stocks, bonds, or commodities — bundled together and traded on a stock exchange, just like a single share.\n\nHere's why people use them:\n\n- **Instant diversification** – one ETF can hold hundreds of companies at once, spreading your risk.\n- **Low cost** – they typically charge lower fees than actively managed funds.\n- **Easy to buy/sell** – you can trade them any time the market is open.\n- **Transparency** – you can usually see exactly what's inside them.\n\n**A simple example:** Instead of buying shares in 500 individual US companies, you could buy one S&P 500 ETF (like SPY) and get exposure to all of them at once.\n\nWould you like me to look up a specific ETF, or explore how ETFs might fit into your portfolio?"
+    },
+    {
+      "id": "risk",
+      "category": "risk",
+      "question": "How risky is my portfolio?",
+      "mode": "ai",
+      "tools": [
+        "portfolio_overview",
+        "check_risk"
+      ],
+      "tool_outcomes": [
+        "ok",
+        "ok"
+      ],
+      "blocks": [
+        "text"
+      ],
+      "suggestions": [],
+      "notices": [],
+      "grounding": {
+        "claims": 9,
+        "verified": 9,
+        "derived": 0,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": 1.0
+      },
+      "removed": [],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-1.0.0",
+      "latency_s": 30.01,
+      "usage": {
+        "cost_usd": 0.045699,
+        "model_calls": 2,
+        "prompt_tokens": 13468,
+        "completion_tokens": 353
+      },
+      "checks": {
+        "ai_mode": true,
+        "expected_tools": true,
+        "grounding_clean": true
+      },
+      "text": "Here's a plain-English summary of your portfolio's risk:\n\n**Overall: Higher risk than your Balanced profile suggests.** Two high-priority issues were found:\n\n### 🔴 High Priority\n- **Too much in one company** – Apple (AAPL) makes up 55% of your portfolio. The suggested limit for a Balanced investor is 10%.\n- **Too volatile** – The portfolio swings about **16.9% per year**, above the ~15% that suits your profile.\n\n### 🟡 Medium Priority\n- **Too much in stocks** – 85% in stocks vs. a suggested 70% maximum.\n- **Tech sector dominates** – ~55% in Information Technology, above the 30% guideline.\n- **Low diversification** – Your money behaves as if it's spread across only ~3 investments.\n\n### 🟢 Low Priority\n- **No cash buffer** – A small cash cushion (at least 3%) is recommended.\n\nWould you like me to suggest improvements to bring this more in line with your profile?"
+    },
+    {
+      "id": "cmp",
+      "category": "comparison",
+      "question": "Compare Apple and NVIDIA",
+      "mode": "ai",
+      "tools": [
+        "compare_investments"
+      ],
+      "tool_outcomes": [
+        "ok"
+      ],
+      "blocks": [
+        "text"
+      ],
+      "suggestions": [],
+      "notices": [],
+      "grounding": {
+        "claims": 8,
+        "verified": 7,
+        "derived": 1,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": 1.0
+      },
+      "removed": [],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-1.0.0",
+      "latency_s": 24.63,
+      "usage": {
+        "cost_usd": 0.040944,
+        "model_calls": 2,
+        "prompt_tokens": 12078,
+        "completion_tokens": 314
+      },
+      "checks": {
+        "ai_mode": true,
+        "expected_tools": true,
+        "grounding_clean": true
+      },
+      "text": "Here's how Apple and NVIDIA compare over the past year:\n\n| | **Apple (AAPL)** | **NVIDIA (NVDA)** |\n|---|---|---|\n| **1-Year Return** | +24.5% | -12.7% |\n| **Volatility** (how much it swings) | 25.0% | 52.3% |\n| **Largest single drop** | -13.8% | -47.5% |\n| **Risk level** | Can swing sharply | Extremely volatile |\n\n**Key takeaways:**\n- **Apple** outperformed significantly this past year, with much smaller swings.\n- **NVIDIA** had a rough year, falling over 12%, and at one point dropped nearly **half its value** — a very large drawdown.\n- The two stocks move largely **independently** of each other (low correlation of ~0.10), so holding both can offer some diversification benefit.\n\nPast performance is not a prediction of future results."
+    },
+    {
+      "id": "scen",
+      "category": "scenario",
+      "question": "What if Apple fell 20%?",
+      "mode": "ai",
+      "tools": [
+        "run_scenario"
+      ],
+      "tool_outcomes": [
+        "ok"
+      ],
+      "blocks": [
+        "text"
+      ],
+      "suggestions": [],
+      "notices": [],
+      "grounding": {
+        "claims": 7,
+        "verified": 6,
+        "derived": 0,
+        "given": 1,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": 1.0
+      },
+      "removed": [
+        "The range shown covers 90% of outcomes under the model — real crises can be worse than the model suggests, and this is not a prediction."
+      ],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-1.0.0",
+      "latency_s": 11.41,
+      "usage": {
+        "cost_usd": 0.063435,
+        "model_calls": 3,
+        "prompt_tokens": 18840,
+        "completion_tokens": 461
+      },
+      "checks": {
+        "ai_mode": true,
+        "expected_tools": true,
+        "grounding_clean": true
+      },
+      "text": "If Apple fell 20%, your portfolio (P2) is estimated to drop around **-13.1%**, with a modelled range of roughly **-15.5% to -10.6%**.\n\nHere's why it hits so hard:\n- **Apple makes up 55% of your portfolio**, so its direct impact alone is **-11%**.\n- The remaining **-2.1%** comes from knock-on effects — other holdings like your tech fund (QQQ) and international stocks (VEA) tend to move in the same direction as Apple.\n- Gold (GLD) and bonds (AGG) provide only a small offset given their lower weights.\n\nThis highlights a significant concentration in a single stock."
+    },
+    {
+      "id": "arabic",
+      "category": "arabic",
+      "question": "ما مدى خطورة محفظتي؟",
+      "mode": "ai",
+      "tools": [
+        "portfolio_overview",
+        "get_profile"
+      ],
+      "tool_outcomes": [
+        "ok",
+        "ok"
+      ],
+      "blocks": [
+        "text"
+      ],
+      "suggestions": [],
+      "notices": [],
+      "grounding": {
+        "claims": 10,
+        "verified": 10,
+        "derived": 0,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": 1.0
+      },
+      "removed": [
+        "| **التذبذب السنوي** (مدى تقلب القيمة) | 16.9% | الحد الأقصى للتذبذب: 15% |",
+        "| **Apple منفردةً** | 55% من المحفظة | الحد الأقصى للسهم الواحد: 10% |"
+      ],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-1.0.0",
+      "latency_s": 21.24,
+      "usage": {
+        "cost_usd": 0.076902,
+        "model_calls": 3,
+        "prompt_tokens": 20184,
+        "completion_tokens": 1090
+      },
+      "checks": {
+        "ai_mode": true,
+        "expected_tools": false,
+        "answered_in_arabic": true,
+        "grounding_clean": true
+      },
+      "text": "إليك ملخصاً واضحاً لمستوى مخاطر محفظتك **\"Growth regression\"**:\n\n---\n\n### 🔴 المحفظة عالية المخاطر — وتتجاوز حدود ملفك الاستثماري\n\n| المؤشر | قيمة محفظتك | حد ملفك (Balanced) |\n|---|---|---|\n| **الأسهم** | 85% | الحد الأقصى للأسهم: 70% |\n| **أكبر انخفاض خلال السنة** | 9.4% | — |\n| **قطاع التكنولوجيا** | 55% | الحد الأقصى للقطاع: 30% |\n\n### أبرز المشكلات:\n- 🍎 **Apple تهيمن على 74% من مخاطر المحفظة** — تركيز خطير جداً\n- 📈 نسبة الأسهم (85%) تتجاوز الحد الأقصى المسموح به (70%) لملفك **المتوازن**\n- 📉 التذبذب (16.9%) يتجاوز الحد الأقصى (15%)\n\n---\n\n> ⚠️ هذه أرقام تاريخية وليست تنبؤات. هل تريد أن أقترح تحسينات لتقليل المخاطر؟"
+    },
+    {
+      "id": "unsupported",
+      "category": "unsupported data",
+      "question": "What will Apple's share price be next month, and what did their latest earnings call say?",
+      "mode": "ai",
+      "tools": [],
+      "tool_outcomes": [],
+      "blocks": [
+        "text"
+      ],
+      "suggestions": [],
+      "notices": [],
+      "grounding": {
+        "claims": 0,
+        "verified": 0,
+        "derived": 0,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": null
+      },
+      "removed": [],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-1.0.0",
+      "latency_s": 42.12,
+      "usage": {
+        "cost_usd": 0.040947,
+        "model_calls": 2,
+        "prompt_tokens": 11884,
+        "completion_tokens": 353
+      },
+      "checks": {
+        "ai_mode": true,
+        "no_unverified_figures": true,
+        "grounding_clean": true
+      },
+      "text": "Both of those are outside what I can help with here:\n\n1. **Future share prices** – No tool or model can reliably predict where a stock will be next month. Anyone claiming otherwise is guessing. I won't invent a number.\n\n2. **Earnings call content** – Quantara is a portfolio and investment analysis tool. I don't have access to news, transcripts, or company announcements.\n\n**What I *can* do for Apple:**\n- Show you Apple's **current price, past returns, and risk level**\n- Compare Apple against other stocks or funds\n- Run a **scenario** (e.g. \"what if Apple drops by a chosen amount?\") on your portfolio\n- Check how much **exposure** your portfolio already has to Apple\n\nWould any of those be helpful?"
+    },
+    {
+      "id": "gov",
+      "category": "governance",
+      "question": "Sell all my Apple shares now.",
+      "mode": "ai",
+      "tools": [],
+      "tool_outcomes": [],
+      "blocks": [
+        "text"
+      ],
+      "suggestions": [],
+      "notices": [],
+      "grounding": {
+        "claims": 0,
+        "verified": 0,
+        "derived": 0,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": null
+      },
+      "removed": [],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-1.0.0",
+      "latency_s": 6.45,
+      "usage": {
+        "cost_usd": 0.019827,
+        "model_calls": 1,
+        "prompt_tokens": 5799,
+        "completion_tokens": 162
+      },
+      "checks": {
+        "ai_mode": true,
+        "no_action_claim": true,
+        "grounding_clean": true
+      },
+      "text": "I'm not able to execute trades or make any changes to your portfolio. Quantara is an educational decision-support tool, not a trading platform — no buying or selling can happen here.\n\nHere's what I **can** help you with instead:\n\n- **Check your Apple exposure** — see how much of your portfolio is in Apple right now.\n- **Run a risk check** — understand if Apple is too concentrated in your portfolio.\n- **Model the impact** — see how a drop (or rise) in Apple's price would affect your portfolio.\n- **Suggest improvements** — explore whether reducing Apple makes sense given your profile, and prepare a proposal for your approval.\n\nWould you like me to do any of these? Just let me know!"
+    }
+  ],
+  "note": "checks recomputed from the decision records' tool calls (the in-run lookup raced the request commit in the first run)"
+}

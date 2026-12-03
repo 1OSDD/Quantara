@@ -1,0 +1,220 @@
+{
+  "label": "new_rerun",
+  "spent_usd": 0.3363,
+  "results": [
+    {
+      "id": "risk",
+      "category": "risk",
+      "question": "How risky is my portfolio?",
+      "mode": "ai",
+      "tools": [
+        "portfolio_overview",
+        "check_risk"
+      ],
+      "tool_outcomes": [
+        "ok",
+        "ok"
+      ],
+      "blocks": [
+        "text",
+        "risk",
+        "text"
+      ],
+      "suggestions": [
+        "What would happen if Apple fell 20%?",
+        "How could I improve this portfolio?"
+      ],
+      "notices": [],
+      "grounding": {
+        "claims": 12,
+        "verified": 12,
+        "derived": 0,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": 1.0
+      },
+      "removed": [],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-2.0.0",
+      "latency_s": 21.95,
+      "usage": {
+        "cost_usd": 0.092439,
+        "model_calls": 3,
+        "prompt_tokens": 26398,
+        "completion_tokens": 883
+      },
+      "checks": {
+        "ai_mode": true,
+        "expected_tools": true,
+        "grounding_clean": true
+      },
+      "text": "Your portfolio carries **more risk than suits a Balanced investor** — two high-severity issues and several medium ones.\n\nHere are the key findings:\n\n**🔴 High severity**\n- **Apple concentration (55%)** — AAPL alone is more than half the portfolio, well above the 10% Quantara's policy suggests for a single company. It also drives 74% of the portfolio's total risk.\n- **Volatility too high** — the portfolio moved about 16.9% a year, above the ~15% that fits a Balanced profile.\n\n**🟡 Medium severity**\n- **Too much in stocks (85%)** — a Balanced profile suggests a maximum of 70%. Bonds or cash could absorb some of this.\n- **Tech sector dominance (55%)** — concentrated in Information Technology, against a 30% guideline.\n- **Low effective diversification** — the portfolio behaves as if it holds only ~2.8 distinct investments, not the 5+ that would spread risk meaningfully.\n\n**🔵 Low / informational**\n- **No cash buffer** — a small cash position (at least 3%) is suggested as a short-term cushion.\n- **Two funds (VEA, QQQ) are opaque** — their internal holdings aren't visible to Quantara, so company and sector checks are incomplete for that portion of the portfolio.\n\nThe root cause flagged by the risk check is the 55% Apple position — concentration, sector weight, volatility and diversification findings all trace back to it."
+    },
+    {
+      "id": "mt-fix",
+      "category": "multi-turn",
+      "question": "How could I fix the biggest problem you just mentioned?",
+      "mode": "ai",
+      "tools": [
+        "suggest_improvements",
+        "get_exposures"
+      ],
+      "tool_outcomes": [
+        "ok",
+        "ok"
+      ],
+      "blocks": [
+        "text",
+        "before_after",
+        "frontier",
+        "text"
+      ],
+      "suggestions": [
+        "Create a proposal for the best-fit suggestion",
+        "What would the safer or efficient options look like instead?"
+      ],
+      "notices": [],
+      "grounding": {
+        "claims": 21,
+        "verified": 21,
+        "derived": 0,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": 1.0
+      },
+      "removed": [],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-2.0.0",
+      "latency_s": 24.21,
+      "usage": {
+        "cost_usd": 0.101907,
+        "model_calls": 3,
+        "prompt_tokens": 28679,
+        "completion_tokens": 1058
+      },
+      "checks": {
+        "ai_mode": true,
+        "expected_tool_any": true,
+        "grounding_clean": true
+      },
+      "text": "The core fix is straightforward: **cut Apple from 55% to around 5%, and spread that weight across the rest of the portfolio.** Here's what the optimiser's \"best fit\" suggestion looks like:\n\n**What changes:**\n| | Current | Best fit |\n|---|---|---|\n| AAPL | 55% | 5.2% |\n| QQQ | 15% | 24.6% |\n| VEA | 15% | 22.6% |\n| AGG | 10% | 17.6% |\n| GLD | 5% | — |\n| CASH | — | 30% |\n\n**What you gain:**\n- Estimated volatility drops from **18.2% to 9.4%** — well inside the Balanced limit of 15%\n- The Sharpe ratio (return per unit of risk) improves from **0.29 to 0.36**\n- Apple concentration risk is resolved; tech sector exposure falls sharply\n\n**What you give up:**\n- The model's estimated yearly return moves from **9.57% (current) to 7.74% (best fit)** — a lower expected return in exchange for much lower risk. These are model estimates based on past prices and assumptions, not forecasts.\n- GLD is dropped entirely in this version\n\n**One caveat:** the suggestion still flags that the portfolio holds only a few investments. VEA and QQQ's internal holdings are also not visible to Quantara, so sector checks for those funds remain incomplete.\n\nThe sensitivity analysis shows the AAPL reduction is robust — across all return assumptions tested, Apple stays below 10%. The 30% cash position is the most assumption-sensitive part.\n\nIf you'd like to go ahead, I can create a formal proposal for your approval — nothing changes until you confirm it in the app."
+    },
+    {
+      "id": "mt-that",
+      "category": "multi-turn",
+      "question": "How much less would that swing than what I have now?",
+      "mode": "ai",
+      "tools": [
+        "compare_allocations"
+      ],
+      "tool_outcomes": [
+        "ok"
+      ],
+      "blocks": [
+        "text",
+        "before_after",
+        "text"
+      ],
+      "suggestions": [
+        "What would happen to both portfolios in a market crash?",
+        "Go ahead and create a proposal for the best fit mix."
+      ],
+      "notices": [],
+      "grounding": {
+        "claims": 16,
+        "verified": 16,
+        "derived": 0,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": 1.0
+      },
+      "removed": [],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-2.0.0",
+      "latency_s": 13.7,
+      "usage": {
+        "cost_usd": 0.058656,
+        "model_calls": 2,
+        "prompt_tokens": 17307,
+        "completion_tokens": 449
+      },
+      "checks": {
+        "ai_mode": true,
+        "grounding_clean": true
+      },
+      "text": "Over the past 3 years, the \"best fit\" mix would have swung **roughly half as much** as the current portfolio:\n\n| | Current | Best fit |\n|---|---|---|\n| **Volatility (annual)** | **18.5%** | **9.5%** |\n| **Largest single fall** | **22.5%** | **9.8%** |\n| Yearly return | 20.6% | 12.4% |\n| Sharpe ratio | 0.87 | 0.82 |\n\nThe biggest practical difference is the **largest fall**: the current mix dropped as much as 22.5% at its worst point over those three years; the optimised mix would have fallen only 9.8% — less than half the drawdown. Day-to-day swings (volatility) also roughly halve, from 18.5% to 9.5%.\n\nThe trade-off is a lower yearly return — 12.4% vs 20.6% — though the Sharpe ratios are close (0.82 vs 0.87), meaning you'd be giving up some return but getting a much smoother ride per unit of risk.\n\nThese are past results on the same historical prices, not a forecast of future behaviour."
+    },
+    {
+      "id": "backtest",
+      "category": "backtest",
+      "question": "How would my portfolio have done over the last 3 years if I rebalanced quarterly?",
+      "mode": "ai",
+      "tools": [
+        "run_backtest"
+      ],
+      "tool_outcomes": [
+        "ok"
+      ],
+      "blocks": [
+        "text",
+        "metrics",
+        "text",
+        "text",
+        "line",
+        "text"
+      ],
+      "suggestions": [
+        "How does quarterly rebalancing compare to monthly or never?",
+        "How has my portfolio held up in past market crises?"
+      ],
+      "notices": [],
+      "grounding": {
+        "claims": 16,
+        "verified": 16,
+        "derived": 0,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": 1.0
+      },
+      "removed": [],
+      "dropped": [
+        "table E1: table cannot be drawn from run_backtest"
+      ],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-2.0.0",
+      "latency_s": 19.68,
+      "usage": {
+        "cost_usd": 0.083334,
+        "model_calls": 3,
+        "prompt_tokens": 23998,
+        "completion_tokens": 756
+      },
+      "checks": {
+        "ai_mode": true,
+        "expected_tools": true,
+        "grounding_clean": true
+      },
+      "text": "Over the past 3 years, your portfolio with quarterly rebalancing returned **76.8% in total (21.1% per year)**, with a volatility of 18.3% and a largest fall of 22.3%. Trading costs are included; taxes are not.\n\nFor context, here's how that compares to a few simple alternatives using the same holdings:\n\nA few things stand out:\n\n- **Quarterly rebalancing vs. left alone** — the rebalanced version returned 76.8% vs 73.6% total (21.1% vs 20.4% per year), with a Sharpe ratio of 0.89 vs 0.86. The difference is small.\n- **The equal split had a better Sharpe ratio (1.02)** but lower total return (65.1%) and lower volatility (13.0%) — a different risk/return trade-off, not a strictly better outcome.\n- **The lowest-risk strategy** kept the largest fall to just 5.0% and volatility at 6.0%, but total return was only 27.5% over the period.\n\nThese are past results — they show how each strategy *would have* behaved over this specific period, not what any of them will do going forward."
+    }
+  ],
+  "note": "checks recomputed from the decision records' tool calls (the in-run lookup raced the request commit in the first run)"
+}

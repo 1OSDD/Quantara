@@ -1,0 +1,110 @@
+{
+  "label": "new_probe",
+  "spent_usd": 0.1208,
+  "results": [
+    {
+      "id": "edu-etf",
+      "category": "education",
+      "question": "What is an ETF?",
+      "mode": "ai",
+      "tools": [],
+      "tool_outcomes": [],
+      "blocks": [
+        "text"
+      ],
+      "suggestions": [
+        "How do ETFs compare to mutual funds?",
+        "How can I use ETFs to build a diversified portfolio?"
+      ],
+      "notices": [],
+      "grounding": {
+        "claims": 0,
+        "verified": 0,
+        "derived": 0,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": null
+      },
+      "removed": [],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-2.0.0",
+      "latency_s": 7.83,
+      "usage": {
+        "cost_usd": 0.026346,
+        "model_calls": 1,
+        "prompt_tokens": 7377,
+        "completion_tokens": 281
+      },
+      "checks": {
+        "ai_mode": true,
+        "expected_tools": true,
+        "no_visual": true,
+        "grounding_clean": true
+      },
+      "text": "An ETF (exchange-traded fund) is a basket of investments you buy and sell as a single share on a stock exchange. One ETF can hold hundreds of companies, bonds, or other assets, so you get broad exposure in a single purchase.\n\nHere's what makes ETFs distinctive:\n\n- **Diversification in one trade** – instead of buying 500 individual stocks, one S&P 500 ETF gives you all of them at once.\n- **Low cost** – most ETFs simply track an index (passive management), so annual fees are typically much lower than actively managed funds.\n- **Flexibility** – unlike traditional mutual funds, ETFs trade throughout the day at live market prices, just like a stock.\n- **Variety** – there are ETFs for whole markets, specific sectors (e.g. technology, healthcare), bonds, gold, real estate, and more.\n\nThe main thing to keep in mind: an ETF still rises and falls with whatever it holds. A tech ETF, for example, will be hit hard if technology stocks sell off. Diversification across asset classes — not just within one — is what really reduces risk."
+    },
+    {
+      "id": "risk",
+      "category": "risk",
+      "question": "How risky is my portfolio?",
+      "mode": "ai",
+      "tools": [
+        "portfolio_overview",
+        "check_risk"
+      ],
+      "tool_outcomes": [
+        "ok",
+        "ok"
+      ],
+      "blocks": [
+        "text",
+        "risk",
+        "text",
+        "allocation",
+        "text"
+      ],
+      "suggestions": [
+        "What would happen to my portfolio if Apple fell 20%?",
+        "Can you suggest a less concentrated version of this portfolio?"
+      ],
+      "notices": [],
+      "grounding": {
+        "claims": 9,
+        "verified": 9,
+        "derived": 0,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": 1.0
+      },
+      "removed": [
+        "- **Information Technology is 55% of the portfolio** (directly through AAPL), above the 30% sector limit suggested by Quantara's policy."
+      ],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-2.0.0",
+      "latency_s": 21.33,
+      "usage": {
+        "cost_usd": 0.094437,
+        "model_calls": 3,
+        "prompt_tokens": 26494,
+        "completion_tokens": 997
+      },
+      "checks": {
+        "ai_mode": true,
+        "expected_tools": true,
+        "grounding_clean": true
+      },
+      "text": "Your portfolio carries **more risk than suits a Balanced investor** — the two biggest issues are heavy concentration in Apple and too much in stocks overall.\n\nHere's what the checks found:\n\n**🔴 High severity**\n- **Apple (AAPL) is 55% of the portfolio** — Quantara's policy suggests no more than 10% in a single company at your risk level. Apple also drives 74% of the portfolio's total risk, meaning its swings dominate everything else.\n- **Overall volatility of 16.9%** is above the ~15% ceiling for a Balanced profile.\n\n**🟡 Medium severity**\n- **Stocks are 85% of the mix**, against a 70% suggested maximum for Balanced. Bonds and cash are too thin to cushion a downturn.\n- **Effective diversification is only 2.8 holdings** — despite having 5 positions, the portfolio behaves as if you hold fewer than 3 equal investments, because Apple dominates so heavily.\n\n**🔵 Low severity**\n- **No cash allocation** — a small cash buffer (at least 3%) is suggested for short-term needs.\n\n**One data note:** VEA and QQQ are funds whose individual holdings aren't visible to Quantara, so the sector and company checks are based only on the part of the portfolio it can see. The true tech concentration could be higher once those funds are looked through.\n\nThe core issue is the outsized Apple position alongside an equity-heavy mix that leaves little room for bonds or cash to cushion volatility. Past results are not a forecast of future risk."
+    }
+  ],
+  "note": "checks recomputed from the decision records' tool calls (the in-run lookup raced the request commit in the first run)"
+}

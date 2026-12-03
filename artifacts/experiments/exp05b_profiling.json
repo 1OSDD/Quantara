@@ -1,0 +1,33 @@
+{
+  "synthetic": true,
+  "design": "Exhaustive: every combination of the 5 questionnaire answers (288 answer sets), each simulated as an interactive consultation that answers only the question the engine asks next.",
+  "deviation": "EVALUATION_PLAN.md names a ~40-case profiles.yaml and a 20-question form; the implemented questionnaire has 5 questions, so the full answer space was enumerated instead of sampled.",
+  "answer_sets": 288,
+  "full_form_questions": 5,
+  "mean_questions": 2.4375,
+  "share_of_full_form": 0.4875,
+  "distribution": {
+    "1": 72,
+    "2": 90,
+    "3": 66,
+    "4": 48,
+    "5": 12
+  },
+  "agreement": 1.0,
+  "disagreements": [],
+  "class_counts": {
+    "conservative": 126,
+    "cautious": 114,
+    "balanced": 36,
+    "growth": 10,
+    "aggressive": 2
+  },
+  "question_usage": {
+    "drop_reaction": 0.75,
+    "horizon": 1.0,
+    "income_need": 0.375,
+    "emergency_fund": 0.125,
+    "experience": 0.1875
+  },
+  "generated_at": "2026-11-30T19:28:38.873991+00:00"
+}

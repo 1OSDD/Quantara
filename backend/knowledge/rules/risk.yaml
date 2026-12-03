@@ -1,0 +1,406 @@
+# Risk diagnosis rule base (docs/INTELLIGENCE_DESIGN.md §3.3, §3.5).
+# Thresholds come from knowledge/policies/risk_limits.yaml as limit(...) / general(...) facts,
+# so no number in this file is a hidden threshold.
+#
+# Facts asserted from the portfolio (see quantara/portfolio/diagnosis.py):
+#   holding(A, W)  name(A, N)  asset_type(A, equity|etf|crypto_spot|cash)  asset_class(A, C)
+#   broad_fund(A)  broad_weight(W)  class_weight(C, W)  sector_weight(S, W)  holdings_count(K)
+#   risky_count(K) and risky_weight(W) (holdings other than cash)
+#   metric(volatility|effective_holdings|diversification_ratio, V)  corr(A, B, R)
+#   missing_data(A)  stale(A)  price_only(A)  short_history(DAYS, NEEDED)
+#   profile(P)  profile_label(L)  limit(NAME, V)  general(NAME, V)
+#   growth_weight(W) (stocks, real estate, crypto)
+#   company_exposure(A, NAME, TOTAL, DIRECT, INDIRECT) through S&P 500 funds (verified holdings)
+#   lookthrough_unknown(W, FUNDS): share in funds whose contents Quantara does not have
+#   sector_weight(S, W) counts direct holdings, sector funds and verified look-through
+rulebase: risk
+version: 1.3.0  # 1.3.0: look-through (RSK-CONC-005, RSK-DQ-005), commodity/growth/cash limits; 1.2.0: RSK-CONC-004 skips mostly-cash mixes; 1.1.0: RSK-DIV-001 risky holdings only
+rules:
+  # ── Meta-rules (KR p84-85): reason about whether other conclusions are justified ──────────
+  - id: MR-DQ-01
+    type: meta
+    category: data_quality
+    salience: 100
+    description: Stale price for a material holding suppresses its correlation findings
+    rationale: Correlations computed with out-of-date prices would mislead; say less instead.
+    when:
+      - stale(?a)
+      - holding(?a, ?w)
+      - general(meta_min_weight, ?m)
+      - test: ?w > ?m
+    then:
+      assert: suppress(correlation, ?a)
+  - id: MR-DQ-02
+    type: meta
+    category: data_quality
+    salience: 100
+    description: Stale price for a material holding suppresses the volatility-fit finding
+    rationale: Portfolio volatility with stale inputs understates movement; do not judge fit on it.
+    when:
+      - stale(?a)
+      - holding(?a, ?w)
+      - general(meta_min_weight, ?m)
+      - test: ?w > ?m
+    then:
+      assert: suppress(volatility_mismatch, "*")
+
+  # ── Concentration ─────────────────────────────────────────────────────────────────────────
+  - id: RSK-CONC-001
+    category: concentration
+    salience: 50
+    severity: high
+    title: A lot of money in one company
+    description: Single stock above the profile limit
+    rationale: >
+      One company above the single-stock cap exposes the portfolio to events that hit only that
+      company. Threshold is a Quantara policy assumption.
+    when:
+      - holding(?a, ?w)
+      - asset_type(?a, equity)
+      - limit(single_stock_max, ?lim)
+      - test: ?w > ?lim
+      - name(?a, ?n)
+    then:
+      assert: risk_finding(concentration_single, ?a)
+      subject: ?a
+      evidence: ["?w", "?lim"]
+      explain: "{?n} ({?a}) is {?w:%} of this portfolio, above the {?lim:%} Quantara suggests for one company at your risk level."
+      advice: Consider moving part of it into other companies or a broad market fund.
+  - id: RSK-CONC-002
+    category: concentration
+    salience: 45
+    severity: medium
+    title: A narrow fund takes up a big share
+    description: Single non-broad fund above the profile limit
+    rationale: >
+      A sector or theme fund concentrates on one part of the market. Broad-market funds are
+      exempt because they already hold hundreds of companies (semantic-network exception).
+    when:
+      - holding(?a, ?w)
+      - asset_type(?a, etf)
+      - not: broad_fund(?a)
+      - limit(single_fund_max, ?lim)
+      - test: ?w > ?lim
+      - name(?a, ?n)
+    then:
+      assert: risk_finding(concentration_fund, ?a)
+      subject: ?a
+      evidence: ["?w", "?lim"]
+      explain: "{?n} ({?a}) focuses on one part of the market and is {?w:%} of this portfolio, above {?lim:%}."
+      advice: A broad market fund could carry part of this share.
+  - id: RSK-CONC-003
+    category: concentration
+    salience: 40
+    severity: medium
+    title: One industry dominates
+    description: Sector weight (direct and verified look-through) above the profile cap
+    rationale: >
+      Companies in one industry tend to fall together. Directly held stocks, sector funds and the
+      companies inside S&P 500 funds (recorded holdings) are counted. Funds with unknown contents
+      are reported by RSK-DQ-005 instead of being assumed to hold nothing in this industry.
+    when:
+      - sector_weight(?s, ?w)
+      - limit(sector_max, ?lim)
+      - test: ?w > ?lim
+    then:
+      assert: risk_finding(concentration_sector, ?s)
+      subject: ?s
+      evidence: ["?w", "?lim"]
+      explain: "About {?w:%} of this portfolio is in {?s} (counting companies inside S&P 500 funds), above the {?lim:%} Quantara suggests for one industry."
+      advice: Adding other industries would make the portfolio less dependent on this one.
+  - id: RSK-CONC-004
+    category: diversification
+    salience: 35
+    severity: medium
+    title: Spread across only a few investments
+    description: Effective number of holdings below the minimum
+    rationale: >
+      The effective number of holdings (1 / sum of squared weights) shows how many equal-sized
+      positions the portfolio behaves like. Exempt when broad funds are at least half, and when
+      most of the money is in cash (spreading matters for money that is exposed to markets).
+    when:
+      - metric(effective_holdings, ?n)
+      - general(effective_holdings_min, ?m)
+      - test: ?n < ?m
+      - broad_weight(?bw)
+      - general(broad_weight_exempt, ?x)
+      - test: ?bw < ?x
+      - risky_weight(?rw)
+      - general(spread_min_risky_weight, ?r)
+      - test: ?rw >= ?r
+    then:
+      assert: risk_finding(few_holdings, portfolio)
+      evidence: ["?n", "?m"]
+      explain: "Your money behaves like it is split across only about {?n:.1f} equal investments."
+      advice: Adding a few different investments, or a broad market fund, spreads the risk.
+
+  - id: RSK-CONC-005
+    category: concentration
+    salience: 48
+    severity: high
+    title: A lot of one company once funds are counted
+    description: Direct plus look-through exposure to one company above the single-stock cap
+    rationale: >
+      An S&P 500 fund holds the largest companies too, so owning a company directly and through
+      the fund adds up. Only funds with recorded holdings are looked through. Fires only when the
+      direct holding alone is within the cap (RSK-CONC-001 covers the direct case).
+    when:
+      - company_exposure(?a, ?n, ?t, ?d, ?i)
+      - limit(single_stock_max, ?lim)
+      - test: ?t > ?lim and ?d <= ?lim
+    then:
+      assert: risk_finding(concentration_lookthrough, ?a)
+      subject: ?a
+      evidence: ["?t", "?d", "?i", "?lim"]
+      explain: "Counting what your S&P 500 funds hold, {?n} ({?a}) is about {?t:%} of this portfolio ({?d:%} directly and {?i:%} through funds), above the {?lim:%} Quantara suggests for one company."
+      advice: Trimming the direct holding, or the S&P 500 fund, would lower this overlap.
+
+  # ── Correlation and diversification ──────────────────────────────────────────────────────
+  - id: RSK-CORR-001
+    category: correlation
+    salience: 30
+    severity: medium
+    title: Two holdings move almost the same way
+    description: Pair correlation above the limit with both holdings material
+    rationale: >
+      Two large holdings that rise and fall together give less protection than their number
+      suggests. Correlation of daily returns over the analysis window.
+    when:
+      - corr(?a, ?b, ?r)
+      - holding(?a, ?wa)
+      - holding(?b, ?wb)
+      - general(corr_pair_max, ?c)
+      - general(corr_pair_min_weight, ?mw)
+      - test: ?r > ?c and ?wa > ?mw and ?wb > ?mw
+    then:
+      assert: risk_finding(high_correlation, ?a, ?b)
+      subject: ?a
+      evidence: ["?r", "?wa", "?wb"]
+      explain: "{?a} and {?b} have moved almost in step (correlation {?r:.2f}), so holding both adds little variety."
+      advice: Replacing one of them with something that behaves differently would add variety.
+  - id: RSK-DIV-001
+    category: diversification
+    salience: 25
+    severity: low
+    title: Holdings tend to fall together
+    description: Diversification ratio below the minimum
+    rationale: >
+      The diversification ratio compares the holdings' separate volatilities with the
+      portfolio's; close to 1 means little benefit from combining them. Only meaningful with at
+      least two risky (non-cash) holdings: one risky asset plus cash has a ratio of 1 by
+      construction.
+    when:
+      - metric(diversification_ratio, ?d)
+      - risky_count(?k)
+      - general(diversification_ratio_min, ?m)
+      - test: ?k > 1 and ?d < ?m
+    then:
+      assert: risk_finding(low_diversification, portfolio)
+      evidence: ["?d", "?m"]
+      explain: "Combining these holdings reduces swings only a little (diversification ratio {?d:.2f})."
+      advice: Investments from different asset classes, such as bonds, usually add more variety.
+
+  # ── Fit with the investor's profile ──────────────────────────────────────────────────────
+  - id: RSK-FIT-001
+    category: volatility_mismatch
+    salience: 60
+    severity: high
+    title: Swings more than suits your profile
+    description: Portfolio volatility above the profile band
+    rationale: Annualised volatility of past daily returns compared with the profile ceiling.
+    when:
+      - metric(volatility, ?v)
+      - limit(vol_max, ?lim)
+      - test: ?v > ?lim
+      - profile_label(?p)
+    then:
+      assert: risk_finding(volatility_above_profile, portfolio)
+      evidence: ["?v", "?lim"]
+      explain: "In the period analysed this portfolio moved about {?v:%} a year, more than the roughly {?lim:%} that suits a {?p} investor."
+      advice: More stable investments, such as bond funds or cash, would reduce the swings.
+  - id: RSK-FIT-002
+    category: profile_fit
+    salience: 55
+    severity: high
+    title: More crypto than suits your profile
+    description: Crypto weight above the profile maximum
+    rationale: Crypto assets have had very large price swings; the cap depends on the profile.
+    when:
+      - class_weight(crypto, ?w)
+      - limit(crypto_max, ?lim)
+      - test: ?w > ?lim
+      - profile_label(?p)
+    then:
+      assert: risk_finding(crypto_above_profile, portfolio)
+      evidence: ["?w", "?lim"]
+      explain: "Crypto is {?w:%} of this portfolio; Quantara suggests at most {?lim:%} for a {?p} investor."
+      advice: Lowering the crypto share would bring the portfolio closer to your profile.
+  - id: RSK-AC-002
+    category: profile_fit
+    salience: 50
+    severity: medium
+    title: More in stocks than suits your profile
+    description: Equity weight above the profile maximum
+    rationale: Stocks drive most of a typical portfolio's ups and downs.
+    when:
+      - class_weight(equity, ?w)
+      - limit(equity_max, ?lim)
+      - test: ?w > ?lim
+      - profile_label(?p)
+    then:
+      assert: risk_finding(equity_above_profile, portfolio)
+      evidence: ["?w", "?lim"]
+      explain: "Stocks and stock funds are {?w:%} of this portfolio, above the {?lim:%} Quantara suggests for a {?p} investor."
+      advice: Bonds or cash could take part of this share.
+  - id: RSK-FIT-003
+    category: profile_fit
+    salience: 20
+    severity: low
+    title: Small cash cushion
+    description: Cash below the profile minimum
+    rationale: A cash cushion covers short-term needs without selling investments after a fall.
+    when:
+      - class_weight(cash, ?w)
+      - limit(cash_min, ?lim)
+      - test: ?w < ?lim
+      - profile_label(?p)
+    then:
+      assert: risk_finding(cash_below_profile, portfolio)
+      evidence: ["?w", "?lim"]
+      explain: "Cash is {?w:%} of this portfolio; Quantara suggests keeping at least {?lim:%} for a {?p} investor."
+      advice: Keeping a little more in cash gives a buffer for short-term needs.
+
+  - id: RSK-AC-003
+    category: profile_fit
+    salience: 50
+    severity: medium
+    title: More in gold and commodities than suits your profile
+    description: Commodity weight above the profile maximum
+    rationale: >
+      Gold and other commodities pay no income and can stay flat or fall for years; Quantara caps
+      their combined share by profile (policy assumption, risk_limits 1.3.0).
+    when:
+      - class_weight(commodity, ?w)
+      - limit(commodity_max, ?lim)
+      - test: ?w > ?lim
+      - profile_label(?p)
+    then:
+      assert: risk_finding(commodity_above_profile, portfolio)
+      evidence: ["?w", "?lim"]
+      explain: "Gold and other commodities are {?w:%} of this portfolio, above the {?lim:%} Quantara suggests for a {?p} investor."
+      advice: Stocks or bonds could take part of this share.
+  - id: RSK-FIT-004
+    category: profile_fit
+    salience: 18
+    severity: low
+    title: Less growth than your profile aims for
+    description: Growth assets (stocks, real estate, crypto) below the profile minimum
+    rationale: >
+      A growth-oriented profile expects most of the money in assets that can grow over time.
+      Informational: a deliberately safer mix is a valid choice with a lower expected return.
+    when:
+      - growth_weight(?w)
+      - limit(growth_min, ?lim)
+      - test: ?lim > 0 and ?w < ?lim
+      - profile_label(?p)
+    then:
+      assert: risk_finding(growth_below_profile, portfolio)
+      evidence: ["?w", "?lim"]
+      explain: "Growth investments (stocks, real estate, crypto) are {?w:%} of this portfolio; a {?p} profile usually aims for at least {?lim:%}."
+      advice: If growth is still your goal, a broad stock fund could take part of the safer share.
+  - id: RSK-FIT-005
+    category: profile_fit
+    salience: 15
+    severity: low
+    title: A lot sitting in cash
+    description: Cash above the profile maximum
+    rationale: Cash beyond a cushion tends to lose ground to inflation over long periods.
+    when:
+      - class_weight(cash, ?w)
+      - limit(cash_max, ?lim)
+      - test: ?w > ?lim
+      - profile_label(?p)
+    then:
+      assert: risk_finding(cash_above_profile, portfolio)
+      evidence: ["?w", "?lim"]
+      explain: "Cash is {?w:%} of this portfolio, more than the {?lim:%} Quantara suggests for a {?p} investor."
+      advice: If you don't need this money soon, part of it could be invested.
+
+  # ── Data quality (stated, never hidden) ──────────────────────────────────────────────────
+  - id: RSK-DQ-002
+    category: data_quality
+    salience: 90
+    severity: medium
+    title: Price history missing
+    description: A holding has no price history, so portfolio figures are unavailable
+    rationale: Portfolio-wide figures are never computed on a silently reduced set of holdings.
+    when:
+      - missing_data(?a)
+      - holding(?a, ?w)
+    then:
+      assert: data_finding(missing, ?a)
+      subject: ?a
+      explain: "There is no price history for {?a} yet, so risk figures for the whole portfolio can't be calculated."
+      advice: Figures will appear once price data for it has been loaded.
+  - id: RSK-DQ-001
+    category: data_quality
+    salience: 85
+    severity: low
+    title: Short shared history
+    description: Fewer shared sessions than the minimum for risk figures
+    rationale: Risk statistics from a few months of data are unreliable.
+    when:
+      - short_history(?n, ?need)
+    then:
+      assert: data_finding(short_history, portfolio)
+      evidence: ["?n", "?need"]
+      explain: "These investments share only {?n} days of price history; at least {?need} are needed for reliable risk figures."
+      advice: Results will become available as more history builds up.
+  - id: RSK-DQ-003
+    category: data_quality
+    salience: 80
+    severity: medium
+    title: Out-of-date price
+    description: Latest price is older than expected
+    rationale: Stale prices make recent figures unreliable.
+    when:
+      - stale(?a)
+      - holding(?a, ?w)
+    then:
+      assert: data_finding(stale, ?a)
+      subject: ?a
+      explain: "The latest price for {?a} is older than expected, so recent figures may be out of date."
+      advice: Check again after the next data update.
+  - id: RSK-DQ-004
+    category: data_quality
+    salience: 10
+    severity: info
+    title: Returns exclude dividends
+    description: Holding uses a price-only (split-adjusted) series
+    rationale: ADR-030/031 - price-return series understate what an investor earned with dividends.
+    when:
+      - price_only(?a)
+      - holding(?a, ?w)
+    then:
+      assert: data_finding(price_only, ?a)
+      subject: ?a
+      explain: "Figures for {?a} use prices without dividends, so its returns may look lower than an investor actually earned."
+      advice: A dividend-adjusted data source would make these figures complete.
+  - id: RSK-DQ-005
+    category: data_quality
+    salience: 12
+    severity: info
+    title: Some fund contents are unknown
+    description: Part of the portfolio is in funds whose holdings Quantara does not have
+    rationale: >
+      Company and industry limits can only be checked on exposure Quantara can see. The unknown
+      share is stated so that no finding is read as "limit met" for it.
+    when:
+      - lookthrough_unknown(?w, ?funds)
+      - general(meta_min_weight, ?m)
+      - test: ?w > ?m
+    then:
+      assert: data_finding(lookthrough_unknown, portfolio)
+      evidence: ["?w"]
+      explain: "{?w:%} of this portfolio is in funds whose individual holdings Quantara doesn't have ({?funds}), so company and industry limits were checked only on the part it can see."
+      advice: Treat company and industry checks for these funds as incomplete.

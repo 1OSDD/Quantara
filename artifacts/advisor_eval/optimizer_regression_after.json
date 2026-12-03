@@ -1,0 +1,618 @@
+{
+ "growth": {
+  "profile": "growth",
+  "holdings": {
+   "AAPL": 0.55,
+   "VEA": 0.15,
+   "QQQ": 0.15,
+   "AGG": 0.1,
+   "GLD": 0.05
+  },
+  "window": [
+   "2023-12-01",
+   "2026-12-01"
+  ],
+  "observations": 751,
+  "recommended": "fit",
+  "alternatives": [
+   {
+    "key": "current",
+    "title": "Your current mix",
+    "status": "OPTIMAL",
+    "recommended": false,
+    "weights": {
+     "AAPL": 0.55,
+     "VEA": 0.15,
+     "QQQ": 0.15,
+     "AGG": 0.1,
+     "GLD": 0.05
+    },
+    "expected_return": 0.09573174278942546,
+    "volatility": 0.1822760318041566,
+    "sharpe": 0.28819885022440744,
+    "turnover": 0.0
+   },
+   {
+    "key": "fit",
+    "title": "Best fit for your profile",
+    "status": "OPTIMAL",
+    "recommended": true,
+    "weights": {
+     "QQQ": 0.3853,
+     "VEA": 0.3608,
+     "AGG": 0.1482,
+     "AAPL": 0.0821,
+     "CASH": 0.0236
+    },
+    "expected_return": 0.09649808820625354,
+    "volatility": 0.14601106909310024,
+    "sharpe": 0.36502772383831644,
+    "turnover": 0.5179136957896013
+   },
+   {
+    "key": "safer",
+    "title": "Lowest risk",
+    "status": "OPTIMAL",
+    "recommended": false,
+    "weights": {
+     "AGG": 0.9119,
+     "QQQ": 0.0522,
+     "GLD": 0.0265,
+     "AAPL": 0.0094
+    },
+    "expected_return": 0.05254146813001012,
+    "volatility": 0.06289370040014211,
+    "sharpe": 0.148527882293105,
+    "turnover": 0.8118601241683405
+   },
+   {
+    "key": "efficient",
+    "title": "Best return for the risk",
+    "status": "OPTIMAL",
+    "recommended": false,
+    "weights": {
+     "QQQ": 0.3946,
+     "VEA": 0.3695,
+     "AGG": 0.1518,
+     "AAPL": 0.0841
+    },
+    "expected_return": 0.09778524891770678,
+    "volatility": 0.14953726896065128,
+    "sharpe": 0.36502772383833054,
+    "turnover": 0.5159312925247154
+   },
+   {
+    "key": "equal",
+    "title": "Equal split",
+    "status": "OPTIMAL",
+    "recommended": false,
+    "weights": {
+     "VEA": 0.2334,
+     "QQQ": 0.2333,
+     "AGG": 0.2333,
+     "AAPL": 0.15,
+     "GLD": 0.15
+    },
+    "expected_return": 0.08420056051077397,
+    "volatility": 0.12505020253800292,
+    "sharpe": 0.32787280371108435,
+    "turnover": 0.4000000000735139
+   },
+   {
+    "key": "even_risk",
+    "title": "Evenly spread risk",
+    "status": "OPTIMAL",
+    "recommended": false,
+    "weights": {
+     "AGG": 0.5094,
+     "GLD": 0.1359,
+     "VEA": 0.1346,
+     "QQQ": 0.1136,
+     "AAPL": 0.1065
+    },
+    "expected_return": 0.06881636844177076,
+    "volatility": 0.08861066246240128,
+    "sharpe": 0.2890890072358971,
+    "turnover": 0.49524721644296893
+   }
+  ],
+  "constraints": [
+   "Fully invested (100%), no borrowing or short positions",
+   "AAPL at most 15%",
+   "QQQ at most 60%",
+   "GLD at most 60%",
+   "CASH at most 20%",
+   "Stocks and stock funds at most 90%",
+   "Gold and other commodities at most 15%",
+   "Information Technology at most 35%",
+   "Growth investments at least 60% (best fit and best return only)",
+   "Yearly swing at most 20%"
+  ],
+  "notes": [
+   "The lowest-risk option does not apply your profile's 60% minimum in growth investments: it gives up expected growth for smaller swings."
+  ],
+  "estimates": {
+   "mean_method": "class_prior_bayes",
+   "risk_free": 0.0432,
+   "risk_free_source": "3-month Treasury yield (FRED DGS3MO) on 2026-11-30",
+   "priors": [
+    {
+     "symbol": "AAPL",
+     "asset_class": "equity",
+     "method": "capm",
+     "prior": 0.09285897569939078,
+     "historical": 0.2446948827160819,
+     "posterior": 0.10234292061522937,
+     "history_weight": 0.0624618056570508,
+     "beta": 0.9931795139878156,
+     "source": "Cash rate plus beta to the market proxy times the equity risk premium"
+    },
+    {
+     "symbol": "VEA",
+     "asset_class": "equity",
+     "method": "capm",
+     "prior": 0.0829174605724223,
+     "historical": 0.169207955392415,
+     "posterior": 0.09592527281917872,
+     "history_weight": 0.1507444391632185,
+     "beta": 0.7943492114484461,
+     "source": "Cash rate plus beta to the market proxy times the equity risk premium"
+    },
+    {
+     "symbol": "QQQ",
+     "asset_class": "equity",
+     "method": "capm",
+     "prior": 0.1081451976918289,
+     "historical": 0.2110911707054942,
+     "posterior": 0.11757479060903932,
+     "history_weight": 0.09159749178298325,
+     "beta": 1.2989039538365779,
+     "source": "Cash rate plus beta to the market proxy times the equity risk premium"
+    },
+    {
+     "symbol": "AGG",
+     "asset_class": "bond",
+     "method": "yield",
+     "prior": 0.0493,
+     "historical": 0.03465993229146347,
+     "posterior": 0.04832909791794877,
+     "history_weight": 0.06631814151276803,
+     "beta": 0.04848808262151753,
+     "source": "Current Treasury yield of a similar maturity"
+    },
+    {
+     "symbol": "GLD",
+     "asset_class": "commodity",
+     "method": "commodity",
+     "prior": 0.0432,
+     "historical": 0.2073693148122563,
+     "posterior": 0.05170434290043438,
+     "history_weight": 0.05180226834813761,
+     "beta": 0.3181736221027998,
+     "source": "Cash rate plus the commodity premium assumption"
+    }
+   ],
+   "sensitivity": [
+    {
+     "key": "blend",
+     "label": "Used: assumption + history",
+     "status": "OPTIMAL",
+     "expected_return": 0.09649808820625354,
+     "volatility": 0.14601106909310024,
+     "weights": {
+      "AAPL": 0.0821,
+      "VEA": 0.3608,
+      "QQQ": 0.3853,
+      "AGG": 0.1482,
+      "CASH": 0.0236
+     }
+    },
+    {
+     "key": "prior",
+     "label": "Assumptions only",
+     "status": "OPTIMAL",
+     "expected_return": 0.08753534181508586,
+     "volatility": 0.12428459435888652,
+     "weights": {
+      "AAPL": 0.0598,
+      "VEA": 0.0962,
+      "QQQ": 0.4535,
+      "AGG": 0.3893,
+      "CASH": 0.0012
+     }
+    },
+    {
+     "key": "tight",
+     "label": "Trust history half as much",
+     "status": "OPTIMAL",
+     "expected_return": 0.09230592528113346,
+     "volatility": 0.13505338325347999,
+     "weights": {
+      "AAPL": 0.0707,
+      "VEA": 0.2416,
+      "QQQ": 0.4148,
+      "AGG": 0.2607,
+      "CASH": 0.0122
+     }
+    },
+    {
+     "key": "loose",
+     "label": "Trust history twice as much",
+     "status": "OPTIMAL",
+     "expected_return": 0.09886822698922845,
+     "volatility": 0.15295524679652375,
+     "weights": {
+      "AAPL": 0.0914,
+      "VEA": 0.4595,
+      "QQQ": 0.3491,
+      "AGG": 0.0139,
+      "CASH": 0.0861
+     }
+    },
+    {
+     "key": "history",
+     "label": "Past averages only",
+     "status": "OPTIMAL",
+     "expected_return": 0.10324449114209053,
+     "volatility": 0.1770766562515665,
+     "weights": {
+      "AAPL": 0.15,
+      "VEA": 0.1,
+      "QQQ": 0.6,
+      "GLD": 0.15
+     }
+    }
+   ],
+   "notes": [
+    "Cash earns the risk-free rate with zero volatility; it is not shrunk.",
+    "Expected-return assumptions: estimation@2.0.0#e109bd6d954a."
+   ]
+  },
+  "risk_after": [],
+  "conflict": null,
+  "sp500_aapl_weight": 0.08302797
+ },
+ "family": {
+  "profile": "balanced",
+  "holdings": {
+   "VTI": 0.3,
+   "NVDA": 0.15,
+   "QQQ": 0.12,
+   "AGG": 0.12,
+   "AAPL": 0.08,
+   "VEA": 0.08,
+   "GLD": 0.07,
+   "BTC/USD": 0.05,
+   "CASH": 0.03
+  },
+  "window": [
+   "2023-12-01",
+   "2026-12-01"
+  ],
+  "observations": 751,
+  "recommended": "fit",
+  "alternatives": [
+   {
+    "key": "current",
+    "title": "Your current mix",
+    "status": "OPTIMAL",
+    "recommended": false,
+    "weights": {
+     "VTI": 0.3,
+     "NVDA": 0.15,
+     "QQQ": 0.12,
+     "AGG": 0.12,
+     "AAPL": 0.08,
+     "VEA": 0.08,
+     "GLD": 0.07,
+     "BTC/USD": 0.05,
+     "CASH": 0.03
+    },
+    "expected_return": 0.09994668656282833,
+    "volatility": 0.1729004283433033,
+    "sharpe": 0.32820443018310325,
+    "turnover": 0.0
+   },
+   {
+    "key": "fit",
+    "title": "Best fit for your profile",
+    "status": "OPTIMAL",
+    "recommended": true,
+    "weights": {
+     "VTI": 0.4765,
+     "CASH": 0.3,
+     "VEA": 0.1098,
+     "AGG": 0.0971,
+     "AAPL": 0.015,
+     "QQQ": 0.0016
+    },
+    "expected_return": 0.0805836646438457,
+    "volatility": 0.09702732130205376,
+    "sharpe": 0.38529008265071424,
+    "turnover": 0.4762844170852981
+   },
+   {
+    "key": "safer",
+    "title": "Lowest risk",
+    "status": "OPTIMAL",
+    "recommended": false,
+    "weights": {
+     "AGG": 0.826,
+     "VTI": 0.1087,
+     "GLD": 0.0318,
+     "CASH": 0.03,
+     "BTC/USD": 0.002,
+     "AAPL": 0.0015
+    },
+    "expected_return": 0.054843019703418525,
+    "volatility": 0.06557955431533843,
+    "sharpe": 0.17754039082719614,
+    "turnover": 0.7060898776486003
+   },
+   {
+    "key": "efficient",
+    "title": "Best return for the risk",
+    "status": "OPTIMAL",
+    "recommended": false,
+    "weights": {
+     "VTI": 0.5611,
+     "AGG": 0.27,
+     "VEA": 0.1048,
+     "CASH": 0.03,
+     "QQQ": 0.0193,
+     "AAPL": 0.0148
+    },
+    "expected_return": 0.08788935577876149,
+    "volatility": 0.11661813103714203,
+    "sharpe": 0.3832110442974622,
+    "turnover": 0.4358775734944585
+   },
+   {
+    "key": "equal",
+    "title": "Equal split",
+    "status": "OPTIMAL",
+    "recommended": false,
+    "weights": {
+     "VTI": 0.144,
+     "QQQ": 0.144,
+     "AGG": 0.144,
+     "VEA": 0.144,
+     "GLD": 0.144,
+     "NVDA": 0.1,
+     "AAPL": 0.1,
+     "BTC/USD": 0.05,
+     "CASH": 0.03
+    },
+    "expected_return": 0.09127432772126376,
+    "volatility": 0.15173645326984428,
+    "sharpe": 0.3168278069329167,
+    "turnover": 0.20599999755390977
+   },
+   {
+    "key": "even_risk",
+    "title": "Evenly spread risk",
+    "status": "OPTIMAL",
+    "recommended": false,
+    "weights": {
+     "AGG": 0.4362,
+     "GLD": 0.1103,
+     "VEA": 0.0957,
+     "VTI": 0.0926,
+     "AAPL": 0.0803,
+     "QQQ": 0.0696,
+     "BTC/USD": 0.0484,
+     "NVDA": 0.0369,
+     "CASH": 0.03
+    },
+    "expected_return": 0.07268701985267075,
+    "volatility": 0.09974422593036977,
+    "sharpe": 0.29562633403216015,
+    "turnover": 0.3725229941673196
+   }
+  ],
+  "constraints": [
+   "Fully invested (100%), no borrowing or short positions",
+   "NVDA at most 10%",
+   "QQQ at most 50%",
+   "AAPL at most 10%",
+   "GLD at most 50%",
+   "CASH at most 30%",
+   "Crypto at most 5%",
+   "Stocks and stock funds at most 70%",
+   "Gold and other commodities at most 15%",
+   "Information Technology at most 30%",
+   "Cash at least 3%",
+   "Growth investments at least 40% (best fit and best return only)",
+   "Yearly swing at most 15%"
+  ],
+  "notes": [
+   "The lowest-risk option does not apply your profile's 40% minimum in growth investments: it gives up expected growth for smaller swings."
+  ],
+  "estimates": {
+   "mean_method": "class_prior_bayes",
+   "risk_free": 0.0432,
+   "risk_free_source": "3-month Treasury yield (FRED DGS3MO) on 2026-11-30",
+   "priors": [
+    {
+     "symbol": "VTI",
+     "asset_class": "equity",
+     "method": "capm",
+     "prior": 0.09328348481256278,
+     "historical": 0.18280662770297687,
+     "posterior": 0.10644738666759511,
+     "history_weight": 0.14704467950981523,
+     "beta": 1.0016696962512555,
+     "source": "Cash rate plus beta to the market proxy times the equity risk premium"
+    },
+    {
+     "symbol": "NVDA",
+     "asset_class": "equity",
+     "method": "capm",
+     "prior": 0.15306297456244042,
+     "historical": 0.5369233975026309,
+     "posterior": 0.1599819369098318,
+     "history_weight": 0.018024682759413935,
+     "beta": 2.197259491248808,
+     "source": "Cash rate plus beta to the market proxy times the equity risk premium"
+    },
+    {
+     "symbol": "QQQ",
+     "asset_class": "equity",
+     "method": "capm",
+     "prior": 0.1081451976918289,
+     "historical": 0.2110911707054942,
+     "posterior": 0.11728138329250168,
+     "history_weight": 0.08874738208030755,
+     "beta": 1.2989039538365779,
+     "source": "Cash rate plus beta to the market proxy times the equity risk premium"
+    },
+    {
+     "symbol": "AGG",
+     "asset_class": "bond",
+     "method": "yield",
+     "prior": 0.0493,
+     "historical": 0.03465993229146347,
+     "posterior": 0.048492359676618524,
+     "history_weight": 0.05516643361632433,
+     "beta": 0.04848808262151753,
+     "source": "Current Treasury yield of a similar maturity"
+    },
+    {
+     "symbol": "AAPL",
+     "asset_class": "equity",
+     "method": "capm",
+     "prior": 0.09285897569939078,
+     "historical": 0.2446948827160819,
+     "posterior": 0.10208878174107662,
+     "history_weight": 0.06078803244262389,
+     "beta": 0.9931795139878156,
+     "source": "Cash rate plus beta to the market proxy times the equity risk premium"
+    },
+    {
+     "symbol": "VEA",
+     "asset_class": "equity",
+     "method": "capm",
+     "prior": 0.0829174605724223,
+     "historical": 0.169207955392415,
+     "posterior": 0.09540800137601942,
+     "history_weight": 0.14474990356299558,
+     "beta": 0.7943492114484461,
+     "source": "Cash rate plus beta to the market proxy times the equity risk premium"
+    },
+    {
+     "symbol": "GLD",
+     "asset_class": "commodity",
+     "method": "commodity",
+     "prior": 0.0432,
+     "historical": 0.2073693148122563,
+     "posterior": 0.051433410159550615,
+     "history_weight": 0.05015194324814188,
+     "beta": 0.3181736221027998,
+     "source": "Cash rate plus the commodity premium assumption"
+    },
+    {
+     "symbol": "BTC/USD",
+     "asset_class": "crypto",
+     "method": "crypto",
+     "prior": 0.0432,
+     "historical": 0.2571473730171625,
+     "posterior": 0.06852499018488739,
+     "history_weight": 0.11837018528316239,
+     "beta": 1.1541508177758806,
+     "source": "Cash rate plus the crypto premium assumption"
+    }
+   ],
+   "sensitivity": [
+    {
+     "key": "blend",
+     "label": "Used: assumption + history",
+     "status": "OPTIMAL",
+     "expected_return": 0.0805836646438457,
+     "volatility": 0.09702732130205376,
+     "weights": {
+      "VTI": 0.4765,
+      "QQQ": 0.0016,
+      "AGG": 0.0971,
+      "AAPL": 0.015,
+      "VEA": 0.1098,
+      "CASH": 0.3
+     }
+    },
+    {
+     "key": "prior",
+     "label": "Assumptions only",
+     "status": "OPTIMAL",
+     "expected_return": 0.07364777697397437,
+     "volatility": 0.08172335794938106,
+     "weights": {
+      "VTI": 0.2511,
+      "NVDA": 0.0097,
+      "QQQ": 0.1295,
+      "AGG": 0.266,
+      "AAPL": 0.0225,
+      "VEA": 0.0211,
+      "CASH": 0.3001
+     }
+    },
+    {
+     "key": "tight",
+     "label": "Trust history half as much",
+     "status": "OPTIMAL",
+     "expected_return": 0.07736960187572683,
+     "volatility": 0.08919468092903082,
+     "weights": {
+      "VTI": 0.3776,
+      "NVDA": 0.0017,
+      "QQQ": 0.0624,
+      "AGG": 0.1732,
+      "AAPL": 0.0168,
+      "VEA": 0.0683,
+      "CASH": 0.3
+     }
+    },
+    {
+     "key": "loose",
+     "label": "Trust history twice as much",
+     "status": "OPTIMAL",
+     "expected_return": 0.0857195725016553,
+     "volatility": 0.1105323939812734,
+     "weights": {
+      "VTI": 0.5298,
+      "AGG": 0.0068,
+      "AAPL": 0.0135,
+      "VEA": 0.1567,
+      "CASH": 0.2932
+     }
+    },
+    {
+     "key": "history",
+     "label": "Past averages only",
+     "status": "OPTIMAL",
+     "expected_return": 0.09163011998046913,
+     "volatility": 0.14842175087768358,
+     "weights": {
+      "VTI": 0.311,
+      "NVDA": 0.1,
+      "AAPL": 0.1,
+      "VEA": 0.1718,
+      "GLD": 0.15,
+      "BTC/USD": 0.039,
+      "CASH": 0.1282
+     }
+    }
+   ],
+   "notes": [
+    "Cash earns the risk-free rate with zero volatility; it is not shrunk.",
+    "Expected-return assumptions: estimation@2.0.0#e109bd6d954a."
+   ]
+  },
+  "risk_after": [
+   [
+    "RSK-DIV-001",
+    "Holdings tend to fall together"
+   ]
+  ],
+  "conflict": null,
+  "sp500_aapl_weight": 0.08302797
+ }
+}

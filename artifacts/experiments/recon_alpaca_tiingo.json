@@ -1,0 +1,350 @@
+{
+  "generated": "2026-12-01T08:32:57+00:00",
+  "window": [
+    "2016-01-04",
+    "2026-11-27"
+  ],
+  "criterion": "median |alpaca_all/tiingo - 1| <= 0.1% and daily-return corr >= 0.999",
+  "all_pass": false,
+  "all_pass_since_2021_anchor_normalised": false,
+  "series": [
+    {
+      "symbol": "SPY",
+      "anchor_normalised_full": {
+        "days": 2742,
+        "median_abs_close_diff": 0.00012070732726032762,
+        "daily_return_corr": 0.9961985560016855,
+        "days_return_diff_over_0_5pct": 7
+      },
+      "anchor_normalised_since_2021": {
+        "days": 1483,
+        "median_abs_close_diff": 7.523205090642637e-05,
+        "daily_return_corr": 0.9999663513115131,
+        "days_return_diff_over_0_5pct": 0
+      },
+      "passes_since_2021": true,
+      "overlap_days": 2742,
+      "tiingo_only_days": 0,
+      "alpaca_only_days": 0,
+      "median_abs_close_diff": 0.00012070732726032762,
+      "p99_abs_close_diff": 0.010313592426225239,
+      "daily_return_corr": 0.9961985560016865,
+      "cagr_tiingo": 0.14350606580647907,
+      "cagr_alpaca_all": 0.14242780915798803,
+      "cagr_alpaca_split_only": 0.12540272159564814,
+      "passes": false
+    },
+    {
+      "symbol": "AGG",
+      "anchor_normalised_full": {
+        "days": 2742,
+        "median_abs_close_diff": 0.00010253436810431227,
+        "daily_return_corr": 0.9633571781442928,
+        "days_return_diff_over_0_5pct": 4
+      },
+      "anchor_normalised_since_2021": {
+        "days": 1483,
+        "median_abs_close_diff": 5.198281456408882e-05,
+        "daily_return_corr": 0.9999296088244845,
+        "days_return_diff_over_0_5pct": 0
+      },
+      "passes_since_2021": true,
+      "overlap_days": 2742,
+      "tiingo_only_days": 0,
+      "alpaca_only_days": 0,
+      "median_abs_close_diff": 0.003623793300253142,
+      "p99_abs_close_diff": 0.004613396454394534,
+      "daily_return_corr": 0.9633571781442929,
+      "cagr_tiingo": 0.017603321587079446,
+      "cagr_alpaca_all": 0.017525169812833363,
+      "cagr_alpaca_split_only": -0.010498968327445901,
+      "passes": false
+    },
+    {
+      "symbol": "TLT",
+      "anchor_normalised_full": {
+        "days": 2742,
+        "median_abs_close_diff": 0.00015191292686156377,
+        "daily_return_corr": 0.9999597720870914,
+        "days_return_diff_over_0_5pct": 0
+      },
+      "anchor_normalised_since_2021": {
+        "days": 1483,
+        "median_abs_close_diff": 9.412098067240748e-05,
+        "daily_return_corr": 0.9999891046410838,
+        "days_return_diff_over_0_5pct": 0
+      },
+      "passes_since_2021": true,
+      "overlap_days": 2742,
+      "tiingo_only_days": 0,
+      "alpaca_only_days": 0,
+      "median_abs_close_diff": 0.00015191292686150826,
+      "p99_abs_close_diff": 0.0017813455027243812,
+      "daily_return_corr": 0.9999597720870919,
+      "cagr_tiingo": -0.008521401881158686,
+      "cagr_alpaca_all": -0.008681122766515337,
+      "cagr_alpaca_split_only": -0.036195603855744496,
+      "passes": true
+    },
+    {
+      "symbol": "HYG",
+      "anchor_normalised_full": {
+        "days": 2742,
+        "median_abs_close_diff": 0.00019388041789508703,
+        "daily_return_corr": 0.9966563413573879,
+        "days_return_diff_over_0_5pct": 3
+      },
+      "anchor_normalised_since_2021": {
+        "days": 1483,
+        "median_abs_close_diff": 8.732815307399555e-05,
+        "daily_return_corr": 0.999881950063325,
+        "days_return_diff_over_0_5pct": 0
+      },
+      "passes_since_2021": true,
+      "overlap_days": 2742,
+      "tiingo_only_days": 0,
+      "alpaca_only_days": 0,
+      "median_abs_close_diff": 0.005264920792144356,
+      "p99_abs_close_diff": 0.0055589926899580165,
+      "daily_return_corr": 0.9966563413573879,
+      "cagr_tiingo": 0.05011719099494383,
+      "cagr_alpaca_all": 0.04971978533537014,
+      "cagr_alpaca_split_only": -0.0040799066756030955,
+      "passes": false
+    },
+    {
+      "symbol": "VNQ",
+      "anchor_normalised_full": {
+        "days": 2742,
+        "median_abs_close_diff": 0.0003286365290889881,
+        "daily_return_corr": 0.9802299594026602,
+        "days_return_diff_over_0_5pct": 6
+      },
+      "anchor_normalised_since_2021": {
+        "days": 1483,
+        "median_abs_close_diff": 0.00018936997829110958,
+        "daily_return_corr": 0.9999741555047753,
+        "days_return_diff_over_0_5pct": 0
+      },
+      "passes_since_2021": true,
+      "overlap_days": 2742,
+      "tiingo_only_days": 0,
+      "alpaca_only_days": 0,
+      "median_abs_close_diff": 0.0003286365290889881,
+      "p99_abs_close_diff": 0.001366360767978158,
+      "daily_return_corr": 0.9802299594026603,
+      "cagr_tiingo": 0.05900357811614576,
+      "cagr_alpaca_all": 0.05905950843319663,
+      "cagr_alpaca_split_only": 0.01855298993144716,
+      "passes": false
+    },
+    {
+      "symbol": "GLD",
+      "anchor_normalised_full": {
+        "days": 2742,
+        "median_abs_close_diff": 0.0,
+        "daily_return_corr": 0.9959410799545173,
+        "days_return_diff_over_0_5pct": 4
+      },
+      "anchor_normalised_since_2021": {
+        "days": 1483,
+        "median_abs_close_diff": 0.0,
+        "daily_return_corr": 0.9999954635396134,
+        "days_return_diff_over_0_5pct": 0
+      },
+      "passes_since_2021": true,
+      "overlap_days": 2742,
+      "tiingo_only_days": 0,
+      "alpaca_only_days": 0,
+      "median_abs_close_diff": 0.0,
+      "p99_abs_close_diff": 0.00033798583304588294,
+      "daily_return_corr": 0.9959410799545173,
+      "cagr_tiingo": 0.11423584203059045,
+      "cagr_alpaca_all": 0.11423584203059045,
+      "cagr_alpaca_split_only": 0.11423584203059045,
+      "passes": false
+    },
+    {
+      "symbol": "QQQ",
+      "anchor_normalised_full": {
+        "days": 2742,
+        "median_abs_close_diff": 0.0018606846750133244,
+        "daily_return_corr": 0.9999902412589454,
+        "days_return_diff_over_0_5pct": 0
+      },
+      "anchor_normalised_since_2021": {
+        "days": 1483,
+        "median_abs_close_diff": 0.00011358362769697816,
+        "daily_return_corr": 0.9999941513705138,
+        "days_return_diff_over_0_5pct": 0
+      },
+      "passes_since_2021": true,
+      "overlap_days": 2742,
+      "tiingo_only_days": 0,
+      "alpaca_only_days": 0,
+      "median_abs_close_diff": 0.0018606846750132688,
+      "p99_abs_close_diff": 0.0019957295741078384,
+      "daily_return_corr": 0.9999902412589454,
+      "cagr_tiingo": 0.18611193005943116,
+      "cagr_alpaca_all": 0.18631279083647279,
+      "cagr_alpaca_split_only": 0.17772998343247792,
+      "passes": false
+    },
+    {
+      "symbol": "KO",
+      "anchor_normalised_full": {
+        "days": 2742,
+        "median_abs_close_diff": 0.00013857924587057369,
+        "daily_return_corr": 0.9998223878564597,
+        "days_return_diff_over_0_5pct": 2
+      },
+      "anchor_normalised_since_2021": {
+        "days": 1483,
+        "median_abs_close_diff": 0.000142262945804994,
+        "daily_return_corr": 0.9999752307067074,
+        "days_return_diff_over_0_5pct": 0
+      },
+      "passes_since_2021": true,
+      "overlap_days": 2742,
+      "tiingo_only_days": 0,
+      "alpaca_only_days": 0,
+      "median_abs_close_diff": 0.005440035298477197,
+      "p99_abs_close_diff": 0.005821629457489177,
+      "daily_return_corr": 0.9998223878564597,
+      "cagr_tiingo": 0.11288618861505362,
+      "cagr_alpaca_all": 0.11284769856880383,
+      "cagr_alpaca_split_only": 0.07931243544957867,
+      "passes": false
+    },
+    {
+      "symbol": "JPM",
+      "anchor_normalised_full": {
+        "days": 2742,
+        "median_abs_close_diff": 0.00022783212595733904,
+        "daily_return_corr": 0.9999944828583043,
+        "days_return_diff_over_0_5pct": 0
+      },
+      "anchor_normalised_since_2021": {
+        "days": 1483,
+        "median_abs_close_diff": 0.0001935551449292472,
+        "daily_return_corr": 0.999998041036353,
+        "days_return_diff_over_0_5pct": 0
+      },
+      "passes_since_2021": true,
+      "overlap_days": 2742,
+      "tiingo_only_days": 0,
+      "alpaca_only_days": 0,
+      "median_abs_close_diff": 0.00022783212595733904,
+      "p99_abs_close_diff": 0.0006008106216192787,
+      "daily_return_corr": 0.9999944828583045,
+      "cagr_tiingo": 0.19132400163480257,
+      "cagr_alpaca_all": 0.19129613442817472,
+      "cagr_alpaca_split_only": 0.16077954434085862,
+      "passes": true
+    },
+    {
+      "symbol": "XOM",
+      "anchor_normalised_full": {
+        "days": 2742,
+        "median_abs_close_diff": 0.00020897962510696422,
+        "daily_return_corr": 0.9968658598549727,
+        "days_return_diff_over_0_5pct": 2
+      },
+      "anchor_normalised_since_2021": {
+        "days": 1483,
+        "median_abs_close_diff": 0.00012378062982976168,
+        "daily_return_corr": 0.9999946436435305,
+        "days_return_diff_over_0_5pct": 0
+      },
+      "passes_since_2021": true,
+      "overlap_days": 2742,
+      "tiingo_only_days": 0,
+      "alpaca_only_days": 0,
+      "median_abs_close_diff": 0.00020897962510701973,
+      "p99_abs_close_diff": 0.0006481733227018682,
+      "daily_return_corr": 0.9968658598549726,
+      "cagr_tiingo": 0.11553242284917564,
+      "cagr_alpaca_all": 0.11547863428758753,
+      "cagr_alpaca_split_only": 0.06894827140466986,
+      "passes": false
+    },
+    {
+      "symbol": "O",
+      "anchor_normalised_full": {
+        "days": 2742,
+        "median_abs_close_diff": 0.03192052133543921,
+        "daily_return_corr": 0.9992531289629049,
+        "days_return_diff_over_0_5pct": 1
+      },
+      "anchor_normalised_since_2021": {
+        "days": 1483,
+        "median_abs_close_diff": 0.00021041388108045123,
+        "daily_return_corr": 0.9976160113962328,
+        "days_return_diff_over_0_5pct": 1
+      },
+      "passes_since_2021": false,
+      "overlap_days": 2742,
+      "tiingo_only_days": 0,
+      "alpaca_only_days": 0,
+      "median_abs_close_diff": 0.027316017273952498,
+      "p99_abs_close_diff": 0.028071788764522168,
+      "daily_return_corr": 0.9992531289629049,
+      "cagr_tiingo": 0.06730947053536673,
+      "cagr_alpaca_all": 0.06419654577562861,
+      "cagr_alpaca_split_only": 0.015486709145021482,
+      "passes": false
+    },
+    {
+      "symbol": "NVDA",
+      "anchor_normalised_full": {
+        "days": 2742,
+        "median_abs_close_diff": 4.957222873913647e-05,
+        "daily_return_corr": 0.9999855432482011,
+        "days_return_diff_over_0_5pct": 0
+      },
+      "anchor_normalised_since_2021": {
+        "days": 1483,
+        "median_abs_close_diff": 3.376169801572182e-05,
+        "daily_return_corr": 0.999989576001544,
+        "days_return_diff_over_0_5pct": 0
+      },
+      "passes_since_2021": true,
+      "overlap_days": 2742,
+      "tiingo_only_days": 0,
+      "alpaca_only_days": 0,
+      "median_abs_close_diff": 4.957222873902545e-05,
+      "p99_abs_close_diff": 0.00037494681321709205,
+      "daily_return_corr": 0.9999855432482011,
+      "cagr_tiingo": 0.6193379729296002,
+      "cagr_alpaca_all": 0.6193619726578325,
+      "cagr_alpaca_split_only": 0.6153649966324863,
+      "passes": true
+    },
+    {
+      "symbol": "AAPL",
+      "anchor_normalised_full": {
+        "days": 2742,
+        "median_abs_close_diff": 5.973605930659209e-05,
+        "daily_return_corr": 0.9999724100293931,
+        "days_return_diff_over_0_5pct": 0
+      },
+      "anchor_normalised_since_2021": {
+        "days": 1483,
+        "median_abs_close_diff": 5.39249432061073e-05,
+        "daily_return_corr": 0.9999877793703275,
+        "days_return_diff_over_0_5pct": 0
+      },
+      "passes_since_2021": true,
+      "overlap_days": 2742,
+      "tiingo_only_days": 0,
+      "alpaca_only_days": 0,
+      "median_abs_close_diff": 5.973605930653658e-05,
+      "p99_abs_close_diff": 0.00031205854706558634,
+      "daily_return_corr": 0.9999724100293929,
+      "cagr_tiingo": 0.28328197582353254,
+      "cagr_alpaca_all": 0.2832797588053222,
+      "cagr_alpaca_split_only": 0.2707541774482245,
+      "passes": true
+    }
+  ]
+}

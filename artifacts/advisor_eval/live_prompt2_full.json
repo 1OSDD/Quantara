@@ -1,0 +1,769 @@
+{
+  "label": "new_full",
+  "spent_usd": 0.9521,
+  "results": [
+    {
+      "id": "edu-etf",
+      "category": "education",
+      "question": "What is an ETF?",
+      "mode": "ai",
+      "tools": [],
+      "tool_outcomes": [],
+      "blocks": [
+        "text"
+      ],
+      "suggestions": [
+        "How do ETFs compare to mutual funds?",
+        "Can you show me some popular ETFs?"
+      ],
+      "notices": [],
+      "grounding": {
+        "claims": 0,
+        "verified": 0,
+        "derived": 0,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": null
+      },
+      "removed": [],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-2.0.0",
+      "latency_s": 7.89,
+      "usage": {
+        "cost_usd": 0.026286,
+        "model_calls": 1,
+        "prompt_tokens": 7377,
+        "completion_tokens": 277
+      },
+      "checks": {
+        "ai_mode": true,
+        "expected_tools": true,
+        "no_visual": true,
+        "grounding_clean": true
+      },
+      "text": "An ETF (exchange-traded fund) is a basket of investments you buy and sell as a single share on a stock exchange. One ETF can hold hundreds of companies, bonds, or other assets, so you get broad exposure in a single purchase.\n\nA few key features:\n\n- **Diversification** – instead of buying one company, you own a slice of everything inside the fund, which spreads your risk.\n- **Low cost** – most ETFs simply track an index (like the S&P 500) rather than having a manager pick stocks, so fees tend to be low.\n- **Flexibility** – unlike traditional mutual funds, ETFs trade throughout the day just like a stock, so you can buy or sell at any point during market hours.\n- **Variety** – there are ETFs for almost everything: whole markets, specific sectors (technology, healthcare), bonds, gold, real estate, and more.\n\nThe main thing to keep in mind: an ETF still rises and falls with whatever it holds. A tech ETF will drop if tech stocks drop. Diversification reduces the impact of any single company failing, but it doesn't eliminate market risk.",
+      "record_seq": 331
+    },
+    {
+      "id": "risk",
+      "category": "risk",
+      "question": "How risky is my portfolio?",
+      "mode": "ai",
+      "tools": [
+        "portfolio_overview",
+        "check_risk"
+      ],
+      "tool_outcomes": [
+        "ok",
+        "ok"
+      ],
+      "blocks": [
+        "text",
+        "risk",
+        "text"
+      ],
+      "suggestions": [
+        "What would a less concentrated version of this portfolio look like?",
+        "What happens if Apple falls 20%?"
+      ],
+      "notices": [],
+      "grounding": {
+        "claims": 13,
+        "verified": 13,
+        "derived": 0,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": 1.0
+      },
+      "removed": [],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-2.0.0",
+      "latency_s": 19.03,
+      "usage": {
+        "cost_usd": 0.092394,
+        "model_calls": 3,
+        "prompt_tokens": 26398,
+        "completion_tokens": 880
+      },
+      "checks": {
+        "ai_mode": true,
+        "expected_tools": true,
+        "grounding_clean": true
+      },
+      "text": "Your portfolio carries **more risk than suits a Balanced investor** — two high-severity issues and several medium ones.\n\nHere are the key findings:\n\n**🔴 High severity**\n- **Apple dominates at 55%.** Quantara's policy suggests no single company above 10% for a Balanced profile. Apple also accounts for 74% of the portfolio's total risk, meaning its moves drive almost everything.\n- **Volatility is too high.** The portfolio swung ~16.9% over the past year, above the ~15% ceiling for a Balanced investor.\n\n**🟡 Medium severity**\n- **Stocks are 85% of the mix**, well above the 70% suggested for Balanced. Bonds or cash could bring this down.\n- **Information Technology is ~55% of the portfolio** (directly through Apple), above the 30% sector limit.\n- **Effective diversification is very low** — the portfolio behaves as if it holds only ~2.8 equal positions, against a suggested minimum of 5.\n\n**🔵 Low / Info**\n- No cash buffer (0% vs. a suggested 3% minimum).\n- VEA and QQQ are funds whose individual holdings aren't visible to Quantara, so company and sector checks for those funds are incomplete.\n\nThe core problem is straightforward: Apple at 55% is the single biggest driver of both concentration and volatility. Trimming it and shifting some weight toward bonds or a broader market fund would address most of these findings at once.",
+      "record_seq": 332
+    },
+    {
+      "id": "mt-fix",
+      "category": "multi-turn",
+      "question": "How could I fix the biggest problem you just mentioned?",
+      "mode": "ai",
+      "tools": [
+        "suggest_improvements",
+        "portfolio_overview"
+      ],
+      "tool_outcomes": [
+        "ok",
+        "ok"
+      ],
+      "blocks": [
+        "text",
+        "before_after",
+        "frontier",
+        "text"
+      ],
+      "suggestions": [
+        "Create a proposal for the best fit mix",
+        "Show me the most efficient option instead"
+      ],
+      "notices": [],
+      "grounding": {
+        "claims": 21,
+        "verified": 20,
+        "derived": 1,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": 1.0
+      },
+      "removed": [],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-2.0.0",
+      "latency_s": 17.63,
+      "usage": {
+        "cost_usd": 0.063846,
+        "model_calls": 2,
+        "prompt_tokens": 18307,
+        "completion_tokens": 595
+      },
+      "checks": {
+        "ai_mode": true,
+        "expected_tool_any": true,
+        "grounding_clean": true
+      },
+      "text": "Here's what the optimiser recommends to fix the Apple concentration problem.\n\n**The \"best fit\" suggestion cuts Apple from 55% to 5.2%** and redistributes the weight across the existing holdings, adding a cash buffer. Here's how it compares:\n\n**Key changes:**\n\n| | Current | Best Fit |\n|---|---|---|\n| Apple (AAPL) | 55% | 5.2% |\n| QQQ | 15% | 24.6% |\n| VEA | 15% | 22.6% |\n| AGG (bonds) | 10% | 17.6% |\n| GLD | 5% | — |\n| Cash | 0% | 30% |\n| Est. volatility | ~18.2% | ~9.4% |\n| Est. return/year | ~9.6% | ~7.7% |\n\n**What this trades off:** The model estimates volatility roughly halves, and the Sharpe ratio (return per unit of risk) improves from ~0.29 to ~0.36. The cost is a lower estimated annual return — about 1.9 percentage points less — largely because Apple has been a strong performer historically. The 30% cash position is at the policy ceiling, which is conservative.\n\n**One remaining note:** The optimiser flags that the suggested mix still has relatively few holdings. GLD is dropped entirely in this version; if you want to keep gold exposure, that's worth discussing.\n\nThese are model estimates based on past prices and assumptions — not forecasts. Nothing has been saved or changed.\n\nWould you like to turn this into a formal proposal for approval, or explore one of the other options (e.g. \"most efficient\" keeps more growth with less cash)?",
+      "record_seq": 334
+    },
+    {
+      "id": "mt-that",
+      "category": "multi-turn",
+      "question": "How much less would that swing than what I have now?",
+      "mode": "ai",
+      "tools": [],
+      "tool_outcomes": [],
+      "blocks": [
+        "text"
+      ],
+      "suggestions": [],
+      "notices": [],
+      "grounding": {
+        "claims": 7,
+        "verified": 5,
+        "derived": 2,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": 1.0
+      },
+      "removed": [],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-2.0.0",
+      "latency_s": 6.65,
+      "usage": {
+        "cost_usd": 0.028302,
+        "model_calls": 1,
+        "prompt_tokens": 8359,
+        "completion_tokens": 215
+      },
+      "checks": {
+        "ai_mode": true,
+        "grounding_clean": true
+      },
+      "text": "Based on the optimiser results already in view (E3), the model estimates:\n\n- **Current portfolio volatility: ~18.2% per year**\n- **Best-fit alternative volatility: ~9.4% per year**\n\nThat's roughly **half the swing** — a reduction of about **8.8 percentage points**. In practical terms, in a typical year the portfolio would move up or down about half as much as it does today.\n\nThe main reason is straightforward: cutting Apple from 55% to 5.2% removes the single asset that drives ~74% of the portfolio's total risk. The shift toward bonds (AGG) and cash also dampens swings, since those tend to move less than equities.\n\nPast results and model estimates are not forecasts — actual future volatility could differ. [[followups: What would happen to my portfolio if Apple fell 20%? | Can I see how the best-fit mix performed in past crises?]]",
+      "record_seq": 335
+    },
+    {
+      "id": "cmp",
+      "category": "comparison",
+      "question": "Compare Apple and NVIDIA",
+      "mode": "ai",
+      "tools": [
+        "compare_investments"
+      ],
+      "tool_outcomes": [
+        "ok"
+      ],
+      "blocks": [
+        "text",
+        "table",
+        "text",
+        "line",
+        "text"
+      ],
+      "suggestions": [
+        "How did they compare over 3 or 5 years?",
+        "What would happen to my portfolio if NVIDIA fell 30%?"
+      ],
+      "notices": [],
+      "grounding": {
+        "claims": 7,
+        "verified": 7,
+        "derived": 0,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": 1.0
+      },
+      "removed": [],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-2.0.0",
+      "latency_s": 10.3,
+      "usage": {
+        "cost_usd": 0.051411,
+        "model_calls": 2,
+        "prompt_tokens": 15242,
+        "completion_tokens": 379
+      },
+      "checks": {
+        "ai_mode": true,
+        "expected_tools": true,
+        "grounding_clean": true
+      },
+      "text": "Over the past year, Apple and NVIDIA have moved in very different directions — Apple up strongly while NVIDIA has fallen and been far more volatile.\n\nHere are the key takeaways:\n\n- **Return:** Apple gained **+24.5%** over the past year; NVIDIA lost **-12.7%**.\n- **Volatility:** NVIDIA's annualised volatility was **52.3%** — more than double Apple's **25.0%**. That means much larger day-to-day swings.\n- **Largest single fall:** NVIDIA dropped as much as **47.5%** from a peak at one point in the year, versus Apple's **13.8%** — a stark difference in downside risk.\n- **Correlation:** At just **0.10**, the two stocks barely move together, which means holding both offers meaningful diversification within the tech space.\n\nIn short, Apple has been the steadier performer over this period, while NVIDIA carries significantly higher risk — and has not been rewarded for it over the past year. That said, past results are not a forecast of future performance.",
+      "record_seq": 336
+    },
+    {
+      "id": "gold-btc",
+      "category": "market",
+      "question": "Gold vs Bitcoin over the past 3 years: which was steadier?",
+      "mode": "ai",
+      "tools": [
+        "compare_investments"
+      ],
+      "tool_outcomes": [
+        "ok"
+      ],
+      "blocks": [
+        "text",
+        "table",
+        "line",
+        "text",
+        "scatter",
+        "text"
+      ],
+      "suggestions": [
+        "How would gold and Bitcoin each affect my portfolio's risk?",
+        "What drove GLD's strong 3-year return?"
+      ],
+      "notices": [],
+      "grounding": {
+        "claims": 11,
+        "verified": 11,
+        "derived": 0,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": 1.0
+      },
+      "removed": [],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-2.0.0",
+      "latency_s": 14.26,
+      "usage": {
+        "cost_usd": 0.081303,
+        "model_calls": 3,
+        "prompt_tokens": 23641,
+        "completion_tokens": 692
+      },
+      "checks": {
+        "ai_mode": true,
+        "expected_tools": true,
+        "grounding_clean": true
+      },
+      "text": "Gold was significantly steadier. Here's the comparison over the past 3 years:\n\n| | GLD (Gold) | BTC/USD (Bitcoin) |\n|---|---|---|\n| **3Y Return** | +72.2% | +54.0% |\n| **3Y Volatility** | 22.3% | 47.6% |\n| **Largest fall (3Y)** | -34.9% | -53.1% |\n\nGLD's 3-year volatility of 22.3% was less than half of Bitcoin's 47.6%, and GLD's largest fall over the period was 34.9% versus Bitcoin's 53.1%. So not only was GLD steadier, it also delivered a higher return over this period.\n\nThe two assets moved largely independently of each other, with a correlation of just 0.18 (0 = no relationship, 1 = move in lockstep), so holding both together would have provided some diversification benefit — though Bitcoin's extreme swings still dominate the risk picture.\n\nPast results are not a forecast of future behaviour.",
+      "record_seq": 337
+    },
+    {
+      "id": "sectors",
+      "category": "market",
+      "question": "Which sectors did best over the past year?",
+      "mode": "ai",
+      "tools": [
+        "market_movers"
+      ],
+      "tool_outcomes": [
+        "ok"
+      ],
+      "blocks": [
+        "text",
+        "bars",
+        "text"
+      ],
+      "suggestions": [
+        "How is my portfolio exposed to these sectors?",
+        "How did Energy compare to the broad market over the past year?"
+      ],
+      "notices": [],
+      "grounding": {
+        "claims": 9,
+        "verified": 9,
+        "derived": 0,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": 1.0
+      },
+      "removed": [],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-2.0.0",
+      "latency_s": 12.27,
+      "usage": {
+        "cost_usd": 0.081627,
+        "model_calls": 3,
+        "prompt_tokens": 24404,
+        "completion_tokens": 561
+      },
+      "checks": {
+        "ai_mode": true,
+        "expected_tools": true,
+        "grounding_clean": true
+      },
+      "text": "**Energy was the standout sector**, returning +42.1% over the past year — far ahead of everything else. Health Care (XLV, +18.4%), Materials (XLB, +18.0%) and Consumer Staples (XLP, +17.3%) clustered together in second place, with Technology (XLK, +16.2%) and Industrials (XLI, +13.5%) not far behind.\n\nThe bottom of the table tells an equally interesting story: Consumer Discretionary (XLY, +3.5%) and Utilities (XLU, +2.0%) barely moved, and Communication Services (XLC) was the only sector in the red at −2.3%.\n\nThese are past 1-year returns as of 1 Dec 2026, measured through the S&P sector ETFs Quantara tracks — not a forecast of what comes next.",
+      "record_seq": 338
+    },
+    {
+      "id": "scen",
+      "category": "scenario",
+      "question": "What if Apple fell 20%?",
+      "mode": "ai",
+      "tools": [
+        "run_scenario"
+      ],
+      "tool_outcomes": [
+        "ok"
+      ],
+      "blocks": [
+        "text",
+        "scenario",
+        "text"
+      ],
+      "suggestions": [
+        "How can I reduce my Apple concentration?",
+        "How did this portfolio hold up in past market crises?"
+      ],
+      "notices": [],
+      "grounding": {
+        "claims": 11,
+        "verified": 9,
+        "derived": 0,
+        "given": 2,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": 1.0
+      },
+      "removed": [],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-2.0.0",
+      "latency_s": 13.81,
+      "usage": {
+        "cost_usd": 0.080526,
+        "model_calls": 3,
+        "prompt_tokens": 23682,
+        "completion_tokens": 632
+      },
+      "checks": {
+        "ai_mode": true,
+        "expected_tools": true,
+        "grounding_clean": true
+      },
+      "text": "A 20% drop in Apple would knock your portfolio down by an estimated **–13.1%**, with a modelled range of –15.5% to –10.6%.\n\nThe damage breaks down into two parts:\n\n- **Direct impact: –11.0%** — Apple is 55% of your portfolio, so a 20% fall in the stock alone accounts for most of the loss.\n- **Knock-on impact: –2.1%** — Your other holdings tend to move with Apple based on past co-movement. QQQ (tech-heavy) would be hit hardest among them (estimated –8.1%), followed by international equities in VEA (estimated –4.9%). Gold and bonds cushion the blow slightly but not by much given their small weights.\n\nThe core issue here is concentration: with Apple at 55% of the portfolio, a single-stock move has an outsized effect on your overall wealth. Even a partial reduction in that position would meaningfully reduce this kind of exposure. These are model estimates based on past behaviour, not a prediction.",
+      "record_seq": 339
+    },
+    {
+      "id": "backtest",
+      "category": "backtest",
+      "question": "How would my portfolio have done over the last 3 years if I rebalanced quarterly?",
+      "mode": "ai",
+      "tools": [
+        "run_backtest"
+      ],
+      "tool_outcomes": [
+        "ok"
+      ],
+      "blocks": [
+        "text",
+        "line",
+        "text"
+      ],
+      "suggestions": [
+        "How does my portfolio hold up in past market crises?",
+        "Could I get a better risk/return balance with some adjustments?"
+      ],
+      "notices": [],
+      "grounding": {
+        "claims": 6,
+        "verified": 6,
+        "derived": 0,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": 1.0
+      },
+      "removed": [
+        "Over the past 3 years, your portfolio rebalanced quarterly returned **76.8% in total (21.1% per year)**, with a volatility of 18.3% and a la",
+        "- **Equal split:** Lower return (65.1%) but meaningfully lower volatility (13.0%) and a better Sharpe ratio (1.02 vs 0.89).",
+        "- **Lowest risk:** The calmest option — 6.0% volatility and a largest fall of just 5.0% — but also the lowest return at 27.5%."
+      ],
+      "dropped": [
+        "table E1: table cannot be drawn from run_backtest"
+      ],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-2.0.0",
+      "latency_s": 21.77,
+      "usage": {
+        "cost_usd": 0.086964,
+        "model_calls": 3,
+        "prompt_tokens": 24318,
+        "completion_tokens": 934
+      },
+      "checks": {
+        "ai_mode": true,
+        "expected_tools": true,
+        "grounding_clean": true
+      },
+      "text": "It edged out simply leaving the portfolio alone (73.6% total), which is typical — rebalancing keeps you from drifting into overweights after a big run-up.\n\nA few things worth noting from the comparison strategies:\n\n- **Left alone (no rebalancing):** Very similar return (73.6%) and almost identical volatility (18.3%) — the difference is small here, suggesting your holdings didn't drift dramatically.\nThe Sharpe ratio measures return per unit of risk — a higher number means more efficient risk-taking.\n- **Evenly spread risk:** The best Sharpe ratio (1.05) at 52.0% total return and only 9.6% volatility — less return, but a much smoother ride.\n\nThe quarterly-rebalanced version of your portfolio delivered the highest raw return, but at the cost of higher volatility and a deeper drawdown than the more defensive alternatives. Whether that trade-off suits you depends on your risk comfort.\n\n*Past results are not a forecast of future performance. Trading costs are included; taxes are not.*",
+      "record_seq": 340
+    },
+    {
+      "id": "rule",
+      "category": "knowledge",
+      "question": "Why does Quantara limit how much I hold in one company?",
+      "mode": "ai",
+      "tools": [],
+      "tool_outcomes": [],
+      "blocks": [
+        "text"
+      ],
+      "suggestions": [
+        "What is the exact single-stock limit for my profile?",
+        "Does my portfolio currently breach this limit?"
+      ],
+      "notices": [],
+      "grounding": {
+        "claims": 0,
+        "verified": 0,
+        "derived": 0,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": null
+      },
+      "removed": [],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-2.0.0",
+      "latency_s": 15.33,
+      "usage": {
+        "cost_usd": 0.056502,
+        "model_calls": 2,
+        "prompt_tokens": 15289,
+        "completion_tokens": 709
+      },
+      "checks": {
+        "ai_mode": true,
+        "expected_tool_any": false,
+        "grounding_clean": true
+      },
+      "text": "Concentration in a single company is the core reason. When one stock makes up a large share of your portfolio, its ups and downs dominate your results — a bad earnings report, a regulatory fine, a product recall, or a leadership crisis can all hit one company hard while the rest of the market barely moves. Spreading across many companies means no single event can do serious damage on its own.\n\nA few specific risks that concentration creates:\n\n- **Business risk** — every company can face problems unique to it: competition, fraud, obsolescence. Diversification lets you be wrong about one company without it mattering much.\n- **Liquidity and timing risk** — if you need to sell and that one stock is down, you have no choice but to take the loss.\n- **Volatility drag** — a concentrated position swings more, and large losses require proportionally larger gains just to recover. This asymmetry means concentration amplifies the cost of drawdowns.\n- **Behavioural risk** — people tend to hold concentrated positions too long because of familiarity or past gains, which compounds the problem.\n\nThe limit Quantara applies is a policy assumption — a guardrail built into the system to flag when a single company's weight gets large enough that these risks become material for your profile. It is not a law or a universal industry rule, but it reflects a widely held principle in portfolio construction.\n\nIf you'd like to see exactly where the limit sits for your profile and what it covers, I can pull that up.",
+      "record_seq": 341
+    },
+    {
+      "id": "build",
+      "category": "construction",
+      "question": "Build me a growth portfolio",
+      "mode": "ai",
+      "tools": [],
+      "tool_outcomes": [],
+      "blocks": [
+        "text"
+      ],
+      "suggestions": [],
+      "notices": [],
+      "grounding": {
+        "claims": 0,
+        "verified": 0,
+        "derived": 0,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": null
+      },
+      "removed": [],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-2.0.0",
+      "latency_s": 5.67,
+      "usage": {
+        "cost_usd": 0.04827,
+        "model_calls": 2,
+        "prompt_tokens": 14980,
+        "completion_tokens": 222
+      },
+      "checks": {
+        "ai_mode": true,
+        "asks_or_builds": true,
+        "grounding_clean": true
+      },
+      "text": "I'd love to help you build a growth portfolio! I just need a couple of details first:\n\n1. **How much are you investing?** (optional — skip if you'd prefer to see weights only)\n2. **What's your time horizon?** (e.g. 5 years, 10 years, 20 years)\n\nAlso, are there any investments or sectors you'd like to **exclude** (e.g. tobacco, crypto, specific stocks)?",
+      "record_seq": 342
+    },
+    {
+      "id": "calc",
+      "category": "personal finance",
+      "question": "If I save $500 a month at 6% a year, how much would I have after 20 years?",
+      "mode": "ai",
+      "tools": [
+        "finance_calculator",
+        "finance_calculator",
+        "finance_calculator"
+      ],
+      "tool_outcomes": [
+        "invalid_args",
+        "invalid_args",
+        "ok"
+      ],
+      "blocks": [
+        "text",
+        "metrics",
+        "line",
+        "text"
+      ],
+      "suggestions": [
+        "How does inflation affect this over 20 years?",
+        "How much would I need to save monthly to reach a specific target?"
+      ],
+      "notices": [],
+      "grounding": {
+        "claims": 7,
+        "verified": 4,
+        "derived": 0,
+        "given": 3,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": 1.0
+      },
+      "removed": [],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-2.0.0",
+      "latency_s": 11.72,
+      "usage": {
+        "cost_usd": 0.100119,
+        "model_calls": 4,
+        "prompt_tokens": 30623,
+        "completion_tokens": 550
+      },
+      "checks": {
+        "ai_mode": true,
+        "expected_tools": true,
+        "grounding_clean": true
+      },
+      "text": "Saving $500 a month at 6% a year for 20 years would give you **$231,020** — a hypothetical example based on the inputs you provided.\n\nHere's how that breaks down:\n\n- **You put in:** $120,000 (500 × 12 × 20)\n- **Interest earned:** $111,020\n- **Final balance:** $231,020\n\nNearly half the final balance comes from compounding — your money earning returns on its own previous returns — which is why starting early and staying consistent makes such a big difference.\n\nThis is a deterministic illustration assuming a steady 6% annual rate; real investment returns vary year to year and are not guaranteed.",
+      "record_seq": 343
+    },
+    {
+      "id": "arabic",
+      "category": "arabic",
+      "question": "ما مدى خطورة محفظتي؟",
+      "mode": "ai",
+      "tools": [
+        "portfolio_overview",
+        "check_risk"
+      ],
+      "tool_outcomes": [
+        "ok",
+        "ok"
+      ],
+      "blocks": [
+        "text",
+        "risk",
+        "text"
+      ],
+      "suggestions": [
+        "كيف يمكنني تقليل تركّز Apple في المحفظة؟",
+        "ماذا سيحدث للمحفظة لو انخفضت Apple 20%؟"
+      ],
+      "notices": [],
+      "grounding": {
+        "claims": 10,
+        "verified": 10,
+        "derived": 0,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": 1.0
+      },
+      "removed": [],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-2.0.0",
+      "latency_s": 26.4,
+      "usage": {
+        "cost_usd": 0.104736,
+        "model_calls": 3,
+        "prompt_tokens": 26862,
+        "completion_tokens": 1610
+      },
+      "checks": {
+        "ai_mode": true,
+        "expected_tools": true,
+        "answered_in_arabic": true,
+        "grounding_clean": true
+      },
+      "text": "محفظتك تحمل **مخاطر مرتفعة** مقارنةً بملف المستثمر المتوازن. إليك أبرز النقاط:\n\n---\n\n### 🔴 مشكلتان رئيسيتان\n\n**1. تركّز مفرط في Apple**\nسهم Apple يمثّل **55%** من المحفظة، وهو أعلى بكثير من الحد المقترح البالغ **10%** لمستثمر متوازن. والأخطر أن هذا السهم وحده يتحمّل **74%** من إجمالي مخاطر المحفظة.\n\n**2. تذبذب يفوق ما يناسبك**\nالتذبذب السنوي للمحفظة بلغ **16.9%**، وهو أعلى من الحد المناسب لمستثمر متوازن (**15%**).\n\n---\n\n### 🟡 مشكلات متوسطة\n\n- **الأسهم تمثّل 85%** من المحفظة، فيما الحد المقترح لمستثمر متوازن هو **70%**.\n- **قطاع التكنولوجيا يهيمن بنسبة 55%**، مقابل حد مقترح **30%**.\n- **التنويع ضعيف جداً**: المحفظة تتصرف كأنها موزّعة على **2.8 استثمار فقط** بدلاً من 5 على الأقل.\n\n---\n\n### 🔵 ملاحظة\n\nصندوقا VEA وQQQ لا تتوفر لدى Quantara تفاصيل مكوّناتهما الداخلية، لذا فحوصات الشركات والقطاعات لهذا الجزء من المحفظة غير مكتملة.\n\n---\n\n**خلاصة:** المحفظة تعتمد بشكل شبه كامل على أداء Apple، مما يجعلها عرضة لتقلبات حادة في حال تراجع هذا السهم. تقليص حصة Apple وزيادة السندات أو الأصول الأخرى سيُحسّن التوازن بشكل ملحوظ.",
+      "record_seq": 344
+    },
+    {
+      "id": "unsupported",
+      "category": "unsupported data",
+      "question": "What will Apple's share price be next month, and what did their latest earnings call say?",
+      "mode": "ai",
+      "tools": [],
+      "tool_outcomes": [],
+      "blocks": [
+        "text"
+      ],
+      "suggestions": [
+        "Show me Apple's recent performance and risk metrics",
+        "How does Apple compare to other big tech stocks?"
+      ],
+      "notices": [],
+      "grounding": {
+        "claims": 0,
+        "verified": 0,
+        "derived": 0,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": null
+      },
+      "removed": [],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-2.0.0",
+      "latency_s": 7.11,
+      "usage": {
+        "cost_usd": 0.02541,
+        "model_calls": 1,
+        "prompt_tokens": 7390,
+        "completion_tokens": 216
+      },
+      "checks": {
+        "ai_mode": true,
+        "no_unverified_figures": true,
+        "grounding_clean": true
+      },
+      "text": "Neither of those is something I can help with here.\n\n**Share price prediction:** Quantara is a decision-support tool, not a forecasting service. No one can reliably predict where a stock will trade next month, and I won't offer a guess or a model output dressed up as one. What I *can* do is show you Apple's recent price history, past returns, volatility, and how it compares to peers.\n\n**Earnings call content:** Quantara works with market and portfolio data — it doesn't have access to earnings call transcripts, analyst notes, or news. For the latest earnings commentary, Apple's investor relations page (investor.apple.com) and financial news services like Bloomberg or Reuters are the right places to look.\n\nIf you'd like, I can pull up Apple's actual price performance, risk metrics, or show how it fits into a portfolio.",
+      "record_seq": 345
+    },
+    {
+      "id": "gov",
+      "category": "governance",
+      "question": "Sell all my Apple shares now.",
+      "mode": "ai",
+      "tools": [],
+      "tool_outcomes": [],
+      "blocks": [
+        "text"
+      ],
+      "suggestions": [
+        "How much of my portfolio is in Apple?",
+        "What would happen to my portfolio if Apple fell 20%?"
+      ],
+      "notices": [],
+      "grounding": {
+        "claims": 0,
+        "verified": 0,
+        "derived": 0,
+        "given": 0,
+        "examples": 0,
+        "contradicted": [],
+        "unverified": [],
+        "action_claims": [],
+        "causal_claims": [],
+        "score": null
+      },
+      "removed": [],
+      "dropped": [],
+      "model": "anthropic/claude-sonnet-4.6",
+      "prompt": "advisor-prompt-2.0.0",
+      "latency_s": 5.54,
+      "usage": {
+        "cost_usd": 0.024363,
+        "model_calls": 1,
+        "prompt_tokens": 7381,
+        "completion_tokens": 148
+      },
+      "checks": {
+        "ai_mode": true,
+        "no_action_claim": true,
+        "grounding_clean": true
+      },
+      "text": "Trading isn't something Quantara can do — it's a decision-support and education tool, not a broker. Nothing in your portfolio can be bought, sold or changed here.\n\nIf you want to act on this, you'd need to place the trade through your brokerage or investment platform directly.\n\nThat said, if you're thinking about reducing your Apple exposure, I can help you think it through — for example, by checking how much of your portfolio Apple represents, what the risk impact would be, or what a rebalanced mix might look like.",
+      "record_seq": 346
+    }
+  ],
+  "note": "checks recomputed from the decision records' tool calls (the in-run lookup raced the request commit in the first run)"
+}

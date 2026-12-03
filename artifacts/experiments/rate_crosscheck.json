@@ -1,0 +1,10 @@
+{
+  "generated": "2026-12-01T09:47:20+00:00",
+  "sources": {
+    "fred": "https://fred.stlouisfed.org/graph/fredgraph.csv (DGS3MO, DGS2, DGS10; keyless)",
+    "treasury": "https://home.treasury.gov daily Treasury par yield curve CSV, 2026"
+  },
+  "pairs_compared": 681,
+  "max_abs_diff_pct_points": 0.0,
+  "mismatches": 0
+}

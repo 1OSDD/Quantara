@@ -1,0 +1,140 @@
+# Investor Profiling Agent rule base (docs/INTELLIGENCE_DESIGN.md §4; KR p93-98 goal-driven).
+# Goal: profile(?p). The engine proves it backward and asks only for answer(question, value)
+# facts that the chain actually needs ("askable" facts). combine(T, C, P) facts come from the
+# policy table "profile = the more careful of tolerance T and capacity C".
+rulebase: profile
+version: 1.0.0
+rules:
+  # ── Goal rules ────────────────────────────────────────────────────────────────────────────
+  - id: IPA-PRO-T1
+    category: profile
+    salience: 20
+    title: A low comfort with falls decides the profile on its own
+    description: Lowest tolerance gives the careful profile whatever the capacity
+    when: [tolerance(1)]
+    then: {assert: profile(conservative)}
+  - id: IPA-PRO-C1
+    category: profile
+    salience: 20
+    title: Needing the money soon decides the profile on its own
+    description: Lowest capacity gives the careful profile whatever the tolerance
+    when: [capacity(1)]
+    then: {assert: profile(conservative)}
+  - id: IPA-PRO-MIN
+    category: profile
+    salience: 10
+    title: Your profile is the more careful of comfort and capacity
+    description: profile = min(tolerance, capacity)
+    when: ["tolerance(?t)", "capacity(?c)", "combine(?t, ?c, ?p)"]
+    then: {assert: "profile(?p)"}
+
+  # ── Risk tolerance (willingness) ──────────────────────────────────────────────────────────
+  - id: IPA-TOL-1
+    category: tolerance
+    title: You would sell everything after a fall
+    description: drop_reaction = sell
+    when: ["answer(drop_reaction, sell)"]
+    then: {assert: tolerance(1)}
+  - id: IPA-TOL-2
+    category: tolerance
+    title: You would sell some after a fall
+    description: drop_reaction = sell_some
+    when: ["answer(drop_reaction, sell_some)"]
+    then: {assert: tolerance(2)}
+  - id: IPA-TOL-3
+    category: tolerance
+    title: You would wait for prices to recover
+    description: drop_reaction = hold
+    when: ["answer(drop_reaction, hold)"]
+    then: {assert: tolerance(3)}
+  - id: IPA-TOL-4
+    category: tolerance
+    title: You would invest more after a fall
+    description: drop_reaction = buy_more without experience of past falls
+    when:
+      - "answer(drop_reaction, buy_more)"
+      - "answer(experience, ?e)"
+      - test: ?e != 'experienced'
+    then: {assert: tolerance(4)}
+  - id: IPA-TOL-5
+    category: tolerance
+    title: You would invest more after a fall and have done so before
+    description: drop_reaction = buy_more with experience of past falls
+    when: ["answer(drop_reaction, buy_more)", "answer(experience, experienced)"]
+    then: {assert: tolerance(5)}
+
+  # ── Risk capacity (ability) ───────────────────────────────────────────────────────────────
+  - id: IPA-CAP-1
+    category: capacity
+    salience: 30
+    title: You need the money within 2 years
+    description: horizon < 2 years
+    when: ["answer(horizon, lt2)"]
+    then: {assert: capacity(1)}
+  - id: IPA-CAP-2
+    category: capacity
+    salience: 25
+    title: You need the money in 2 to 5 years
+    description: horizon 2-5 years
+    when: ["answer(horizon, 2to5)"]
+    then: {assert: capacity(2)}
+  - id: IPA-CAP-2W
+    category: capacity
+    salience: 20
+    title: You plan regular withdrawals soon
+    description: withdrawals within 2 years cap capacity at 2
+    when: ["answer(horizon, ?h)", {test: "?h != 'lt2'"}, "answer(income_need, yes_soon)"]
+    then: {assert: capacity(2)}
+  - id: IPA-CAP-3
+    category: capacity
+    salience: 10
+    title: You need the money in 5 to 10 years
+    description: horizon 5-10 years, no near-term withdrawals
+    when: ["answer(horizon, 5to10)", "answer(income_need, ?i)", {test: "?i != 'yes_soon'"}]
+    then: {assert: capacity(3)}
+  - id: IPA-CAP-4
+    category: capacity
+    salience: 10
+    title: Long horizon but no emergency savings yet
+    description: horizon > 10 years, no emergency fund
+    when:
+      - "answer(horizon, gt10)"
+      - "answer(income_need, ?i)"
+      - {test: "?i != 'yes_soon'"}
+      - "answer(emergency_fund, no)"
+    then: {assert: capacity(4)}
+  - id: IPA-CAP-5
+    category: capacity
+    salience: 10
+    title: Long horizon with emergency savings
+    description: horizon > 10 years with an emergency fund
+    when:
+      - "answer(horizon, gt10)"
+      - "answer(income_need, ?i)"
+      - {test: "?i != 'yes_soon'"}
+      - "answer(emergency_fund, yes)"
+    then: {assert: capacity(5)}
+
+  # ── Conflicting answers (checked forward over the answers given) ─────────────────────────
+  - id: IPA-CONF-001
+    category: conflict
+    severity: medium
+    title: Comfortable with swings, but the money is needed soon
+    description: high tolerance with a horizon under 2 years
+    when: ["tolerance(?t)", {test: "?t >= 4"}, "answer(horizon, lt2)"]
+    then:
+      assert: profile_conflict(tolerance_vs_horizon)
+      explain: >-
+        You are comfortable with big swings, but you need the money within 2 years. A fall just
+        before then might not recover in time, so your profile follows the more careful answer.
+  - id: IPA-CONF-002
+    category: conflict
+    severity: low
+    title: Ready to invest more after a fall, without an emergency cushion
+    description: buy-the-dip attitude without emergency savings
+    when: ["answer(drop_reaction, buy_more)", "answer(emergency_fund, no)"]
+    then:
+      assert: profile_conflict(attitude_vs_cushion)
+      explain: >-
+        You would invest more after a fall, but have no emergency savings yet. Building a cushion
+        first means you won't be forced to sell at a bad moment.

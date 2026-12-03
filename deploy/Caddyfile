@@ -1,0 +1,13 @@
+# Quantara behind Caddy: automatic HTTPS (Let's Encrypt) for QUANTARA_DOMAIN.
+# Used by `docker compose --profile public up -d` (docs/DEPLOYMENT.md).
+{$QUANTARA_DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+	# Server-sent events (advisor streaming) must not be buffered.
+	reverse_proxy app:8000 {
+		flush_interval -1
+	}
+}

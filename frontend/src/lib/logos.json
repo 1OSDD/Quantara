@@ -1,0 +1,2692 @@
+{
+ "source": "Wikidata P8972/P154 -> Wikimedia Commons (licence per file)",
+ "built": "2026-12-01",
+ "logos": {
+  "A": {
+   "file": "/logos/A.png",
+   "title": "Agilent Technologies-Logo.svg",
+   "licence": "Public domain",
+   "artist": "Agilent",
+   "page": "https://commons.wikimedia.org/wiki/File:Agilent_Technologies-Logo.svg"
+  },
+  "AAPL": {
+   "file": "/logos/AAPL.png",
+   "title": "Apple logo black.svg",
+   "licence": "Public domain",
+   "artist": "Original:  Rob Janoff",
+   "page": "https://commons.wikimedia.org/wiki/File:Apple_logo_black.svg"
+  },
+  "ABBV": {
+   "file": "/logos/ABBV.png",
+   "title": "AbbVie logo.svg",
+   "licence": "Public domain",
+   "artist": "AbbVie Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:AbbVie_logo.svg"
+  },
+  "ABNB": {
+   "file": "/logos/ABNB.png",
+   "title": "Airbnb Logo Bélo.svg",
+   "licence": "Public domain",
+   "artist": "DesignStudio",
+   "page": "https://commons.wikimedia.org/wiki/File:Airbnb_Logo_B%C3%A9lo.svg"
+  },
+  "ABT": {
+   "file": "/logos/ABT.png",
+   "title": "Abbott Laboratories 2025 logo.svg",
+   "licence": "Public domain",
+   "artist": "Abbott Laboratories",
+   "page": "https://commons.wikimedia.org/wiki/File:Abbott_Laboratories_2025_logo.svg"
+  },
+  "ACN": {
+   "file": "/logos/ACN.png",
+   "title": "Accenture.svg",
+   "licence": "Public domain",
+   "artist": "Accenture",
+   "page": "https://commons.wikimedia.org/wiki/File:Accenture.svg"
+  },
+  "ADBE": {
+   "file": "/logos/ADBE.png",
+   "title": "Adobe Corporate Horizontal Red HEX.svg",
+   "licence": "Public domain",
+   "artist": "Adobe",
+   "page": "https://commons.wikimedia.org/wiki/File:Adobe_Corporate_Horizontal_Red_HEX.svg"
+  },
+  "ADI": {
+   "file": "/logos/ADI.png",
+   "title": "Analog Devices Logo.svg",
+   "licence": "Public domain",
+   "artist": "Connormah",
+   "page": "https://commons.wikimedia.org/wiki/File:Analog_Devices_Logo.svg"
+  },
+  "ADM": {
+   "file": "/logos/ADM.png",
+   "title": "Archer Daniels Midland logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Archer_Daniels_Midland_logo.svg"
+  },
+  "ADP": {
+   "file": "/logos/ADP.png",
+   "title": "Automatic Data Processing (logo).svg",
+   "licence": "Public domain",
+   "artist": "ADP, LLC",
+   "page": "https://commons.wikimedia.org/wiki/File:Automatic_Data_Processing_(logo).svg"
+  },
+  "AEE": {
+   "file": "/logos/AEE.png",
+   "title": "Ameren logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Ameren_logo.svg"
+  },
+  "AEP": {
+   "file": "/logos/AEP.png",
+   "title": "AEP logo.svg",
+   "licence": "Public domain",
+   "artist": "American Electric Power",
+   "page": "https://commons.wikimedia.org/wiki/File:AEP_logo.svg"
+  },
+  "AES": {
+   "file": "/logos/AES.png",
+   "title": "AES Corporation logo.svg",
+   "licence": "Public domain",
+   "artist": "AES Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:AES_Corporation_logo.svg"
+  },
+  "AIG": {
+   "file": "/logos/AIG.png",
+   "title": "AIG logo.svg",
+   "licence": "Public domain",
+   "artist": "American International GroupSVG version by JBarta",
+   "page": "https://commons.wikimedia.org/wiki/File:AIG_logo.svg"
+  },
+  "AKAM": {
+   "file": "/logos/AKAM.png",
+   "title": "Akamai-2025.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Akamai-2025.svg"
+  },
+  "ALB": {
+   "file": "/logos/ALB.png",
+   "title": "Albermarle Corporation.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Albermarle_Corporation.svg"
+  },
+  "ALGN": {
+   "file": "/logos/ALGN.png",
+   "title": "Align Technology logo.svg",
+   "licence": "Public domain",
+   "artist": "Align Technology",
+   "page": "https://commons.wikimedia.org/wiki/File:Align_Technology_logo.svg"
+  },
+  "ALL": {
+   "file": "/logos/ALL.png",
+   "title": "Allstate wordmark.svg",
+   "licence": "Public domain",
+   "artist": "Allstate",
+   "page": "https://commons.wikimedia.org/wiki/File:Allstate_wordmark.svg"
+  },
+  "AMAT": {
+   "file": "/logos/AMAT.png",
+   "title": "Applied Materials Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Applied_Materials_Logo.svg"
+  },
+  "AMCR": {
+   "file": "/logos/AMCR.png",
+   "title": "Amcor logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Amcor_logo.svg"
+  },
+  "AMD": {
+   "file": "/logos/AMD.png",
+   "title": "AMD Logo.svg",
+   "licence": "Public domain",
+   "artist": "Advanced Micro Devices, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:AMD_Logo.svg"
+  },
+  "AME": {
+   "file": "/logos/AME.png",
+   "title": "Ametek-Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Ametek-Logo.svg"
+  },
+  "AMGN": {
+   "file": "/logos/AMGN.png",
+   "title": "Amgen.svg",
+   "licence": "Public domain",
+   "artist": "The original uploader was King of Hearts at English Wikipedia.",
+   "page": "https://commons.wikimedia.org/wiki/File:Amgen.svg"
+  },
+  "AMP": {
+   "file": "/logos/AMP.png",
+   "title": "Ameriprise Financial logo.svg",
+   "licence": "Public domain",
+   "artist": "Ameriprise Financial",
+   "page": "https://commons.wikimedia.org/wiki/File:Ameriprise_Financial_logo.svg"
+  },
+  "AMT": {
+   "file": "/logos/AMT.png",
+   "title": "American Tower Corporation logo.svg",
+   "licence": "Public domain",
+   "artist": "American Tower CorporationSVG version by JBarta",
+   "page": "https://commons.wikimedia.org/wiki/File:American_Tower_Corporation_logo.svg"
+  },
+  "AMZN": {
+   "file": "/logos/AMZN.png",
+   "title": "Amazon 2024.svg",
+   "licence": "Public domain",
+   "artist": "Amazon.com, Inc., Koto, and NaN (typeface creator)",
+   "page": "https://commons.wikimedia.org/wiki/File:Amazon_2024.svg"
+  },
+  "ANET": {
+   "file": "/logos/ANET.png",
+   "title": "Arista-networks-logo.svg",
+   "licence": "Public domain",
+   "artist": "Brandlogos.net",
+   "page": "https://commons.wikimedia.org/wiki/File:Arista-networks-logo.svg"
+  },
+  "AON": {
+   "file": "/logos/AON.png",
+   "title": "Aon Corporation logo.svg",
+   "licence": "Public domain",
+   "artist": "Grmike",
+   "page": "https://commons.wikimedia.org/wiki/File:Aon_Corporation_logo.svg"
+  },
+  "AOS": {
+   "file": "/logos/AOS.png",
+   "title": "AO Smith logo.svg",
+   "licence": "Public domain",
+   "artist": "A. O. Smith",
+   "page": "https://commons.wikimedia.org/wiki/File:AO_Smith_logo.svg"
+  },
+  "APD": {
+   "file": "/logos/APD.png",
+   "title": "Logo Air Products.svg",
+   "licence": "Public domain",
+   "artist": "AIR Products",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_Air_Products.svg"
+  },
+  "APH": {
+   "file": "/logos/APH.png",
+   "title": "Logo Amphenol.svg",
+   "licence": "Public domain",
+   "artist": "Amphenol",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_Amphenol.svg"
+  },
+  "APO": {
+   "file": "/logos/APO.png",
+   "title": "Apollo Global Management logo.svg",
+   "licence": "Public domain",
+   "artist": "Apollo Global Management",
+   "page": "https://commons.wikimedia.org/wiki/File:Apollo_Global_Management_logo.svg"
+  },
+  "APTV": {
+   "file": "/logos/APTV.png",
+   "title": "Aptiv logo.svg",
+   "licence": "Public domain",
+   "artist": "Aptiv PLC",
+   "page": "https://commons.wikimedia.org/wiki/File:Aptiv_logo.svg"
+  },
+  "ATO": {
+   "file": "/logos/ATO.png",
+   "title": "Atmos Energy Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Atmos_Energy_Logo.svg"
+  },
+  "AVGO": {
+   "file": "/logos/AVGO.png",
+   "title": "Avago Technologies logo.svg",
+   "licence": "Public domain",
+   "artist": "Avago",
+   "page": "https://commons.wikimedia.org/wiki/File:Avago_Technologies_logo.svg"
+  },
+  "AVY": {
+   "file": "/logos/AVY.png",
+   "title": "Avery Dennison logo red.svg",
+   "licence": "Public domain",
+   "artist": "Avery Dennison",
+   "page": "https://commons.wikimedia.org/wiki/File:Avery_Dennison_logo_red.svg"
+  },
+  "AWK": {
+   "file": "/logos/AWK.png",
+   "title": "American Water Works Company Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:American_Water_Works_Company_Logo.svg"
+  },
+  "AXP": {
+   "file": "/logos/AXP.png",
+   "title": "American Express logo (2018).svg",
+   "licence": "Public domain",
+   "artist": "Pentagram Studio",
+   "page": "https://commons.wikimedia.org/wiki/File:American_Express_logo_(2018).svg"
+  },
+  "AZO": {
+   "file": "/logos/AZO.png",
+   "title": "Logo of AutoZone.png",
+   "licence": "Public domain",
+   "artist": "AutoZone, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_of_AutoZone.png"
+  },
+  "BA": {
+   "file": "/logos/BA.png",
+   "title": "Boeing full logo.svg",
+   "licence": "Public domain",
+   "artist": "Boeing, Richard Burch Eiber",
+   "page": "https://commons.wikimedia.org/wiki/File:Boeing_full_logo.svg"
+  },
+  "BAC": {
+   "file": "/logos/BAC.png",
+   "title": "Bank of America logo.svg",
+   "licence": "Public domain",
+   "artist": "Bank of America",
+   "page": "https://commons.wikimedia.org/wiki/File:Bank_of_America_logo.svg"
+  },
+  "BALL": {
+   "file": "/logos/BALL.png",
+   "title": "Ball Corporation logo 2024.svg",
+   "licence": "Public domain",
+   "artist": "Ball Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:Ball_Corporation_logo_2024.svg"
+  },
+  "BAX": {
+   "file": "/logos/BAX.png",
+   "title": "Baxter.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Baxter.svg"
+  },
+  "BBY": {
+   "file": "/logos/BBY.png",
+   "title": "Best Buy Co. Superstores logo.png",
+   "licence": "Public domain",
+   "artist": "Best Buy Co. Superstores",
+   "page": "https://commons.wikimedia.org/wiki/File:Best_Buy_Co._Superstores_logo.png"
+  },
+  "BDX": {
+   "file": "/logos/BDX.png",
+   "title": "BD (company) logo.svg",
+   "licence": "Public domain",
+   "artist": "BD (company)",
+   "page": "https://commons.wikimedia.org/wiki/File:BD_(company)_logo.svg"
+  },
+  "BKNG": {
+   "file": "/logos/BKNG.png",
+   "title": "Logo of Booking Holdings Inc,(lock up, stacked with Brands, full color).PNG",
+   "licence": "Public domain",
+   "artist": "Booking Holdings Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_of_Booking_Holdings_Inc,(lock_up,_stacked_with_Brands,_full_color).PNG"
+  },
+  "BKR": {
+   "file": "/logos/BKR.png",
+   "title": "Baker Hughes logo.svg",
+   "licence": "Public domain",
+   "artist": "Baker Hughes",
+   "page": "https://commons.wikimedia.org/wiki/File:Baker_Hughes_logo.svg"
+  },
+  "BMY": {
+   "file": "/logos/BMY.png",
+   "title": "Bristol-Myers Squibb Logo.svg",
+   "licence": "Public domain",
+   "artist": "Bms.gif: UnknownUnknown \nderivative work: Afrank99",
+   "page": "https://commons.wikimedia.org/wiki/File:Bristol-Myers_Squibb_Logo.svg"
+  },
+  "BNY": {
+   "file": "/logos/BNY.png",
+   "title": "BNY Mellon.svg",
+   "licence": "Public domain",
+   "artist": "BNY Mellon",
+   "page": "https://commons.wikimedia.org/wiki/File:BNY_Mellon.svg"
+  },
+  "BRK.B": {
+   "file": "/logos/BRK-B.png",
+   "title": "Berkshire-Hathaway-Logo.svg",
+   "licence": "Public domain",
+   "artist": "Berkshire Hathaway",
+   "page": "https://commons.wikimedia.org/wiki/File:Berkshire-Hathaway-Logo.svg"
+  },
+  "BSX": {
+   "file": "/logos/BSX.png",
+   "title": "Boston Scientific Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Boston_Scientific_Logo.svg"
+  },
+  "BTC/USD": {
+   "file": "/logos/BTC-USD.png",
+   "title": "Bitcoin logo.svg",
+   "licence": "Public domain",
+   "artist": "Bitboy",
+   "page": "https://commons.wikimedia.org/wiki/File:Bitcoin_logo.svg"
+  },
+  "BX": {
+   "file": "/logos/BX.png",
+   "title": "The Blackstone Group logo (2).svg",
+   "licence": "Public domain",
+   "artist": "The Blackstone Group",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Blackstone_Group_logo_(2).svg"
+  },
+  "BXP": {
+   "file": "/logos/BXP.png",
+   "title": "Bxp boston logo.png",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Bxp_boston_logo.png"
+  },
+  "C": {
+   "file": "/logos/C.png",
+   "title": "Citi logo March 2023.svg",
+   "licence": "Public domain",
+   "artist": "Citigroup",
+   "page": "https://commons.wikimedia.org/wiki/File:Citi_logo_March_2023.svg"
+  },
+  "CAH": {
+   "file": "/logos/CAH.png",
+   "title": "Cardinal Health Logo.svg",
+   "licence": "Public domain",
+   "artist": "Cardinal Health",
+   "page": "https://commons.wikimedia.org/wiki/File:Cardinal_Health_Logo.svg"
+  },
+  "CARR": {
+   "file": "/logos/CARR.png",
+   "title": "Logo of the Carrier Corporation.svg",
+   "licence": "Public domain",
+   "artist": "Carrier Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Carrier_Corporation.svg"
+  },
+  "CASY": {
+   "file": "/logos/CASY.png",
+   "title": "Casey's logo.svg",
+   "licence": "Public domain",
+   "artist": "Casey's",
+   "page": "https://commons.wikimedia.org/wiki/File:Casey%27s_logo.svg"
+  },
+  "CAT": {
+   "file": "/logos/CAT.png",
+   "title": "Caterpillar-shortened.svg",
+   "licence": "Public domain",
+   "artist": "Caterpillar Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Caterpillar-shortened.svg"
+  },
+  "CB": {
+   "file": "/logos/CB.png",
+   "title": "Chubb-Limited-logo.svg",
+   "licence": "Public domain",
+   "artist": "Chubb Limited",
+   "page": "https://commons.wikimedia.org/wiki/File:Chubb-Limited-logo.svg"
+  },
+  "CBRE": {
+   "file": "/logos/CBRE.png",
+   "title": "CBRE Group.svg",
+   "licence": "Public domain",
+   "artist": "w:CBRE Group",
+   "page": "https://commons.wikimedia.org/wiki/File:CBRE_Group.svg"
+  },
+  "CCI": {
+   "file": "/logos/CCI.png",
+   "title": "Crown Castle Logo.svg",
+   "licence": "Public domain",
+   "artist": "Crown Castle",
+   "page": "https://commons.wikimedia.org/wiki/File:Crown_Castle_Logo.svg"
+  },
+  "CCL": {
+   "file": "/logos/CCL.png",
+   "title": "Carnival Corporation house flag.svg",
+   "licence": "Public domain",
+   "artist": "Hydrargyrum",
+   "page": "https://commons.wikimedia.org/wiki/File:Carnival_Corporation_house_flag.svg"
+  },
+  "CDNS": {
+   "file": "/logos/CDNS.png",
+   "title": "Cadence-Logo.svg",
+   "licence": "Public domain",
+   "artist": "™/®Cadence Design Systems, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Cadence-Logo.svg"
+  },
+  "CDW": {
+   "file": "/logos/CDW.png",
+   "title": "CDW Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:CDW_Logo.svg"
+  },
+  "CF": {
+   "file": "/logos/CF.png",
+   "title": "CF Industries New Logo.svg",
+   "licence": "Public domain",
+   "artist": "CF Industries",
+   "page": "https://commons.wikimedia.org/wiki/File:CF_Industries_New_Logo.svg"
+  },
+  "CFG": {
+   "file": "/logos/CFG.png",
+   "title": "Citizens Financial Group logo.svg",
+   "licence": "Public domain",
+   "artist": "Citizens Financial Group",
+   "page": "https://commons.wikimedia.org/wiki/File:Citizens_Financial_Group_logo.svg"
+  },
+  "CHRW": {
+   "file": "/logos/CHRW.png",
+   "title": "C. H. Robinson logo.svg",
+   "licence": "Public domain",
+   "artist": "C. H. Robinson",
+   "page": "https://commons.wikimedia.org/wiki/File:C._H._Robinson_logo.svg"
+  },
+  "CHTR": {
+   "file": "/logos/CHTR.png",
+   "title": "Charter Communications Logo.svg",
+   "licence": "Public domain",
+   "artist": "Charter Communications",
+   "page": "https://commons.wikimedia.org/wiki/File:Charter_Communications_Logo.svg"
+  },
+  "CL": {
+   "file": "/logos/CL.png",
+   "title": "Colgate-Palmolive (2025).svg",
+   "licence": "Public domain",
+   "artist": "Colgate-Palmolive",
+   "page": "https://commons.wikimedia.org/wiki/File:Colgate-Palmolive_(2025).svg"
+  },
+  "CLX": {
+   "file": "/logos/CLX.png",
+   "title": "The Clorox Company logo, 2021.svg",
+   "licence": "Public domain",
+   "artist": "The Clorox Company",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Clorox_Company_logo,_2021.svg"
+  },
+  "CMCSA": {
+   "file": "/logos/CMCSA.png",
+   "title": "Comcast (2013-2024) logo.svg",
+   "licence": "Public domain",
+   "artist": "Comcast",
+   "page": "https://commons.wikimedia.org/wiki/File:Comcast_(2013-2024)_logo.svg"
+  },
+  "CME": {
+   "file": "/logos/CME.png",
+   "title": "CME Group Logo.svg",
+   "licence": "Public domain",
+   "artist": "CME Group",
+   "page": "https://commons.wikimedia.org/wiki/File:CME_Group_Logo.svg"
+  },
+  "CMI": {
+   "file": "/logos/CMI.png",
+   "title": "Cummins logo.svg",
+   "licence": "Public domain",
+   "artist": "Paul Rand",
+   "page": "https://commons.wikimedia.org/wiki/File:Cummins_logo.svg"
+  },
+  "CNC": {
+   "file": "/logos/CNC.png",
+   "title": "Centene Corporation Logo.svg",
+   "licence": "Public domain",
+   "artist": "Centene Corporation\n\nUploaded by Grmike at en.wikipedia",
+   "page": "https://commons.wikimedia.org/wiki/File:Centene_Corporation_Logo.svg"
+  },
+  "CNP": {
+   "file": "/logos/CNP.png",
+   "title": "CenterPoint Energy logo.svg",
+   "licence": "Public domain",
+   "artist": "CenterPoint Energy, User:Stepshep",
+   "page": "https://commons.wikimedia.org/wiki/File:CenterPoint_Energy_logo.svg"
+  },
+  "COF": {
+   "file": "/logos/COF.png",
+   "title": "Capital One logo.svg",
+   "licence": "Public domain",
+   "artist": "Capital One",
+   "page": "https://commons.wikimedia.org/wiki/File:Capital_One_logo.svg"
+  },
+  "COIN": {
+   "file": "/logos/COIN.png",
+   "title": "Coinbase.svg",
+   "licence": "Public domain",
+   "artist": "Coinbase",
+   "page": "https://commons.wikimedia.org/wiki/File:Coinbase.svg"
+  },
+  "COO": {
+   "file": "/logos/COO.png",
+   "title": "Cooper companies logo.png",
+   "licence": "Public domain",
+   "artist": "The Cooper Companies, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Cooper_companies_logo.png"
+  },
+  "COP": {
+   "file": "/logos/COP.png",
+   "title": "ConocoPhillips Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:ConocoPhillips_Logo.svg"
+  },
+  "COR": {
+   "file": "/logos/COR.png",
+   "title": "Cencora logo.png",
+   "licence": "Public domain",
+   "artist": "Cencora",
+   "page": "https://commons.wikimedia.org/wiki/File:Cencora_logo.png"
+  },
+  "COST": {
+   "file": "/logos/COST.png",
+   "title": "Costco Wholesale logo 2010-10-26.svg",
+   "licence": "Public domain",
+   "artist": "Costco Wholesale",
+   "page": "https://commons.wikimedia.org/wiki/File:Costco_Wholesale_logo_2010-10-26.svg"
+  },
+  "CPAY": {
+   "file": "/logos/CPAY.png",
+   "title": "Corpay Logo.png",
+   "licence": "CC BY-SA 4.0",
+   "artist": "Brennanrobison",
+   "page": "https://commons.wikimedia.org/wiki/File:Corpay_Logo.png"
+  },
+  "CRH": {
+   "file": "/logos/CRH.png",
+   "title": "CRH Logo.svg",
+   "licence": "Public domain",
+   "artist": "CRH plc",
+   "page": "https://commons.wikimedia.org/wiki/File:CRH_Logo.svg"
+  },
+  "CRL": {
+   "file": "/logos/CRL.png",
+   "title": "Charles River Laboratories Logo.svg",
+   "licence": "Public domain",
+   "artist": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Charles_River_Laboratories_Logo.svg"
+  },
+  "CRM": {
+   "file": "/logos/CRM.png",
+   "title": "Salesforce.com logo.svg",
+   "licence": "Public domain",
+   "artist": "™/®Salesforce.com",
+   "page": "https://commons.wikimedia.org/wiki/File:Salesforce.com_logo.svg"
+  },
+  "CRWD": {
+   "file": "/logos/CRWD.png",
+   "title": "CrowdStrike logo.svg",
+   "licence": "Public domain",
+   "artist": "™/®CrowdStrike",
+   "page": "https://commons.wikimedia.org/wiki/File:CrowdStrike_logo.svg"
+  },
+  "CSCO": {
+   "file": "/logos/CSCO.png",
+   "title": "Cisco logo blue 2016.svg",
+   "licence": "Public domain",
+   "artist": "Cisco",
+   "page": "https://commons.wikimedia.org/wiki/File:Cisco_logo_blue_2016.svg"
+  },
+  "CSGP": {
+   "file": "/logos/CSGP.png",
+   "title": "CoStar Group logo.svg",
+   "licence": "Public domain",
+   "artist": "CoStar Group",
+   "page": "https://commons.wikimedia.org/wiki/File:CoStar_Group_logo.svg"
+  },
+  "CSX": {
+   "file": "/logos/CSX.png",
+   "title": "CSX Corporation logo.svg",
+   "licence": "Public domain",
+   "artist": "CSX Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:CSX_Corporation_logo.svg"
+  },
+  "CTAS": {
+   "file": "/logos/CTAS.png",
+   "title": "Cintas-Logo.SVG",
+   "licence": "Public domain",
+   "artist": "Cintas",
+   "page": "https://commons.wikimedia.org/wiki/File:Cintas-Logo.SVG"
+  },
+  "CVS": {
+   "file": "/logos/CVS.png",
+   "title": "CVS Health Logo.svg",
+   "licence": "Public domain",
+   "artist": "CVS Health",
+   "page": "https://commons.wikimedia.org/wiki/File:CVS_Health_Logo.svg"
+  },
+  "CVX": {
+   "file": "/logos/CVX.png",
+   "title": "Chevron Logo.svg",
+   "licence": "Public domain",
+   "artist": "Chevron Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:Chevron_Logo.svg"
+  },
+  "D": {
+   "file": "/logos/D.png",
+   "title": "Dominion Energy logo.svg",
+   "licence": "Public domain",
+   "artist": "Dominion Energy",
+   "page": "https://commons.wikimedia.org/wiki/File:Dominion_Energy_logo.svg"
+  },
+  "DAL": {
+   "file": "/logos/DAL.png",
+   "title": "Delta logo.svg",
+   "licence": "Public domain",
+   "artist": "Delta Air Lines",
+   "page": "https://commons.wikimedia.org/wiki/File:Delta_logo.svg"
+  },
+  "DASH": {
+   "file": "/logos/DASH.png",
+   "title": "DoorDash Logo.svg",
+   "licence": "Public domain",
+   "artist": "DoorDash",
+   "page": "https://commons.wikimedia.org/wiki/File:DoorDash_Logo.svg"
+  },
+  "DD": {
+   "file": "/logos/DD.png",
+   "title": "DuPont logo.svg",
+   "licence": "Public domain",
+   "artist": "Benstown",
+   "page": "https://commons.wikimedia.org/wiki/File:DuPont_logo.svg"
+  },
+  "DE": {
+   "file": "/logos/DE.png",
+   "title": "John Deere text only.png",
+   "licence": "Public domain",
+   "artist": "John Deere",
+   "page": "https://commons.wikimedia.org/wiki/File:John_Deere_text_only.png"
+  },
+  "DECK": {
+   "file": "/logos/DECK.png",
+   "title": "Deckers Brands logo.png",
+   "licence": "Public domain",
+   "artist": "Deckers Brands",
+   "page": "https://commons.wikimedia.org/wiki/File:Deckers_Brands_logo.png"
+  },
+  "DELL": {
+   "file": "/logos/DELL.png",
+   "title": "Dell Technologies logo.svg",
+   "licence": "Public domain",
+   "artist": "™/®Dell Technologies",
+   "page": "https://commons.wikimedia.org/wiki/File:Dell_Technologies_logo.svg"
+  },
+  "DG": {
+   "file": "/logos/DG.png",
+   "title": "Dollar General logo.svg",
+   "licence": "Public domain",
+   "artist": "Dollar General",
+   "page": "https://commons.wikimedia.org/wiki/File:Dollar_General_logo.svg"
+  },
+  "DHI": {
+   "file": "/logos/DHI.png",
+   "title": "D. R. Horton logo.svg",
+   "licence": "Public domain",
+   "artist": "D. R. Horton, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:D._R._Horton_logo.svg"
+  },
+  "DHR": {
+   "file": "/logos/DHR.png",
+   "title": "Danaher Corporation logo.svg",
+   "licence": "Public domain",
+   "artist": "KarimKoueider",
+   "page": "https://commons.wikimedia.org/wiki/File:Danaher_Corporation_logo.svg"
+  },
+  "DIS": {
+   "file": "/logos/DIS.png",
+   "title": "The Walt Disney Company 2024.svg",
+   "licence": "Public domain",
+   "artist": "Disney Enterprises, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Walt_Disney_Company_2024.svg"
+  },
+  "DLR": {
+   "file": "/logos/DLR.png",
+   "title": "Digital Realty TM Brandmark RGB Black.svg",
+   "licence": "Public domain",
+   "artist": "Digital Realty Trust",
+   "page": "https://commons.wikimedia.org/wiki/File:Digital_Realty_TM_Brandmark_RGB_Black.svg"
+  },
+  "DLTR": {
+   "file": "/logos/DLTR.png",
+   "title": "Dollar tree.png",
+   "licence": "Public domain",
+   "artist": "Dollar Tree",
+   "page": "https://commons.wikimedia.org/wiki/File:Dollar_tree.png"
+  },
+  "DOV": {
+   "file": "/logos/DOV.png",
+   "title": "Dover Corporation logo.png",
+   "licence": "Public domain",
+   "artist": "Dover Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:Dover_Corporation_logo.png"
+  },
+  "DPZ": {
+   "file": "/logos/DPZ.png",
+   "title": "Domino's 2025.svg",
+   "licence": "Public domain",
+   "artist": "Domino's Pizza Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Domino%27s_2025.svg"
+  },
+  "DTE": {
+   "file": "/logos/DTE.png",
+   "title": "DTE Logo Blue.svg",
+   "licence": "CC BY-SA 4.0",
+   "artist": "Adamcnaglich",
+   "page": "https://commons.wikimedia.org/wiki/File:DTE_Logo_Blue.svg"
+  },
+  "DUK": {
+   "file": "/logos/DUK.png",
+   "title": "Duke Energy logo.svg",
+   "licence": "Public domain",
+   "artist": "Duke Energy",
+   "page": "https://commons.wikimedia.org/wiki/File:Duke_Energy_logo.svg"
+  },
+  "DVA": {
+   "file": "/logos/DVA.png",
+   "title": "DaVita logo.svg",
+   "licence": "Public domain",
+   "artist": "keine Angaben",
+   "page": "https://commons.wikimedia.org/wiki/File:DaVita_logo.svg"
+  },
+  "DVN": {
+   "file": "/logos/DVN.png",
+   "title": "Devon-Energy-Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Devon-Energy-Logo.svg"
+  },
+  "EBAY": {
+   "file": "/logos/EBAY.png",
+   "title": "EBay logo.svg",
+   "licence": "Public domain",
+   "artist": "Lippincott Studio/Adrian Frutiger (typeface).",
+   "page": "https://commons.wikimedia.org/wiki/File:EBay_logo.svg"
+  },
+  "ECL": {
+   "file": "/logos/ECL.png",
+   "title": "Ecolab.svg",
+   "licence": "Public domain",
+   "artist": "Ecolab",
+   "page": "https://commons.wikimedia.org/wiki/File:Ecolab.svg"
+  },
+  "ED": {
+   "file": "/logos/ED.png",
+   "title": "ConEd logo.svg",
+   "licence": "Public domain",
+   "artist": "Consolidated Edison",
+   "page": "https://commons.wikimedia.org/wiki/File:ConEd_logo.svg"
+  },
+  "EFX": {
+   "file": "/logos/EFX.png",
+   "title": "Equifax.svg",
+   "licence": "Public domain",
+   "artist": "Equifax",
+   "page": "https://commons.wikimedia.org/wiki/File:Equifax.svg"
+  },
+  "EL": {
+   "file": "/logos/EL.png",
+   "title": "Estée Lauder Companies logo.svg",
+   "licence": "Public domain",
+   "artist": "The Estee Lauder Companies",
+   "page": "https://commons.wikimedia.org/wiki/File:Est%C3%A9e_Lauder_Companies_logo.svg"
+  },
+  "ELV": {
+   "file": "/logos/ELV.png",
+   "title": "Anthem, Inc. Logo.svg",
+   "licence": "Public domain",
+   "artist": "Anthem Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Anthem,_Inc._Logo.svg"
+  },
+  "EOG": {
+   "file": "/logos/EOG.png",
+   "title": "EOG Resources logo.svg",
+   "licence": "Public domain",
+   "artist": "EOG Resources, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:EOG_Resources_logo.svg"
+  },
+  "EQIX": {
+   "file": "/logos/EQIX.png",
+   "title": "Equinix logo.svg",
+   "licence": "Public domain",
+   "artist": "™/®Equinix",
+   "page": "https://commons.wikimedia.org/wiki/File:Equinix_logo.svg"
+  },
+  "ES": {
+   "file": "/logos/ES.png",
+   "title": "Eversource Transparent.png",
+   "licence": "Public domain",
+   "artist": "masssave application portal",
+   "page": "https://commons.wikimedia.org/wiki/File:Eversource_Transparent.png"
+  },
+  "ETH/USD": {
+   "file": "/logos/ETH-USD.png",
+   "title": "Ethereum-icon-purple.svg",
+   "licence": "Public domain",
+   "artist": "GitR0n1n",
+   "page": "https://commons.wikimedia.org/wiki/File:Ethereum-icon-purple.svg"
+  },
+  "ETN": {
+   "file": "/logos/ETN.png",
+   "title": "Eaton Corporation Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Eaton_Corporation_Logo.svg"
+  },
+  "EVRG": {
+   "file": "/logos/EVRG.png",
+   "title": "Evergy logo.svg",
+   "licence": "Public domain",
+   "artist": "Evergy",
+   "page": "https://commons.wikimedia.org/wiki/File:Evergy_logo.svg"
+  },
+  "EW": {
+   "file": "/logos/EW.png",
+   "title": "Edwards Lifesciences.svg",
+   "licence": "Public domain",
+   "artist": "Kopiersperre (talk)",
+   "page": "https://commons.wikimedia.org/wiki/File:Edwards_Lifesciences.svg"
+  },
+  "EXC": {
+   "file": "/logos/EXC.png",
+   "title": "Exelon logo.svg",
+   "licence": "Public domain",
+   "artist": "Exelon",
+   "page": "https://commons.wikimedia.org/wiki/File:Exelon_logo.svg"
+  },
+  "EXE": {
+   "file": "/logos/EXE.png",
+   "title": "Chesapeake Energy logo.svg",
+   "licence": "Public domain",
+   "artist": "Chesapeake Energy Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:Chesapeake_Energy_logo.svg"
+  },
+  "EXPD": {
+   "file": "/logos/EXPD.png",
+   "title": "Expeditors logo.svg",
+   "licence": "Public domain",
+   "artist": "Expeditors International of Washington, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Expeditors_logo.svg"
+  },
+  "EXPE": {
+   "file": "/logos/EXPE.png",
+   "title": "Expedia Group Logo.png",
+   "licence": "Public domain",
+   "artist": "Expedia Group",
+   "page": "https://commons.wikimedia.org/wiki/File:Expedia_Group_Logo.png"
+  },
+  "F": {
+   "file": "/logos/F.png",
+   "title": "Ford logo flat.svg",
+   "licence": "Public domain",
+   "artist": "Ford Motor Company",
+   "page": "https://commons.wikimedia.org/wiki/File:Ford_logo_flat.svg"
+  },
+  "FAST": {
+   "file": "/logos/FAST.png",
+   "title": "Fastenal logo.svg",
+   "licence": "Public domain",
+   "artist": "Fastenal",
+   "page": "https://commons.wikimedia.org/wiki/File:Fastenal_logo.svg"
+  },
+  "FCX": {
+   "file": "/logos/FCX.png",
+   "title": "Freeport McMoRan.png",
+   "licence": "Public domain",
+   "artist": "Freeport-McMoRan",
+   "page": "https://commons.wikimedia.org/wiki/File:Freeport_McMoRan.png"
+  },
+  "FDS": {
+   "file": "/logos/FDS.png",
+   "title": "FactSet wordmark.svg",
+   "licence": "Public domain",
+   "artist": "FactSet Research Systems, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:FactSet_wordmark.svg"
+  },
+  "FDX": {
+   "file": "/logos/FDX.png",
+   "title": "FedEx Corporation - 2016 Logo.svg",
+   "licence": "Public domain",
+   "artist": "Logo: FedEx\nFile: The original uploader was Tkgd2007 at English Wikipedia.",
+   "page": "https://commons.wikimedia.org/wiki/File:FedEx_Corporation_-_2016_Logo.svg"
+  },
+  "FE": {
+   "file": "/logos/FE.png",
+   "title": "FirstEnergy Logo.svg",
+   "licence": "Public domain",
+   "artist": "FirstEnergy, User:Stepshep",
+   "page": "https://commons.wikimedia.org/wiki/File:FirstEnergy_Logo.svg"
+  },
+  "FIS": {
+   "file": "/logos/FIS.png",
+   "title": "FIS logo.svg",
+   "licence": "Public domain",
+   "artist": "FIS",
+   "page": "https://commons.wikimedia.org/wiki/File:FIS_logo.svg"
+  },
+  "FISV": {
+   "file": "/logos/FISV.png",
+   "title": "Fiserv Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Fiserv_Logo.svg"
+  },
+  "FITB": {
+   "file": "/logos/FITB.png",
+   "title": "Fifth Third Bank logo (2023, symbol only, full color).svg",
+   "licence": "Public domain",
+   "artist": "Fifth Third Bank",
+   "page": "https://commons.wikimedia.org/wiki/File:Fifth_Third_Bank_logo_(2023,_symbol_only,_full_color).svg"
+  },
+  "FLEX": {
+   "file": "/logos/FLEX.png",
+   "title": "Flex logo (2015).svg",
+   "licence": "Public domain",
+   "artist": "Flex",
+   "page": "https://commons.wikimedia.org/wiki/File:Flex_logo_(2015).svg"
+  },
+  "FOX": {
+   "file": "/logos/FOX.png",
+   "title": "FOX wordmark.svg",
+   "licence": "Public domain",
+   "artist": "Fox Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:FOX_wordmark.svg"
+  },
+  "FOXA": {
+   "file": "/logos/FOXA.png",
+   "title": "FOX wordmark.svg",
+   "licence": "Public domain",
+   "artist": "Fox Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:FOX_wordmark.svg"
+  },
+  "FRT": {
+   "file": "/logos/FRT.png",
+   "title": "Federal Realty Investment Trust logo.svg",
+   "licence": "Public domain",
+   "artist": "Federal Realty Investment Trust",
+   "page": "https://commons.wikimedia.org/wiki/File:Federal_Realty_Investment_Trust_logo.svg"
+  },
+  "FTNT": {
+   "file": "/logos/FTNT.png",
+   "title": "Fortinet logo.svg",
+   "licence": "Public domain",
+   "artist": "™/®Fortinet",
+   "page": "https://commons.wikimedia.org/wiki/File:Fortinet_logo.svg"
+  },
+  "FTV": {
+   "file": "/logos/FTV.png",
+   "title": "Fortive Logo.svg",
+   "licence": "Public domain",
+   "artist": "Fortive Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:Fortive_Logo.svg"
+  },
+  "GD": {
+   "file": "/logos/GD.png",
+   "title": "General-Dynamics-Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:General-Dynamics-Logo.svg"
+  },
+  "GE": {
+   "file": "/logos/GE.png",
+   "title": "GE Aerospace logo.svg",
+   "licence": "Public domain",
+   "artist": "GE Aerospace/Interbrand (design firm)",
+   "page": "https://commons.wikimedia.org/wiki/File:GE_Aerospace_logo.svg"
+  },
+  "GEN": {
+   "file": "/logos/GEN.png",
+   "title": "Gen logo.svg",
+   "licence": "Public domain",
+   "artist": "Gen Digital",
+   "page": "https://commons.wikimedia.org/wiki/File:Gen_logo.svg"
+  },
+  "GIS": {
+   "file": "/logos/GIS.png",
+   "title": "General Mills logo.svg",
+   "licence": "Public domain",
+   "artist": "The original uploader was CoolKid1993 at English Wikipedia.",
+   "page": "https://commons.wikimedia.org/wiki/File:General_Mills_logo.svg"
+  },
+  "GL": {
+   "file": "/logos/GL.png",
+   "title": "Globe Life logo.svg",
+   "licence": "Public domain",
+   "artist": "Globe Life Insurance",
+   "page": "https://commons.wikimedia.org/wiki/File:Globe_Life_logo.svg"
+  },
+  "GLW": {
+   "file": "/logos/GLW.png",
+   "title": "Corning Incorporated Logo.svg",
+   "licence": "Public domain",
+   "artist": "grmike at [[:w:|]]en.wikipedia",
+   "page": "https://commons.wikimedia.org/wiki/File:Corning_Incorporated_Logo.svg"
+  },
+  "GM": {
+   "file": "/logos/GM.png",
+   "title": "General Motors (2021).svg",
+   "licence": "Public domain",
+   "artist": "™/®General Motors Company Tel(11)94017-9623",
+   "page": "https://commons.wikimedia.org/wiki/File:General_Motors_(2021).svg"
+  },
+  "GNRC": {
+   "file": "/logos/GNRC.png",
+   "title": "Generac Power Systems logo.png",
+   "licence": "Public domain",
+   "artist": "Generac Power Systems",
+   "page": "https://commons.wikimedia.org/wiki/File:Generac_Power_Systems_logo.png"
+  },
+  "GOOG": {
+   "file": "/logos/GOOG.png",
+   "title": "Alphabet Inc Logo 2015.svg",
+   "licence": "Public domain",
+   "artist": "Alphabet Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Alphabet_Inc_Logo_2015.svg"
+  },
+  "GOOGL": {
+   "file": "/logos/GOOGL.png",
+   "title": "Alphabet Inc Logo 2015.svg",
+   "licence": "Public domain",
+   "artist": "Alphabet Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Alphabet_Inc_Logo_2015.svg"
+  },
+  "GPC": {
+   "file": "/logos/GPC.png",
+   "title": "Genuine Parts Company logo.svg",
+   "licence": "Public domain",
+   "artist": "Genuine Parts Company",
+   "page": "https://commons.wikimedia.org/wiki/File:Genuine_Parts_Company_logo.svg"
+  },
+  "GPN": {
+   "file": "/logos/GPN.png",
+   "title": "Global Payments Inc. logo.svg",
+   "licence": "Public domain",
+   "artist": "Global Payments Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Global_Payments_Inc._logo.svg"
+  },
+  "GS": {
+   "file": "/logos/GS.png",
+   "title": "Goldman Sachs logo.svg",
+   "licence": "Public domain",
+   "artist": "Goldman Sachs &amp; Co. LLC",
+   "page": "https://commons.wikimedia.org/wiki/File:Goldman_Sachs_logo.svg"
+  },
+  "GWW": {
+   "file": "/logos/GWW.png",
+   "title": "W. W. Grainger logo.svg",
+   "licence": "Public domain",
+   "artist": "W. W. Grainger, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:W._W._Grainger_logo.svg"
+  },
+  "HAL": {
+   "file": "/logos/HAL.png",
+   "title": "Halliburton logo.svg",
+   "licence": "Public domain",
+   "artist": "Halliburton",
+   "page": "https://commons.wikimedia.org/wiki/File:Halliburton_logo.svg"
+  },
+  "HAS": {
+   "file": "/logos/HAS.png",
+   "title": "Hasbro logo.svg",
+   "licence": "Public domain",
+   "artist": "Hasbro",
+   "page": "https://commons.wikimedia.org/wiki/File:Hasbro_logo.svg"
+  },
+  "HBAN": {
+   "file": "/logos/HBAN.png",
+   "title": "Huntington Bancshares Inc. logo.svg",
+   "licence": "Public domain",
+   "artist": "Huntington Bancshares",
+   "page": "https://commons.wikimedia.org/wiki/File:Huntington_Bancshares_Inc._logo.svg"
+  },
+  "HCA": {
+   "file": "/logos/HCA.png",
+   "title": "2019 HCA logo.svg",
+   "licence": "Public domain",
+   "artist": "HCA Healthcare",
+   "page": "https://commons.wikimedia.org/wiki/File:2019_HCA_logo.svg"
+  },
+  "HD": {
+   "file": "/logos/HD.png",
+   "title": "The Home Depot logo.svg",
+   "licence": "Public domain",
+   "artist": "Don Watt [1]\nThe original uploader was Alex43223 at English Wikipedia.18 June 2007 (original upload date); Transferred f",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Home_Depot_logo.svg"
+  },
+  "HII": {
+   "file": "/logos/HII.png",
+   "title": "HII logo.svg",
+   "licence": "Public domain",
+   "artist": "Huntington Ingalls Industries",
+   "page": "https://commons.wikimedia.org/wiki/File:HII_logo.svg"
+  },
+  "HLT": {
+   "file": "/logos/HLT.png",
+   "title": "Hilton Worldwide logo.svg",
+   "licence": "Public domain",
+   "artist": "Hilton Worldwide",
+   "page": "https://commons.wikimedia.org/wiki/File:Hilton_Worldwide_logo.svg"
+  },
+  "HON": {
+   "file": "/logos/HON.png",
+   "title": "Logo honeywell.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_honeywell.svg"
+  },
+  "HOOD": {
+   "file": "/logos/HOOD.png",
+   "title": "Robinhood (company) logo.svg",
+   "licence": "Public domain",
+   "artist": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Robinhood_(company)_logo.svg"
+  },
+  "HPE": {
+   "file": "/logos/HPE.png",
+   "title": "Hewlett Packard Enterprise logo 2025 expanded.svg",
+   "licence": "Public domain",
+   "artist": "Hewlett Packard Enterprise Company",
+   "page": "https://commons.wikimedia.org/wiki/File:Hewlett_Packard_Enterprise_logo_2025_expanded.svg"
+  },
+  "HPQ": {
+   "file": "/logos/HPQ.png",
+   "title": "HP logo 2008.svg",
+   "licence": "Public domain",
+   "artist": "Hewlett-Packard",
+   "page": "https://commons.wikimedia.org/wiki/File:HP_logo_2008.svg"
+  },
+  "HRL": {
+   "file": "/logos/HRL.png",
+   "title": "Hormel Foods logo.png",
+   "licence": "Public domain",
+   "artist": "Hormel Foods Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:Hormel_Foods_logo.png"
+  },
+  "HST": {
+   "file": "/logos/HST.png",
+   "title": "Logo Host Hotels & Resorts.svg",
+   "licence": "Public domain",
+   "artist": "Host Hotels &amp; Resorts",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_Host_Hotels_%26_Resorts.svg"
+  },
+  "HSY": {
+   "file": "/logos/HSY.png",
+   "title": "HersheyCo.svg",
+   "licence": "Public domain",
+   "artist": "The Hershey Company",
+   "page": "https://commons.wikimedia.org/wiki/File:HersheyCo.svg"
+  },
+  "HUBB": {
+   "file": "/logos/HUBB.png",
+   "title": "Hubbell.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Hubbell.svg"
+  },
+  "HUM": {
+   "file": "/logos/HUM.png",
+   "title": "Humana logo.svg",
+   "licence": "Public domain",
+   "artist": "Humana",
+   "page": "https://commons.wikimedia.org/wiki/File:Humana_logo.svg"
+  },
+  "HWM": {
+   "file": "/logos/HWM.jpg",
+   "title": "Arconic Logo JPG.jpg",
+   "licence": "CC BY-SA 4.0",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Arconic_Logo_JPG.jpg"
+  },
+  "IBM": {
+   "file": "/logos/IBM.png",
+   "title": "IBM Logo 1947 1956.svg",
+   "licence": "Public domain",
+   "artist": "IBM Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:IBM_Logo_1947_1956.svg"
+  },
+  "ICE": {
+   "file": "/logos/ICE.png",
+   "title": "Intercontinental Exchange logo.svg",
+   "licence": "Public domain",
+   "artist": "Intercontinental Exchange",
+   "page": "https://commons.wikimedia.org/wiki/File:Intercontinental_Exchange_logo.svg"
+  },
+  "IDXX": {
+   "file": "/logos/IDXX.png",
+   "title": "IDEXX Labs.svg",
+   "licence": "Public domain",
+   "artist": "http://www.idexx.com/",
+   "page": "https://commons.wikimedia.org/wiki/File:IDEXX_Labs.svg"
+  },
+  "IFF": {
+   "file": "/logos/IFF.png",
+   "title": "Iff-logo 2022.png",
+   "licence": "Public domain",
+   "artist": "International Flavors &amp; Fragrances Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Iff-logo_2022.png"
+  },
+  "ILMN": {
+   "file": "/logos/ILMN.png",
+   "title": "Illumina logo.svg",
+   "licence": "Public domain",
+   "artist": "Illumina",
+   "page": "https://commons.wikimedia.org/wiki/File:Illumina_logo.svg"
+  },
+  "INCY": {
+   "file": "/logos/INCY.png",
+   "title": "Incyte logo.svg",
+   "licence": "Public domain",
+   "artist": "Incyte",
+   "page": "https://commons.wikimedia.org/wiki/File:Incyte_logo.svg"
+  },
+  "INTC": {
+   "file": "/logos/INTC.png",
+   "title": "Intel logo (1968-2006).svg",
+   "licence": "Public domain",
+   "artist": "The original uploader was KUsam at English Wikipedia., 7 July 2006 (original upload date)",
+   "page": "https://commons.wikimedia.org/wiki/File:Intel_logo_(1968-2006).svg"
+  },
+  "INTU": {
+   "file": "/logos/INTU.png",
+   "title": "Intuit logo 2022.svg",
+   "licence": "Public domain",
+   "artist": "Intuit Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Intuit_logo_2022.svg"
+  },
+  "IP": {
+   "file": "/logos/IP.png",
+   "title": "InternationalPaper logo 2023.svg",
+   "licence": "Public domain",
+   "artist": "International Paper, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:InternationalPaper_logo_2023.svg"
+  },
+  "IQV": {
+   "file": "/logos/IQV.png",
+   "title": "Iqvia-logo-color.svg",
+   "licence": "Public domain",
+   "artist": "Stake aired",
+   "page": "https://commons.wikimedia.org/wiki/File:Iqvia-logo-color.svg"
+  },
+  "ISRG": {
+   "file": "/logos/ISRG.png",
+   "title": "Intuitive Surgical logo.svg",
+   "licence": "Public domain",
+   "artist": "Intuitive Surgical",
+   "page": "https://commons.wikimedia.org/wiki/File:Intuitive_Surgical_logo.svg"
+  },
+  "IT": {
+   "file": "/logos/IT.png",
+   "title": "Gartner logo.svg",
+   "licence": "Public domain",
+   "artist": "Gartner, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Gartner_logo.svg"
+  },
+  "ITW": {
+   "file": "/logos/ITW.png",
+   "title": "ITW.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:ITW.svg"
+  },
+  "J": {
+   "file": "/logos/J.png",
+   "title": "Jacobs Engineering Group 2019 logo.svg",
+   "licence": "Public domain",
+   "artist": "Jacobs Engineering Group",
+   "page": "https://commons.wikimedia.org/wiki/File:Jacobs_Engineering_Group_2019_logo.svg"
+  },
+  "JBL": {
+   "file": "/logos/JBL.png",
+   "title": "Jabil Circuit Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Jabil_Circuit_Logo.svg"
+  },
+  "JCI": {
+   "file": "/logos/JCI.png",
+   "title": "Johnson Controls old logo.svg",
+   "licence": "Public domain",
+   "artist": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Johnson_Controls_old_logo.svg"
+  },
+  "JKHY": {
+   "file": "/logos/JKHY.png",
+   "title": "Jack-henry-logo.svg",
+   "licence": "Public domain",
+   "artist": "Jack Henry",
+   "page": "https://commons.wikimedia.org/wiki/File:Jack-henry-logo.svg"
+  },
+  "JNJ": {
+   "file": "/logos/JNJ.png",
+   "title": "JNJ Logo New.svg",
+   "licence": "Public domain",
+   "artist": "Johnson &amp; Johnson Services, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:JNJ_Logo_New.svg"
+  },
+  "JPM": {
+   "file": "/logos/JPM.png",
+   "title": "Logo of JPMorganChase 2024.svg",
+   "licence": "Public domain",
+   "artist": "JPMorgan Chase &amp; Co.",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_of_JPMorganChase_2024.svg"
+  },
+  "KEY": {
+   "file": "/logos/KEY.png",
+   "title": "KeyBank.png",
+   "licence": "Public domain",
+   "artist": "The original uploader was Hugahoody at English Wikipedia.",
+   "page": "https://commons.wikimedia.org/wiki/File:KeyBank.png"
+  },
+  "KHC": {
+   "file": "/logos/KHC.png",
+   "title": "KraftHeinz.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:KraftHeinz.svg"
+  },
+  "KIM": {
+   "file": "/logos/KIM.png",
+   "title": "Kimco Logo.png",
+   "licence": "Public domain",
+   "artist": "Kimco Realty",
+   "page": "https://commons.wikimedia.org/wiki/File:Kimco_Logo.png"
+  },
+  "KKR": {
+   "file": "/logos/KKR.png",
+   "title": "Kohlberg Kravis Roberts (logo).svg",
+   "licence": "Public domain",
+   "artist": "Kohlberg Kravis Roberts",
+   "page": "https://commons.wikimedia.org/wiki/File:Kohlberg_Kravis_Roberts_(logo).svg"
+  },
+  "KLAC": {
+   "file": "/logos/KLAC.png",
+   "title": "KLA Corp. logo.svg",
+   "licence": "Public domain",
+   "artist": "KLA Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:KLA_Corp._logo.svg"
+  },
+  "KMB": {
+   "file": "/logos/KMB.png",
+   "title": "Kimberly-Clark logo.svg",
+   "licence": "Public domain",
+   "artist": "Kimberly-Clark",
+   "page": "https://commons.wikimedia.org/wiki/File:Kimberly-Clark_logo.svg"
+  },
+  "KO": {
+   "file": "/logos/KO.png",
+   "title": "The Coca-Cola Company (2020).svg",
+   "licence": "Public domain",
+   "artist": "The Coca-Cola Company",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Coca-Cola_Company_(2020).svg"
+  },
+  "KR": {
+   "file": "/logos/KR.png",
+   "title": "Kroger logo (1961-2019).svg",
+   "licence": "Public domain",
+   "artist": "Kroger",
+   "page": "https://commons.wikimedia.org/wiki/File:Kroger_logo_(1961-2019).svg"
+  },
+  "L": {
+   "file": "/logos/L.png",
+   "title": "Loews-Corporation-Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Loews-Corporation-Logo.svg"
+  },
+  "LDOS": {
+   "file": "/logos/LDOS.png",
+   "title": "Leidos logo 2013.svg",
+   "licence": "Public domain",
+   "artist": "Science Applications International Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:Leidos_logo_2013.svg"
+  },
+  "LEN": {
+   "file": "/logos/LEN.png",
+   "title": "Lennar Corporation logo.png",
+   "licence": "Public domain",
+   "artist": "Lennar Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:Lennar_Corporation_logo.png"
+  },
+  "LH": {
+   "file": "/logos/LH.png",
+   "title": "Labcorp Logo updated 12-2020.svg",
+   "licence": "CC BY-SA 4.0",
+   "artist": "Labcorp - for use on Wikipedia. Done with their permission.",
+   "page": "https://commons.wikimedia.org/wiki/File:Labcorp_Logo_updated_12-2020.svg"
+  },
+  "LHX": {
+   "file": "/logos/LHX.png",
+   "title": "L3Harris Technologies logo.svg",
+   "licence": "Public domain",
+   "artist": "L3Harris Technologies",
+   "page": "https://commons.wikimedia.org/wiki/File:L3Harris_Technologies_logo.svg"
+  },
+  "LIN": {
+   "file": "/logos/LIN.png",
+   "title": "Linde plc logo.png",
+   "licence": "Public domain",
+   "artist": "Linde plc",
+   "page": "https://commons.wikimedia.org/wiki/File:Linde_plc_logo.png"
+  },
+  "LLY": {
+   "file": "/logos/LLY.png",
+   "title": "Eli Lilly and Company.svg",
+   "licence": "Public domain",
+   "artist": "Eli Lilly and Company, converted to PNG by Huwmanbeing",
+   "page": "https://commons.wikimedia.org/wiki/File:Eli_Lilly_and_Company.svg"
+  },
+  "LMT": {
+   "file": "/logos/LMT.png",
+   "title": "Lockheed Martin logo (2011–2022).svg",
+   "licence": "Public domain",
+   "artist": "Lockheed Martin",
+   "page": "https://commons.wikimedia.org/wiki/File:Lockheed_Martin_logo_(2011%E2%80%932022).svg"
+  },
+  "LNT": {
+   "file": "/logos/LNT.png",
+   "title": "Alliant Energy logo.svg",
+   "licence": "Public domain",
+   "artist": "Alliant Energy Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:Alliant_Energy_logo.svg"
+  },
+  "LOW": {
+   "file": "/logos/LOW.png",
+   "title": "Lowes Companies Logo.svg",
+   "licence": "Public domain",
+   "artist": "Lowe's",
+   "page": "https://commons.wikimedia.org/wiki/File:Lowes_Companies_Logo.svg"
+  },
+  "LRCX": {
+   "file": "/logos/LRCX.png",
+   "title": "Lam-Research-Logo.svg",
+   "licence": "Public domain",
+   "artist": "Lam Research",
+   "page": "https://commons.wikimedia.org/wiki/File:Lam-Research-Logo.svg"
+  },
+  "LUV": {
+   "file": "/logos/LUV.png",
+   "title": "Southwest Airlines logo 2014.svg",
+   "licence": "Public domain",
+   "artist": "Lippincott Studio, NY",
+   "page": "https://commons.wikimedia.org/wiki/File:Southwest_Airlines_logo_2014.svg"
+  },
+  "LYB": {
+   "file": "/logos/LYB.png",
+   "title": "Logo of LyondellBasell (2023).svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_of_LyondellBasell_(2023).svg"
+  },
+  "MA": {
+   "file": "/logos/MA.png",
+   "title": "Mastercard 2019 logo.svg",
+   "licence": "Public domain",
+   "artist": "Mastercard Incorporated",
+   "page": "https://commons.wikimedia.org/wiki/File:Mastercard_2019_logo.svg"
+  },
+  "MAR": {
+   "file": "/logos/MAR.png",
+   "title": "Marriott International.svg",
+   "licence": "Public domain",
+   "artist": "Marriott International, www.marriott.com (history)",
+   "page": "https://commons.wikimedia.org/wiki/File:Marriott_International.svg"
+  },
+  "MAS": {
+   "file": "/logos/MAS.png",
+   "title": "Masco Co. logo.svg",
+   "licence": "Public domain",
+   "artist": "Cookieman1.1.1",
+   "page": "https://commons.wikimedia.org/wiki/File:Masco_Co._logo.svg"
+  },
+  "MCD": {
+   "file": "/logos/MCD.png",
+   "title": "McDonald's Golden Arches.svg",
+   "licence": "Public domain",
+   "artist": "McDonald's",
+   "page": "https://commons.wikimedia.org/wiki/File:McDonald%27s_Golden_Arches.svg"
+  },
+  "MCHP": {
+   "file": "/logos/MCHP.png",
+   "title": "Microchip-Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Microchip-Logo.svg"
+  },
+  "MCK": {
+   "file": "/logos/MCK.png",
+   "title": "Mck logo pos col rgb.svg",
+   "licence": "CC BY-SA 4.0",
+   "artist": "Roggit",
+   "page": "https://commons.wikimedia.org/wiki/File:Mck_logo_pos_col_rgb.svg"
+  },
+  "MCO": {
+   "file": "/logos/MCO.png",
+   "title": "Moody's new logo.png",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Moody%27s_new_logo.png"
+  },
+  "MDLZ": {
+   "file": "/logos/MDLZ.png",
+   "title": "Mondelez International.svg",
+   "licence": "Public domain",
+   "artist": "Mondelez International",
+   "page": "https://commons.wikimedia.org/wiki/File:Mondelez_International.svg"
+  },
+  "MDT": {
+   "file": "/logos/MDT.png",
+   "title": "Medtronic logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Medtronic_logo.svg"
+  },
+  "MET": {
+   "file": "/logos/MET.png",
+   "title": "MetLife logo.svg",
+   "licence": "Public domain",
+   "artist": "MetLife",
+   "page": "https://commons.wikimedia.org/wiki/File:MetLife_logo.svg"
+  },
+  "META": {
+   "file": "/logos/META.png",
+   "title": "Meta Platforms Inc. logo (cropped).svg",
+   "licence": "Public domain",
+   "artist": "Meta Platforms",
+   "page": "https://commons.wikimedia.org/wiki/File:Meta_Platforms_Inc._logo_(cropped).svg"
+  },
+  "MKC": {
+   "file": "/logos/MKC.png",
+   "title": "McCormick.svg",
+   "licence": "Public domain",
+   "artist": "McCormick &amp; Company, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:McCormick.svg"
+  },
+  "MMM": {
+   "file": "/logos/MMM.png",
+   "title": "3M wordmark.svg",
+   "licence": "Public domain",
+   "artist": "Stephen Dunne of Siegel &amp; Gale",
+   "page": "https://commons.wikimedia.org/wiki/File:3M_wordmark.svg"
+  },
+  "MO": {
+   "file": "/logos/MO.png",
+   "title": "Altria Group.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Altria_Group.svg"
+  },
+  "MOS": {
+   "file": "/logos/MOS.png",
+   "title": "Mosaic Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Mosaic_Logo.svg"
+  },
+  "MPC": {
+   "file": "/logos/MPC.png",
+   "title": "Marathon Oil Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Marathon_Oil_Logo.svg"
+  },
+  "MPWR": {
+   "file": "/logos/MPWR.png",
+   "title": "Monolithic Power Systems Logo.svg",
+   "licence": "Public domain",
+   "artist": "Monolithic Power Systems, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Monolithic_Power_Systems_Logo.svg"
+  },
+  "MRK": {
+   "file": "/logos/MRK.png",
+   "title": "MSD Sharp & Dohme GmbH logo.svg",
+   "licence": "Public domain",
+   "artist": "Merck &amp; Co.",
+   "page": "https://commons.wikimedia.org/wiki/File:MSD_Sharp_%26_Dohme_GmbH_logo.svg"
+  },
+  "MRNA": {
+   "file": "/logos/MRNA.png",
+   "title": "Moderna logo.svg",
+   "licence": "Public domain",
+   "artist": "Moderna",
+   "page": "https://commons.wikimedia.org/wiki/File:Moderna_logo.svg"
+  },
+  "MRSH": {
+   "file": "/logos/MRSH.png",
+   "title": "Marsh & McLennan Companies.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Marsh_%26_McLennan_Companies.svg"
+  },
+  "MS": {
+   "file": "/logos/MS.png",
+   "title": "Morgan Stanley Logo 1.svg",
+   "licence": "Public domain",
+   "artist": "The original uploader was Frank.trampe at English Wikipedia.",
+   "page": "https://commons.wikimedia.org/wiki/File:Morgan_Stanley_Logo_1.svg"
+  },
+  "MSCI": {
+   "file": "/logos/MSCI.png",
+   "title": "MSCI logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:MSCI_logo.svg"
+  },
+  "MSFT": {
+   "file": "/logos/MSFT.png",
+   "title": "Microsoft icon.svg",
+   "licence": "Public domain",
+   "artist": "Ariesk47 \n\nOriginal:  Microsoft",
+   "page": "https://commons.wikimedia.org/wiki/File:Microsoft_icon.svg"
+  },
+  "MSI": {
+   "file": "/logos/MSI.png",
+   "title": "Motorola Solutions Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Motorola_Solutions_Logo.svg"
+  },
+  "MTB": {
+   "file": "/logos/MTB.png",
+   "title": "M&T Bank wordmark.svg",
+   "licence": "Public domain",
+   "artist": "M&amp;T Bank Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:M%26T_Bank_wordmark.svg"
+  },
+  "MTD": {
+   "file": "/logos/MTD.jpg",
+   "title": "150 Wordmark MT.jpg",
+   "licence": "Public domain",
+   "artist": "Mettler-Toledo International Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:150_Wordmark_MT.jpg"
+  },
+  "MU": {
+   "file": "/logos/MU.png",
+   "title": "Micron Technology logo 2024.svg",
+   "licence": "Public domain",
+   "artist": "Micron Technology, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Micron_Technology_logo_2024.svg"
+  },
+  "NCLH": {
+   "file": "/logos/NCLH.png",
+   "title": "NCLH logo.png",
+   "licence": "Public domain",
+   "artist": "Enmanuelgac",
+   "page": "https://commons.wikimedia.org/wiki/File:NCLH_logo.png"
+  },
+  "NDAQ": {
+   "file": "/logos/NDAQ.png",
+   "title": "NASDAQ Logo.svg",
+   "licence": "Public domain",
+   "artist": "Nasdaq",
+   "page": "https://commons.wikimedia.org/wiki/File:NASDAQ_Logo.svg"
+  },
+  "NDSN": {
+   "file": "/logos/NDSN.png",
+   "title": "Nordson Corporation Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Nordson_Corporation_Logo.svg"
+  },
+  "NEE": {
+   "file": "/logos/NEE.png",
+   "title": "NextEra Energy logo (1).svg",
+   "licence": "Public domain",
+   "artist": "NextEra Energy",
+   "page": "https://commons.wikimedia.org/wiki/File:NextEra_Energy_logo_(1).svg"
+  },
+  "NEM": {
+   "file": "/logos/NEM.png",
+   "title": "Newmont-Mining-Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Newmont-Mining-Logo.svg"
+  },
+  "NKE": {
+   "file": "/logos/NKE.png",
+   "title": "Logo NIKE.svg",
+   "licence": "Public domain",
+   "artist": "Carolyn Davidson, Nike",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_NIKE.svg"
+  },
+  "NOC": {
+   "file": "/logos/NOC.png",
+   "title": "Northrop Grumman logo blue-on-clear 2020.svg",
+   "licence": "Public domain",
+   "artist": "Northrop Grumman",
+   "page": "https://commons.wikimedia.org/wiki/File:Northrop_Grumman_logo_blue-on-clear_2020.svg"
+  },
+  "NOW": {
+   "file": "/logos/NOW.png",
+   "title": "ServiceNow logo.svg",
+   "licence": "Public domain",
+   "artist": "™/®ServiceNow",
+   "page": "https://commons.wikimedia.org/wiki/File:ServiceNow_logo.svg"
+  },
+  "NRG": {
+   "file": "/logos/NRG.png",
+   "title": "Logo NRG Energy.svg",
+   "licence": "Public domain",
+   "artist": "NRG Energy",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_NRG_Energy.svg"
+  },
+  "NTAP": {
+   "file": "/logos/NTAP.png",
+   "title": "NetApp logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:NetApp_logo.svg"
+  },
+  "NUE": {
+   "file": "/logos/NUE.png",
+   "title": "Nucor.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Nucor.svg"
+  },
+  "NVDA": {
+   "file": "/logos/NVDA.png",
+   "title": "NVIDIA logo.svg",
+   "licence": "Apache License 2.0",
+   "artist": "Nvidia",
+   "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_logo.svg"
+  },
+  "NWS": {
+   "file": "/logos/NWS.png",
+   "title": "News Corp logo 2013.svg",
+   "licence": "Public domain",
+   "artist": "News Corp",
+   "page": "https://commons.wikimedia.org/wiki/File:News_Corp_logo_2013.svg"
+  },
+  "NWSA": {
+   "file": "/logos/NWSA.png",
+   "title": "News Corp logo 2013.svg",
+   "licence": "Public domain",
+   "artist": "News Corp",
+   "page": "https://commons.wikimedia.org/wiki/File:News_Corp_logo_2013.svg"
+  },
+  "NXPI": {
+   "file": "/logos/NXPI.png",
+   "title": "NXP Semiconductors Logo.svg",
+   "licence": "Public domain",
+   "artist": "NXP Semiconductors",
+   "page": "https://commons.wikimedia.org/wiki/File:NXP_Semiconductors_Logo.svg"
+  },
+  "O": {
+   "file": "/logos/O.png",
+   "title": "Realty Income logo.svg",
+   "licence": "Public domain",
+   "artist": "Realty Income Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:Realty_Income_logo.svg"
+  },
+  "ODFL": {
+   "file": "/logos/ODFL.jpg",
+   "title": "Old Dominion Freight Line (2).jpg",
+   "licence": "CC BY 2.0",
+   "artist": "Mark Morgan",
+   "page": "https://commons.wikimedia.org/wiki/File:Old_Dominion_Freight_Line_(2).jpg"
+  },
+  "OKTA": {
+   "file": "/logos/OKTA.png",
+   "title": "Okta logo (2023).svg",
+   "licence": "Public domain",
+   "artist": "Okta Inc",
+   "page": "https://commons.wikimedia.org/wiki/File:Okta_logo_(2023).svg"
+  },
+  "OMC": {
+   "file": "/logos/OMC.png",
+   "title": "Omnicom.svg",
+   "licence": "Public domain",
+   "artist": "Omnicom Group Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Omnicom.svg"
+  },
+  "ON": {
+   "file": "/logos/ON.png",
+   "title": "Onsemi logo 2021.svg",
+   "licence": "Public domain",
+   "artist": "onsemi",
+   "page": "https://commons.wikimedia.org/wiki/File:Onsemi_logo_2021.svg"
+  },
+  "ORCL": {
+   "file": "/logos/ORCL.png",
+   "title": "Oracle logo.svg",
+   "licence": "Public domain",
+   "artist": "Oracle Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:Oracle_logo.svg"
+  },
+  "ORLY": {
+   "file": "/logos/ORLY.png",
+   "title": "O'Reilly Auto Parts Logo.svg",
+   "licence": "Public domain",
+   "artist": "Original: O'Reilly Auto Parts Vector:  Grmike",
+   "page": "https://commons.wikimedia.org/wiki/File:O%27Reilly_Auto_Parts_Logo.svg"
+  },
+  "OTIS": {
+   "file": "/logos/OTIS.png",
+   "title": "Otis logo navy.svg",
+   "licence": "Public domain",
+   "artist": "Otis",
+   "page": "https://commons.wikimedia.org/wiki/File:Otis_logo_navy.svg"
+  },
+  "OXY": {
+   "file": "/logos/OXY.png",
+   "title": "Occidental-Petroleum-Logo.svg",
+   "licence": "Public domain",
+   "artist": "Occidental Petroleum",
+   "page": "https://commons.wikimedia.org/wiki/File:Occidental-Petroleum-Logo.svg"
+  },
+  "P": {
+   "file": "/logos/P.png",
+   "title": "Pure-storage-vector-logo.svg",
+   "licence": "Public domain",
+   "artist": "SeekVectorLogo.com",
+   "page": "https://commons.wikimedia.org/wiki/File:Pure-storage-vector-logo.svg"
+  },
+  "PANW": {
+   "file": "/logos/PANW.png",
+   "title": "PaloAltoNetworks 2020 Logo.svg",
+   "licence": "Public domain",
+   "artist": "™/®Palo Alto Networks, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:PaloAltoNetworks_2020_Logo.svg"
+  },
+  "PAYX": {
+   "file": "/logos/PAYX.png",
+   "title": "Paychex logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Paychex_logo.svg"
+  },
+  "PCAR": {
+   "file": "/logos/PCAR.png",
+   "title": "PACCAR-logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:PACCAR-logo.svg"
+  },
+  "PEG": {
+   "file": "/logos/PEG.png",
+   "title": "PSEG logo.svg",
+   "licence": "Public domain",
+   "artist": "PSEG",
+   "page": "https://commons.wikimedia.org/wiki/File:PSEG_logo.svg"
+  },
+  "PEP": {
+   "file": "/logos/PEP.png",
+   "title": "PepsiCo (2025, wordmark).svg",
+   "licence": "Public domain",
+   "artist": "PepsiCo",
+   "page": "https://commons.wikimedia.org/wiki/File:PepsiCo_(2025,_wordmark).svg"
+  },
+  "PFE": {
+   "file": "/logos/PFE.png",
+   "title": "Pfizer (2021).svg",
+   "licence": "Public domain",
+   "artist": "Pfizer, Team",
+   "page": "https://commons.wikimedia.org/wiki/File:Pfizer_(2021).svg"
+  },
+  "PFG": {
+   "file": "/logos/PFG.png",
+   "title": "Principal Financial Group logo.svg",
+   "licence": "Public domain",
+   "artist": "Principal Financial Group, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Principal_Financial_Group_logo.svg"
+  },
+  "PG": {
+   "file": "/logos/PG.png",
+   "title": "P&G Logo 2001.svg",
+   "licence": "Public domain",
+   "artist": "Procter &amp; Gamble",
+   "page": "https://commons.wikimedia.org/wiki/File:P%26G_Logo_2001.svg"
+  },
+  "PGR": {
+   "file": "/logos/PGR.png",
+   "title": "Logo of the Progressive Corporation.svg",
+   "licence": "Public domain",
+   "artist": "Progressive Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_of_the_Progressive_Corporation.svg"
+  },
+  "PH": {
+   "file": "/logos/PH.png",
+   "title": "Parker Hannifin.svg",
+   "licence": "Public domain",
+   "artist": "Parker Hannifin",
+   "page": "https://commons.wikimedia.org/wiki/File:Parker_Hannifin.svg"
+  },
+  "PLD": {
+   "file": "/logos/PLD.png",
+   "title": "Prologis Logo Current.svg",
+   "licence": "Public domain",
+   "artist": "Prologis Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Prologis_Logo_Current.svg"
+  },
+  "PLTR": {
+   "file": "/logos/PLTR.png",
+   "title": "Cib-palantir (CoreUI Icons v1.0.0).svg",
+   "licence": "CC BY 4.0",
+   "artist": "CoreUI",
+   "page": "https://commons.wikimedia.org/wiki/File:Cib-palantir_(CoreUI_Icons_v1.0.0).svg"
+  },
+  "PM": {
+   "file": "/logos/PM.png",
+   "title": "Pmi logo text only.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Pmi_logo_text_only.svg"
+  },
+  "PNC": {
+   "file": "/logos/PNC.png",
+   "title": "PNClogo.svg",
+   "licence": "Public domain",
+   "artist": "PNC Financial Services",
+   "page": "https://commons.wikimedia.org/wiki/File:PNClogo.svg"
+  },
+  "PNR": {
+   "file": "/logos/PNR.png",
+   "title": "Pentair Schroff Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Pentair_Schroff_Logo.svg"
+  },
+  "PNW": {
+   "file": "/logos/PNW.png",
+   "title": "Pinnacle West Capital logo.png",
+   "licence": "Public domain",
+   "artist": "Pinnacle West Capital",
+   "page": "https://commons.wikimedia.org/wiki/File:Pinnacle_West_Capital_logo.png"
+  },
+  "PPG": {
+   "file": "/logos/PPG.png",
+   "title": "PPG Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:PPG_Logo.svg"
+  },
+  "PPL": {
+   "file": "/logos/PPL.png",
+   "title": "Pennsylvania Power and Light logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Pennsylvania_Power_and_Light_logo.svg"
+  },
+  "PRU": {
+   "file": "/logos/PRU.png",
+   "title": "Logo-prudential-do-brasil.png",
+   "licence": "CC BY-SA 3.0",
+   "artist": "Prudential do Brasil Seguros de Vida S.A.",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo-prudential-do-brasil.png"
+  },
+  "PSA": {
+   "file": "/logos/PSA.png",
+   "title": "Public Storage Logo.svg",
+   "licence": "Public domain",
+   "artist": "Public Storage",
+   "page": "https://commons.wikimedia.org/wiki/File:Public_Storage_Logo.svg"
+  },
+  "PSX": {
+   "file": "/logos/PSX.png",
+   "title": "Phillips 66 logo.svg",
+   "licence": "Public domain",
+   "artist": "Phillips 66 Company",
+   "page": "https://commons.wikimedia.org/wiki/File:Phillips_66_logo.svg"
+  },
+  "PTC": {
+   "file": "/logos/PTC.png",
+   "title": "PTC logo.svg",
+   "licence": "Public domain",
+   "artist": "PTC (Parametric Technology Corporation)\n\n\n\t\t\n\t\t\t\n\t\t\tPTC New Logo.png\n\t\t\n\t\t\n\t\t\t\n\t\t\tPTC Logo.png",
+   "page": "https://commons.wikimedia.org/wiki/File:PTC_logo.svg"
+  },
+  "PWR": {
+   "file": "/logos/PWR.jpg",
+   "title": "QScolorjpg.jpg",
+   "licence": "CC BY-SA 3.0",
+   "artist": "Quanta Services",
+   "page": "https://commons.wikimedia.org/wiki/File:QScolorjpg.jpg"
+  },
+  "QCOM": {
+   "file": "/logos/QCOM.png",
+   "title": "Qualcomm-Logo.svg",
+   "licence": "Public domain",
+   "artist": "Original:  Qualcomm",
+   "page": "https://commons.wikimedia.org/wiki/File:Qualcomm-Logo.svg"
+  },
+  "RCL": {
+   "file": "/logos/RCL.png",
+   "title": "Royal Caribbean Group logo.svg",
+   "licence": "Public domain",
+   "artist": "Royal Caribbean Group",
+   "page": "https://commons.wikimedia.org/wiki/File:Royal_Caribbean_Group_logo.svg"
+  },
+  "REG": {
+   "file": "/logos/REG.png",
+   "title": "Regency Centers Corporation logo.svg",
+   "licence": "Public domain",
+   "artist": "Regency Centers Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:Regency_Centers_Corporation_logo.svg"
+  },
+  "REGN": {
+   "file": "/logos/REGN.png",
+   "title": "Regeneron logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Regeneron_logo.svg"
+  },
+  "RF": {
+   "file": "/logos/RF.png",
+   "title": "Regions Financial Corp logo.svg",
+   "licence": "Public domain",
+   "artist": "Regions Financial Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:Regions_Financial_Corp_logo.svg"
+  },
+  "RJF": {
+   "file": "/logos/RJF.jpg",
+   "title": "Raymond James Logo.JPG",
+   "licence": "Public domain",
+   "artist": "The original uploader was Lightningfan100 at English Wikipedia.",
+   "page": "https://commons.wikimedia.org/wiki/File:Raymond_James_Logo.JPG"
+  },
+  "RL": {
+   "file": "/logos/RL.png",
+   "title": "Ralph Lauren logo.svg",
+   "licence": "Public domain",
+   "artist": "Ralph Lauren Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:Ralph_Lauren_logo.svg"
+  },
+  "RMD": {
+   "file": "/logos/RMD.png",
+   "title": "Resmed Logo 2025.png",
+   "licence": "CC0",
+   "artist": "Smoothape~commonswiki",
+   "page": "https://commons.wikimedia.org/wiki/File:Resmed_Logo_2025.png"
+  },
+  "ROK": {
+   "file": "/logos/ROK.png",
+   "title": "Rockwell Automation logo (2019).svg",
+   "licence": "Public domain",
+   "artist": "Rockwell Automation",
+   "page": "https://commons.wikimedia.org/wiki/File:Rockwell_Automation_logo_(2019).svg"
+  },
+  "ROL": {
+   "file": "/logos/ROL.png",
+   "title": "Rollins, Inc. Logo.svg",
+   "licence": "Public domain",
+   "artist": "Rollins, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Rollins,_Inc._Logo.svg"
+  },
+  "ROP": {
+   "file": "/logos/ROP.png",
+   "title": "Roper Technologies logo.svg",
+   "licence": "Public domain",
+   "artist": "Roper Technologies",
+   "page": "https://commons.wikimedia.org/wiki/File:Roper_Technologies_logo.svg"
+  },
+  "ROST": {
+   "file": "/logos/ROST.png",
+   "title": "Ross Stores logo.svg",
+   "licence": "Public domain",
+   "artist": "Ross Stores",
+   "page": "https://commons.wikimedia.org/wiki/File:Ross_Stores_logo.svg"
+  },
+  "RSG": {
+   "file": "/logos/RSG.png",
+   "title": "Republic Services logo.svg",
+   "licence": "Public domain",
+   "artist": "Republic Services, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Republic_Services_logo.svg"
+  },
+  "RTX": {
+   "file": "/logos/RTX.png",
+   "title": "RTX Raytheon Technologies logo.svg",
+   "licence": "Public domain",
+   "artist": "RTX Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:RTX_Raytheon_Technologies_logo.svg"
+  },
+  "RVTY": {
+   "file": "/logos/RVTY.png",
+   "title": "Logo PerkinElmer.svg",
+   "licence": "Public domain",
+   "artist": "PerkinElmer Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_PerkinElmer.svg"
+  },
+  "SBAC": {
+   "file": "/logos/SBAC.png",
+   "title": "SBA Communications Logo.svg",
+   "licence": "Public domain",
+   "artist": "SBA Communications",
+   "page": "https://commons.wikimedia.org/wiki/File:SBA_Communications_Logo.svg"
+  },
+  "SBUX": {
+   "file": "/logos/SBUX.png",
+   "title": "Starbucks coffee wordmark.png",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Starbucks_coffee_wordmark.png"
+  },
+  "SCHW": {
+   "file": "/logos/SCHW.png",
+   "title": "Charles Schwab Corporation logo.svg",
+   "licence": "Public domain",
+   "artist": "Charles Schwab &amp; Co., Inc",
+   "page": "https://commons.wikimedia.org/wiki/File:Charles_Schwab_Corporation_logo.svg"
+  },
+  "SHW": {
+   "file": "/logos/SHW.png",
+   "title": "Sherwin-Williams wordmark.svg",
+   "licence": "Public domain",
+   "artist": "™/®The Sherwin-Williams Company",
+   "page": "https://commons.wikimedia.org/wiki/File:Sherwin-Williams_wordmark.svg"
+  },
+  "SJM": {
+   "file": "/logos/SJM.png",
+   "title": "Smuckers logo.svg",
+   "licence": "Public domain",
+   "artist": "Smuckers, User:Stepshep",
+   "page": "https://commons.wikimedia.org/wiki/File:Smuckers_logo.svg"
+  },
+  "SLB": {
+   "file": "/logos/SLB.png",
+   "title": "SLB Logo 2022.svg",
+   "licence": "Public domain",
+   "artist": "Schlumberger Limited",
+   "page": "https://commons.wikimedia.org/wiki/File:SLB_Logo_2022.svg"
+  },
+  "SNA": {
+   "file": "/logos/SNA.png",
+   "title": "Snap-on logo.svg",
+   "licence": "Public domain",
+   "artist": "Snap-on",
+   "page": "https://commons.wikimedia.org/wiki/File:Snap-on_logo.svg"
+  },
+  "SNPS": {
+   "file": "/logos/SNPS.png",
+   "title": "Synopsys Logo.svg",
+   "licence": "Public domain",
+   "artist": "™/®Synopsys, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Synopsys_Logo.svg"
+  },
+  "SO": {
+   "file": "/logos/SO.png",
+   "title": "Southern Company logo.svg",
+   "licence": "Public domain",
+   "artist": "Southern Company, User:Stepshep",
+   "page": "https://commons.wikimedia.org/wiki/File:Southern_Company_logo.svg"
+  },
+  "SOLV": {
+   "file": "/logos/SOLV.png",
+   "title": "Solventum logo 2024.png",
+   "licence": "Public domain",
+   "artist": "Solventum",
+   "page": "https://commons.wikimedia.org/wiki/File:Solventum_logo_2024.png"
+  },
+  "SPG": {
+   "file": "/logos/SPG.png",
+   "title": "Simon Property Group Logo 2014.svg",
+   "licence": "Public domain",
+   "artist": "Simon Property Group",
+   "page": "https://commons.wikimedia.org/wiki/File:Simon_Property_Group_Logo_2014.svg"
+  },
+  "SPGI": {
+   "file": "/logos/SPGI.png",
+   "title": "S&P Global logo.svg",
+   "licence": "Public domain",
+   "artist": "S&amp;P Global",
+   "page": "https://commons.wikimedia.org/wiki/File:S%26P_Global_logo.svg"
+  },
+  "SRE": {
+   "file": "/logos/SRE.png",
+   "title": "Sempra Energy logo.svg",
+   "licence": "Public domain",
+   "artist": "Sempra Energy",
+   "page": "https://commons.wikimedia.org/wiki/File:Sempra_Energy_logo.svg"
+  },
+  "STE": {
+   "file": "/logos/STE.png",
+   "title": "Steris logo.svg",
+   "licence": "Public domain",
+   "artist": "Steris",
+   "page": "https://commons.wikimedia.org/wiki/File:Steris_logo.svg"
+  },
+  "STLD": {
+   "file": "/logos/STLD.png",
+   "title": "Steel Dynamics.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Steel_Dynamics.svg"
+  },
+  "STT": {
+   "file": "/logos/STT.png",
+   "title": "State-street-logo-final.svg",
+   "licence": "Public domain",
+   "artist": "State Street Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:State-street-logo-final.svg"
+  },
+  "STX": {
+   "file": "/logos/STX.png",
+   "title": "Seagate logo.svg",
+   "licence": "Public domain",
+   "artist": "Компания Seagate Technology LLC (правообладатель)",
+   "page": "https://commons.wikimedia.org/wiki/File:Seagate_logo.svg"
+  },
+  "SWK": {
+   "file": "/logos/SWK.png",
+   "title": "Stanley Black & Decker Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Stanley_Black_%26_Decker_Logo.svg"
+  },
+  "SWKS": {
+   "file": "/logos/SWKS.png",
+   "title": "Skyworks logo.svg",
+   "licence": "Public domain",
+   "artist": "Skyworks Solutions",
+   "page": "https://commons.wikimedia.org/wiki/File:Skyworks_logo.svg"
+  },
+  "SYF": {
+   "file": "/logos/SYF.png",
+   "title": "Synchrony Financial logo.svg",
+   "licence": "Public domain",
+   "artist": "Synchrony Financial",
+   "page": "https://commons.wikimedia.org/wiki/File:Synchrony_Financial_logo.svg"
+  },
+  "SYK": {
+   "file": "/logos/SYK.png",
+   "title": "Stryker logo.svg",
+   "licence": "Public domain",
+   "artist": "Stryker Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:Stryker_logo.svg"
+  },
+  "SYY": {
+   "file": "/logos/SYY.png",
+   "title": "Sysco-Logo.svg",
+   "licence": "Public domain",
+   "artist": "Sysco",
+   "page": "https://commons.wikimedia.org/wiki/File:Sysco-Logo.svg"
+  },
+  "T": {
+   "file": "/logos/T.png",
+   "title": "AT&T logo 2016.svg",
+   "licence": "Public domain",
+   "artist": "AT&amp;T",
+   "page": "https://commons.wikimedia.org/wiki/File:AT%26T_logo_2016.svg"
+  },
+  "TDY": {
+   "file": "/logos/TDY.png",
+   "title": "Teledyne logo.svg",
+   "licence": "Public domain",
+   "artist": "Teledyne Technologies Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Teledyne_logo.svg"
+  },
+  "TEL": {
+   "file": "/logos/TEL.png",
+   "title": "TE Connectivity logo.svg",
+   "licence": "Public domain",
+   "artist": "TE Connectivity",
+   "page": "https://commons.wikimedia.org/wiki/File:TE_Connectivity_logo.svg"
+  },
+  "TER": {
+   "file": "/logos/TER.png",
+   "title": "Teradyne logo 2014.svg",
+   "licence": "Public domain",
+   "artist": "Teradyne, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Teradyne_logo_2014.svg"
+  },
+  "TFC": {
+   "file": "/logos/TFC.png",
+   "title": "Truist Financial logo.svg",
+   "licence": "Public domain",
+   "artist": "Truist",
+   "page": "https://commons.wikimedia.org/wiki/File:Truist_Financial_logo.svg"
+  },
+  "TGT": {
+   "file": "/logos/TGT.png",
+   "title": "Target (2018).svg",
+   "licence": "Public domain",
+   "artist": "Target Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:Target_(2018).svg"
+  },
+  "TJX": {
+   "file": "/logos/TJX.png",
+   "title": "TJX Logo.svg",
+   "licence": "Public domain",
+   "artist": "TJX Companies",
+   "page": "https://commons.wikimedia.org/wiki/File:TJX_Logo.svg"
+  },
+  "TMO": {
+   "file": "/logos/TMO.png",
+   "title": "Thermo Fisher Scientific logo.svg",
+   "licence": "Public domain",
+   "artist": "Thermo Fisher Scientific",
+   "page": "https://commons.wikimedia.org/wiki/File:Thermo_Fisher_Scientific_logo.svg"
+  },
+  "TMUS": {
+   "file": "/logos/TMUS.png",
+   "title": "T-Mobile US Logo 2020 RGB Magenta on Transparent.svg",
+   "licence": "Public domain",
+   "artist": "T-Mobile US",
+   "page": "https://commons.wikimedia.org/wiki/File:T-Mobile_US_Logo_2020_RGB_Magenta_on_Transparent.svg"
+  },
+  "TPR": {
+   "file": "/logos/TPR.png",
+   "title": "Coach New Logo.svg",
+   "licence": "Public domain",
+   "artist": "Original: Coach Vector:  Theduffmate88",
+   "page": "https://commons.wikimedia.org/wiki/File:Coach_New_Logo.svg"
+  },
+  "TRMB": {
+   "file": "/logos/TRMB.png",
+   "title": "Trimble Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Trimble_Logo.svg"
+  },
+  "TROW": {
+   "file": "/logos/TROW.png",
+   "title": "T. Rowe Price Logo 2017.png",
+   "licence": "Public domain",
+   "artist": "T. Rowe Price",
+   "page": "https://commons.wikimedia.org/wiki/File:T._Rowe_Price_Logo_2017.png"
+  },
+  "TRV": {
+   "file": "/logos/TRV.jpg",
+   "title": "Trav umb 5inch.jpg",
+   "licence": "CC BY-SA 3.0",
+   "artist": "Peter Lewis",
+   "page": "https://commons.wikimedia.org/wiki/File:Trav_umb_5inch.jpg"
+  },
+  "TSCO": {
+   "file": "/logos/TSCO.png",
+   "title": "TractorSupplyCompanylogo.svg",
+   "licence": "Public domain",
+   "artist": "Tractor Supply Company",
+   "page": "https://commons.wikimedia.org/wiki/File:TractorSupplyCompanylogo.svg"
+  },
+  "TSLA": {
+   "file": "/logos/TSLA.png",
+   "title": "Tesla T symbol.svg",
+   "licence": "Public domain",
+   "artist": "Tesla (logo), Fry1989 eh? (vectorization)",
+   "page": "https://commons.wikimedia.org/wiki/File:Tesla_T_symbol.svg"
+  },
+  "TSN": {
+   "file": "/logos/TSN.png",
+   "title": "Tyson Foods corporate logo (2024).svg",
+   "licence": "Public domain",
+   "artist": "™/®Tyson Foods, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Tyson_Foods_corporate_logo_(2024).svg"
+  },
+  "TT": {
+   "file": "/logos/TT.png",
+   "title": "Ingersoll Rand logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Ingersoll_Rand_logo.svg"
+  },
+  "TTWO": {
+   "file": "/logos/TTWO.png",
+   "title": "Take-Two Interactive Logo.svg",
+   "licence": "Public domain",
+   "artist": "Take-Two Interactive",
+   "page": "https://commons.wikimedia.org/wiki/File:Take-Two_Interactive_Logo.svg"
+  },
+  "TWLO": {
+   "file": "/logos/TWLO.png",
+   "title": "Twilio-logo-red.svg",
+   "licence": "Public domain",
+   "artist": "Twilio",
+   "page": "https://commons.wikimedia.org/wiki/File:Twilio-logo-red.svg"
+  },
+  "TXN": {
+   "file": "/logos/TXN.png",
+   "title": "TexasInstruments-Logo.svg",
+   "licence": "Public domain",
+   "artist": "Texas Instruments",
+   "page": "https://commons.wikimedia.org/wiki/File:TexasInstruments-Logo.svg"
+  },
+  "TXT": {
+   "file": "/logos/TXT.png",
+   "title": "Textron.svg",
+   "licence": "Public domain",
+   "artist": "Textron Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Textron.svg"
+  },
+  "UBER": {
+   "file": "/logos/UBER.png",
+   "title": "Uber logo 2018.svg",
+   "licence": "Public domain",
+   "artist": "Wolff Olins, in collaboration with Uber's Brand Team [1]",
+   "page": "https://commons.wikimedia.org/wiki/File:Uber_logo_2018.svg"
+  },
+  "UDR": {
+   "file": "/logos/UDR.png",
+   "title": "UDR, Inc. logo.png",
+   "licence": "Public domain",
+   "artist": "UDR, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:UDR,_Inc._logo.png"
+  },
+  "UHS": {
+   "file": "/logos/UHS.png",
+   "title": "UHS logo.svg",
+   "licence": "Public domain",
+   "artist": "Universal Health Services, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:UHS_logo.svg"
+  },
+  "ULTA": {
+   "file": "/logos/ULTA.png",
+   "title": "Ulta Beauty logo.svg",
+   "licence": "Public domain",
+   "artist": "Ulta Beauty",
+   "page": "https://commons.wikimedia.org/wiki/File:Ulta_Beauty_logo.svg"
+  },
+  "UNH": {
+   "file": "/logos/UNH.png",
+   "title": "UnitedHealth Group logo.svg",
+   "licence": "Public domain",
+   "artist": "UnitedHealth Group",
+   "page": "https://commons.wikimedia.org/wiki/File:UnitedHealth_Group_logo.svg"
+  },
+  "UNP": {
+   "file": "/logos/UNP.png",
+   "title": "Union pacific railroad logo.svg",
+   "licence": "Public domain",
+   "artist": "Union Pacific (Union Pacific Railroad and Union Pacific Corporation)",
+   "page": "https://commons.wikimedia.org/wiki/File:Union_pacific_railroad_logo.svg"
+  },
+  "UPS": {
+   "file": "/logos/UPS.png",
+   "title": "United Parcel Service logo 2014.svg",
+   "licence": "Public domain",
+   "artist": "United Parcel Service (UPS)",
+   "page": "https://commons.wikimedia.org/wiki/File:United_Parcel_Service_logo_2014.svg"
+  },
+  "URI": {
+   "file": "/logos/URI.png",
+   "title": "United Rentals Logo.svg",
+   "licence": "Public domain",
+   "artist": "United Rentals",
+   "page": "https://commons.wikimedia.org/wiki/File:United_Rentals_Logo.svg"
+  },
+  "USB": {
+   "file": "/logos/USB.png",
+   "title": "US Bank icon 2023 red.svg",
+   "licence": "Public domain",
+   "artist": "U.S. Bancorp",
+   "page": "https://commons.wikimedia.org/wiki/File:US_Bank_icon_2023_red.svg"
+  },
+  "V": {
+   "file": "/logos/V.png",
+   "title": "Visa Inc. logo (1992–1999).svg",
+   "licence": "Public domain",
+   "artist": "Visa Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Visa_Inc._logo_(1992%E2%80%931999).svg"
+  },
+  "VEEV": {
+   "file": "/logos/VEEV.png",
+   "title": "Veeva Systems Logo.svg",
+   "licence": "Public domain",
+   "artist": "Veeva Systems Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Veeva_Systems_Logo.svg"
+  },
+  "VLO": {
+   "file": "/logos/VLO.png",
+   "title": "Valero Energy logo.svg",
+   "licence": "Public domain",
+   "artist": "Valero Energy Corporation",
+   "page": "https://commons.wikimedia.org/wiki/File:Valero_Energy_logo.svg"
+  },
+  "VMC": {
+   "file": "/logos/VMC.png",
+   "title": "Vulcan Materials logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Vulcan_Materials_logo.svg"
+  },
+  "VMRK": {
+   "file": "/logos/VMRK.png",
+   "title": "Equity Residential logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Equity_Residential_logo.svg"
+  },
+  "VRSK": {
+   "file": "/logos/VRSK.png",
+   "title": "Verisk Analytics Logo.svg",
+   "licence": "CC BY-SA 4.0",
+   "artist": "Verisk Analytics, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Verisk_Analytics_Logo.svg"
+  },
+  "VRSN": {
+   "file": "/logos/VRSN.png",
+   "title": "Verisign logo.svg",
+   "licence": "Public domain",
+   "artist": "™/®Verisign Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Verisign_logo.svg"
+  },
+  "VRTX": {
+   "file": "/logos/VRTX.png",
+   "title": "VertexPharma-logo2.png",
+   "licence": "Public domain",
+   "artist": "Vertex Pharmaceuticals Company",
+   "page": "https://commons.wikimedia.org/wiki/File:VertexPharma-logo2.png"
+  },
+  "VTRS": {
+   "file": "/logos/VTRS.png",
+   "title": "Viatris.svg",
+   "licence": "Public domain",
+   "artist": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Viatris.svg"
+  },
+  "VZ": {
+   "file": "/logos/VZ.png",
+   "title": "Verizon 2024 (symbol).svg",
+   "licence": "Public domain",
+   "artist": "Verizon Communications, Turner Duckworth",
+   "page": "https://commons.wikimedia.org/wiki/File:Verizon_2024_(symbol).svg"
+  },
+  "WAB": {
+   "file": "/logos/WAB.png",
+   "title": "Wabtec logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Wabtec_logo.svg"
+  },
+  "WDAY": {
+   "file": "/logos/WDAY.png",
+   "title": "Workday logo.svg",
+   "licence": "Public domain",
+   "artist": "Workday",
+   "page": "https://commons.wikimedia.org/wiki/File:Workday_logo.svg"
+  },
+  "WDC": {
+   "file": "/logos/WDC.png",
+   "title": "Western Digital brand mark.svg",
+   "licence": "Public domain",
+   "artist": "Western Digital",
+   "page": "https://commons.wikimedia.org/wiki/File:Western_Digital_brand_mark.svg"
+  },
+  "WELL": {
+   "file": "/logos/WELL.png",
+   "title": "Welltower Logo 2025.svg",
+   "licence": "Public domain",
+   "artist": "Welltower Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Welltower_Logo_2025.svg"
+  },
+  "WFC": {
+   "file": "/logos/WFC.png",
+   "title": "Wells Fargo Bank.svg",
+   "licence": "Public domain",
+   "artist": "Wells Fargo",
+   "page": "https://commons.wikimedia.org/wiki/File:Wells_Fargo_Bank.svg"
+  },
+  "WM": {
+   "file": "/logos/WM.png",
+   "title": "Waste-management.svg",
+   "licence": "Public domain",
+   "artist": "Waste Management Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Waste-management.svg"
+  },
+  "WMB": {
+   "file": "/logos/WMB.png",
+   "title": "Williams Companies logo.svg",
+   "licence": "Public domain",
+   "artist": "Williams Companies",
+   "page": "https://commons.wikimedia.org/wiki/File:Williams_Companies_logo.svg"
+  },
+  "WMT": {
+   "file": "/logos/WMT.png",
+   "title": "Walmart spark (2025).svg",
+   "licence": "Public domain",
+   "artist": "Walmart",
+   "page": "https://commons.wikimedia.org/wiki/File:Walmart_spark_(2025).svg"
+  },
+  "WY": {
+   "file": "/logos/WY.png",
+   "title": "Weyerhaeuser.svg",
+   "licence": "Public domain",
+   "artist": "Weyerhaeuser",
+   "page": "https://commons.wikimedia.org/wiki/File:Weyerhaeuser.svg"
+  },
+  "WYNN": {
+   "file": "/logos/WYNN.png",
+   "title": "Wynn Resorts logo 2025.png",
+   "licence": "Public domain",
+   "artist": "Wynn Resorts",
+   "page": "https://commons.wikimedia.org/wiki/File:Wynn_Resorts_logo_2025.png"
+  },
+  "XEL": {
+   "file": "/logos/XEL.png",
+   "title": "Xcel-energy.svg",
+   "licence": "Public domain",
+   "artist": "Xcel Energy Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Xcel-energy.svg"
+  },
+  "XYL": {
+   "file": "/logos/XYL.png",
+   "title": "Xylem Logo.svg",
+   "licence": "Public domain",
+   "artist": "Xylem Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Xylem_Logo.svg"
+  },
+  "XYZ": {
+   "file": "/logos/XYZ.png",
+   "title": "Block-lockup black.svg",
+   "licence": "Public domain",
+   "artist": "Block, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Block-lockup_black.svg"
+  },
+  "YUM": {
+   "file": "/logos/YUM.png",
+   "title": "Tricon Yum Logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Tricon_Yum_Logo.svg"
+  },
+  "ZBH": {
+   "file": "/logos/ZBH.png",
+   "title": "Zimmer Holdings logo.svg",
+   "licence": "Public domain",
+   "artist": "Unknown authorUnknown author",
+   "page": "https://commons.wikimedia.org/wiki/File:Zimmer_Holdings_logo.svg"
+  },
+  "ZTS": {
+   "file": "/logos/ZTS.png",
+   "title": "Zoetis logo.svg",
+   "licence": "Public domain",
+   "artist": "Zoetis, Inc.",
+   "page": "https://commons.wikimedia.org/wiki/File:Zoetis_logo.svg"
+  }
+ },
+ "skipped": {
+  "MLM": "rendering is not PNG or JPEG",
+  "CTSH": "excluded on review: the linked file is a photograph of an office building, not a logo",
+  "NFLX": "excluded on review: the linked file is an outdated 1990s 'NetFlix.com' mark"
+ }
+}
